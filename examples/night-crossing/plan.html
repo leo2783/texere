@@ -1,0 +1,23 @@
+<!doctype html><html lang=en><meta charset=utf-8><meta name=viewport content="width=device-width, initial-scale=1"><title>Night Crossing • Texere</title>
+<link rel=stylesheet href=style.css>
+<header><b>Texere</b><a href=review.html>Review the film</a></header>
+<style>#preview{width:60%;flex-shrink:0;min-width:0}section>div{min-width:0}#preview img,#preview video{width:100%;margin:0;display:block;border:1px solid;aspect-ratio:16/9}#preview [hidden]{display:none}@media(max-width:860px){#preview{width:100%}}</style><main><section><div id=preview><img id=still src=f11.4.jpg alt="Entering the tunnel"><video id=sendClip hidden preload=metadata muted playsinline poster=f20.jpg src=send.mp4 aria-label="Sending the request"></video><button id=replay hidden>Replay send</button></div><div><strong>Recommended treatment</strong><h1>Night Crossing</h1>
+<p>Show first-time users how an agent can turn three illustrations into a launch film. Let the tunnel hide a cut from daylight to moonlight.</p>
+<p>22 seconds · English · 1920 × 1080</p>
+<audio controls src=sound.m4a></audio>
+</div></section>
+<h2>Storyboard</h2><nav id=steps></nav>
+<p id=detail></p>
+<details><summary>Materials and sound</summary><p>Original vector artwork and a stylized chat request. The filmstrip represents the agent’s edit. The exposed track lets you see the train inside the tunnel. A continuous journey keeps the editing decision visible. A walkthrough of the planning page would leave less room to see the result.</p><p>Original instrumental and foley created with Sound. Short plucks and key taps give way to brushed rhythm, then sustained strings as the train emerges. No voiceover.</p></details>
+<h2>Your decision</h2><textarea id=note placeholder="What would you change in the selected scene?" aria-label="Revision"></textarea>
+<button onclick="reply('Approve')">Approve treatment</button> <button onclick="reply('Revise')">Request a change</button>
+<div id=response hidden><textarea id=output readonly aria-label="Reply"></textarea><button onclick="copyText()">Copy reply</button><p>Paste this reply into chat before closing. Nothing is sent or changed here.</p></div></main>
+<script>
+let beats=[[0,3,'The request','Three illustrations sit above the $texere request to make a launch film.'],[4.1,5.95,'The edit','Two frames pair the same train in day and night. The cut line marks the change.'],[7.75,11.4,'Daylight','Follow the train across a viaduct into a cutaway tunnel. Watch the red engine pass beneath the arch.'],[12.5,13.3,'Moonlight','Lit windows emerge from the shadow of the opposite arch. The city appears behind it.'],[18.5,20,'Send','Under the orange Texere mark, the request moves from the prompt field into a sent message.']],selected
+beats.forEach(([sec,img,name,desc],i)=>{let b=document.createElement('button');b.innerText=sec+'s · '+name;steps.append(b);b.onclick=()=>{selected=name;sendClip.pause();still.hidden=i===4;sendClip.hidden=replay.hidden=i!==4;if(i===4)playSend();still.src='f'+img+'.jpg';still.alt=name;detail.textContent=desc;for(let n of steps.children)n.setAttribute('aria-pressed',n===b);response.hidden=true}})
+function playSend(){sendClip.currentTime=0;sendClip.play().catch(()=>{})}
+replay.onclick=playSend
+steps.children[2].click()
+function reply(type){if(type=='Revise'&&!note.value.trim())return note.focus();output.value='Texere / Night Crossing R4 / '+type+(type=='Revise'?' / '+selected+' — '+note.value:' treatment');response.hidden=false}
+async function copyText(){output.select();try{await navigator.clipboard.writeText(output.value)}catch{document.execCommand('copy')}}
+</script></html>

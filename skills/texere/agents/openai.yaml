@@ -1,0 +1,7 @@
+interface:
+  display_name: "Texere"
+  icon_small: "./assets/logo.png"
+  icon_large: "./assets/logo.svg"
+  brand_color: "#EF521B"
+  short_description: "Create product films from project assets and references"
+  default_prompt: "Use $texere to analyze this project and propose a direction for a product launch film."

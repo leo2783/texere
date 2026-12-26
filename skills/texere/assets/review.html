@@ -1,0 +1,123 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{{Film review}}</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;background:#fafaf9;color:#222321;font:15px/1.6 system-ui,"Microsoft JhengHei",sans-serif}
+main{width:min(94%,1200px,max(720px,calc((100svh - 220px)*1.7778)));margin:auto;padding-bottom:28px;overflow-wrap:anywhere}
+header,#switches,.row,#comments>div{display:flex;align-items:center;gap:10px}
+header{justify-content:space-between;min-height:60px;flex-wrap:wrap;padding:10px 0}
+#project{font-size:17px;letter-spacing:-.4px}
+#switches{flex-wrap:wrap;gap:5px}
+button,textarea{font:inherit;color:inherit}
+button{cursor:pointer;border:0;border-radius:7px;background:transparent;padding:8px 12px;font-size:14px;white-space:nowrap}
+button:hover{background:#eaeae7}
+button[aria-pressed=true],.solid{background:#242523;color:#fff}
+.solid:hover{background:#41423e}
+#loop{display:flex;gap:6px;align-items:center}
+video{display:block;width:100%;aspect-ratio:16/9;background:#171816;border-radius:10px}
+[hidden]{display:none!important}
+#scenes{display:flex;gap:4px;overflow:auto;margin:10px 0 16px}
+#scenes button{flex:1;border-radius:0;border-top:3px solid #dededa;padding:7px;color:#696965}
+#scenes button[aria-current=true]{border-color:#272826;color:#191a18;font-weight:650}
+.row{background:white;border:1px solid #dddeda;border-radius:10px;padding:6px 8px 6px 14px}
+.row:focus-within{border-color:#888983}
+time,#comments button:first-child{font:14px Consolas,monospace;color:#6a6864}
+textarea{resize:vertical;min-width:0;flex:1;padding:6px;border:0;outline:none;background:transparent}
+#comments>div{padding:8px 0;border-bottom:1px solid #e5e5e2}
+#comments button:last-child{margin-left:auto;color:#666}
+#message{color:#625f59}
+#result{width:100%;border:1px solid #ddd}
+header a{color:inherit;font-size:14px;text-underline-offset:4px}
+@media(max-width:650px){
+header{min-height:52px}#project{font-size:15px}
+#scenes{display:grid;grid-template-columns:repeat(3,1fr);margin-bottom:10px}
+.row{gap:4px;flex-wrap:wrap;padding:6px}
+button{padding:8px}
+textarea{font-size:16px;min-width:100px}
+#copy{margin-left:auto}
+}
+</style>
+<main><header><b id="project"></b><div id="switches"><!--PAIR--><button id="loop" aria-pressed="false">{{Loop section}}</button></div></header>
+<div id="player"><!--MEDIA--></div>
+<nav id="scenes" aria-label="{{Jump to section}}"></nav>
+<div class="row"><time id="clock"></time><textarea id="comment" aria-label="{{Timed note}}" rows="1" placeholder="{{What should change?}}" ></textarea>
+<button id="add" class="solid">{{Add note}}</button><button id="copy" hidden>{{Copy reply}}</button></div>
+<div id="comments"></div><small id="message" role="status"></small>
+<div id="response" hidden><textarea id="result" aria-label="{{Reply}}" readonly rows="5"></textarea></div>
+</main>
+<script>
+const data=/*REVIEW*/
+const $=id=>document.getElementById(id)
+const videos=Array.from(document.querySelectorAll('video'))
+const fmt=t=>String(Math.floor(t/60)).padStart(2,'0')+':'+(t%60).toFixed(1).padStart(4,'0')
+let active=0,index=0,loop=false,video,stamp
+const comments=[]
+function el(tag,parent,text){
+ const node=document.createElement(tag);node.textContent=text;parent.append(node);return node
+}
+document.title=$('project').textContent=data.name
+function sync(){
+ const t=video.currentTime,list=data.cuts[active].scenes
+ if(loop&&t>=(list[index+1]?.at??video.duration)-.025){video.currentTime=list[index].at;return}
+ index=Math.max(0,list.findLastIndex(x=>x.at<=t+.001))
+
+
+ $('clock').textContent=fmt(t)
+ Array.from($('scenes').children).forEach((b,i)=>b.setAttribute('aria-current',i===index))
+}
+function resetLoop(){loop=false;$('loop').setAttribute('aria-pressed',false)}
+function select(i,at=0){
+ const playing=video&&!video.paused
+ video?.pause();resetLoop();active=i;video=videos[i];video.controls=true
+ videos.forEach((v,k)=>{v.hidden=k!==i;switches[k].setAttribute('aria-pressed',k===i)})
+ const cut=data.cuts[i]
+
+ $('scenes').replaceChildren()
+ cut.scenes.forEach((scene,k)=>{
+   const b=el('button',$('scenes'),'')
+   b.title=fmt(scene.at);el('span',b,scene.title)
+   b.onclick=()=>{index=k;video.currentTime=scene.at;sync()}
+ })
+ video.currentTime=at;sync()
+ if(playing)video.play().catch(()=>{})
+}
+const switches=data.cuts.map((cut,i)=>{
+ const b=document.createElement('button');b.hidden=data.cuts.length===1;b.textContent=cut.name
+ $('switches').insertBefore(b,$('loop'));b.onclick=()=>select(i)
+ const v=videos[i]
+ v.ontimeupdate=()=>{if(v===video)sync()}
+ v.onended=()=>{if(loop&&v===video){v.currentTime=data.cuts[active].scenes[index].at;v.play()}}
+ v.onerror=()=>{$('message').textContent=__text('Playback failed. Check browser support for MP4.')}
+ return b
+})
+$('loop').onclick=()=>{
+ loop=!loop;$('loop').setAttribute('aria-pressed',loop)
+ if(loop){video.currentTime=data.cuts[active].scenes[index].at;video.play()}
+}
+function refresh(){
+ $('comments').replaceChildren();$('response').hidden=true;$('message').textContent=''
+ $('copy').hidden=!comments.length
+ comments.forEach((c,i)=>{
+   const row=el('div',$('comments'),'')
+   el('button',row,(data.cuts.length>1?data.cuts[c.cut].name+' ':'')+fmt(c.t)).onclick=()=>select(c.cut,c.t)
+   el('span',row,c.text)
+   el('button',row,__text('Remove')).onclick=()=>{comments.splice(i,1);refresh()}
+ })
+}
+$('comment').onfocus=()=>{video.pause();if(!$('comment').value)stamp={cut:active,t:video.currentTime}}
+function add(){
+ const text=$('comment').value.trim()
+ if(!text){$('comment').focus();return}
+ comments.push({...stamp,text});$('comment').value='';refresh();$('message').textContent=__text('Copy feedback before closing.')
+}
+$('add').onclick=add
+$('copy').onclick=async()=>{
+ if($('comment').value.trim())add()
+ const value=[data.name+' | '+__text('Review notes'),__text('Viewing “')+data.cuts[active].name+'”',...comments.map(c=>data.cuts[c.cut].name+' '+fmt(c.t)+' '+c.text)].join('\n')
+ $('result').value=value;$('response').hidden=true
+ try{await navigator.clipboard.writeText(value);$('message').textContent=__text('Copied. Paste into chat.')}
+ catch{$('response').hidden=false;$('result').select();$('message').textContent=__text('Reply selected. Copy it manually.')}
+}
+select(0)
+</script></html>

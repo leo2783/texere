@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{{Film proposal}}</title>
+<style>
+*{box-sizing:border-box}
+body{margin:0;color:#202220;background:#fafaf8;font:16px/1.6 system-ui,sans-serif;overflow-wrap:anywhere}
+main{width:min(94%,1080px);margin:auto;padding-bottom:46px}
+header,footer,.actions{display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px}
+header{padding:18px 0;border-bottom:1px solid #ccc}
+h1{font-size:clamp(24px,3vw,38px);line-height:1.35;margin:24px 0 6px;max-width:32em}
+p{margin:5px 0 12px}#facts,small,time{color:#525957;font-size:14px}
+#beats{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,265px),1fr));gap:20px;margin:24px 0}
+figure{margin:0}img{display:block;width:100%;height:auto;margin-bottom:8px}
+time{font-variant-numeric:tabular-nums}figcaption{margin-top:4px}
+button,a,textarea{font:inherit;color:inherit}button{border:1px solid #ccc;background:white;padding:8px 14px;border-radius:7px;cursor:pointer}
+.primary{background:#202220;color:white}details{border-top:1px solid #ccc;padding:14px 0}summary{cursor:pointer}
+footer{margin-top:10px}textarea{display:block;width:100%;padding:10px;border-radius:6px;resize:vertical}
+[hidden]{display:none!important}#status{margin-top:10px}
+#choices{display:flex;gap:8px;flex-wrap:wrap;margin-top:22px}
+#choices [aria-pressed=true]{background:#202220;color:white}
+video{display:block;width:100%;max-height:60vh;background:#111;margin-top:16px}
+</style>
+<main><header><strong id="name"></strong><!--PAIR--></header>
+<div id="choices" hidden role="group" aria-label="{{Compare approaches}}"></div>
+<video id="preview" playsinline controls hidden></video>
+<h1 id="direction"></h1><p id="goal"></p><small id="facts"></small>
+<div id="beats"></div><p id="sound"></p>
+<details><summary>{{Materials and constraints}}</summary><p id="assets"></p><p id="limits"></p><p id="musicCredit"></p><button id="save">{{Download plan JSON}}</button></details>
+<footer><div class="actions"><button id="accept" class="primary">{{Approve this version}}</button><button id="change">{{Request changes}}</button></div><small>{{Paste the reply into chat}}</small></footer>
+<div id="edit" hidden><label for="reply">{{What should change?}}</label><textarea rows="2" id="reply"></textarea><button id="send">{{Copy revision request}}</button></div>
+<p id="status" role="status"></p><textarea hidden readonly aria-label="{{Reply}}" id="result"></textarea>
+</main>
+<script>
+const plan=/*PLAN*/
+const $=id=>document.getElementById(id)
+document.title=plan.name+' · '+__text('Film proposal')
+for(const k of ['name','direction','goal','sound','assets','limits','musicCredit'])$(k).textContent=plan[k]||''
+$('facts').textContent=[plan.audience,plan.length,plan.ratio].filter(Boolean).join(' · ')
+function showTimeline(){
+$('beats').replaceChildren()
+for(const scene of plan.beats){
+ const f=document.createElement('figure')
+ if(scene.image){const img=document.createElement('img');img.src=scene.image;img.alt=scene.alt||'';f.append(img)}
+ const time=document.createElement('time');time.textContent=scene.at+__text(' sec')
+ const c=document.createElement('figcaption');c.textContent=scene.visual
+ f.append(time,c);$('beats').append(f)
+}
+}
+function choose(option){
+ plan.selected=option.label
+ plan.direction=option.direction
+ plan.beats=option.beats
+ $('direction').textContent=option.direction
+ for(const b of $('choices').children)b.setAttribute('aria-pressed',String(b.textContent===option.label))
+ const v=$('preview')
+ v.pause();v.removeAttribute('src');v.hidden=!option.clip
+ if(option.clip)v.src=option.clip
+ v.load()
+ $('status').textContent='';$('result').value='';$('result').hidden=true
+ showTimeline()
+}
+if(plan.options){
+ $('choices').hidden=false
+ for(const option of plan.options){
+  const b=document.createElement('button')
+  b.textContent=option.label
+  b.onclick=()=>choose(option)
+  $('choices').append(b)
+ }
+ choose(plan.options.find(o=>o.label===plan.selected)||plan.options[0])
+}else showTimeline()
+$('save').onclick=()=>{
+ const a=document.createElement('a');a.download='texere-plan.json'
+ a.href=URL.createObjectURL(new Blob([JSON.stringify(plan,null,2)],{type:'application/json'}))
+ a.click();setTimeout(()=>URL.revokeObjectURL(a.href),5000)
+}
+async function copy(note){
+ const v=[plan.name,plan.options&&plan.selected,plan.direction,note].filter(Boolean).join('\n')
+ $('result').value=v;$('result').hidden=true
+ try{await navigator.clipboard.writeText(v);$('status').textContent=__text('Copied. Paste into chat.')}
+ catch{$('result').hidden=false;$('result').select();$('status').textContent=__text('Copy the selected text manually.')}
+}
+$('accept').onclick=()=>{$('edit').hidden=true;copy(__text('Approve this version'))}
+$('change').onclick=()=>{$('edit').hidden=false;$('result').hidden=true;$('status').textContent='';$('reply').focus()}
+$('send').onclick=()=>{const note=$('reply').value.trim();if(note)copy(__text('Request changes')+' — '+note);else $('reply').focus()}
+</script></html>

@@ -1,0 +1,16 @@
+{
+  "name":"Night Crossing",
+  "review":{
+    "question":"Can you follow the same train from day to night?",
+    "reason":"The tunnel hides the cut.",
+    "context":{"audience":"New filmmakers","promise":"One continuous journey","subject":"Texere turns three drawings into a film","constraints":"22 seconds, landscape"},
+    "claims":[{"question":"Where is the cut?","answer":"Inside the tunnel","evidence":"film.mp4 at 12.5s","visual":"The train emerges under moonlight","gain":"The transition connects day to night","at":12.5,"status":"verified"}],
+    "cuts":[{"name":"Night Crossing","file":"../night-crossing/film.mp4","why":"Preserve the direction of movement","scenes":[
+      {"at":0,"title":"Request","note":"Identify the inputs"},
+      {"at":4.1,"title":"Edit","note":"Compare shots"},
+      {"at":7.75,"title":"Daylight","note":"Follow the train"},
+      {"at":12.5,"title":"Moonlight","note":"Verify continuity"},
+      {"at":18.5,"title":"Send","note":"Verify the reply"}
+    ]}]
+  }
+}

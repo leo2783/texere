@@ -1,0 +1,57 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{{Film planner · Texere}}</title>
+<style>
+*{box-sizing:border-box}body{--fg:#201f1d;--green:#743241;--line:#ddd9d0;background:#f6f4ef;color:var(--fg);font:15px/1.55 Arial,"Microsoft JhengHei",sans-serif;margin:0}
+header,nav,.flex,.bar,.logo,.controls,.row{display:flex;align-items:center;gap:14px}.bar,header{justify-content:space-between}
+header{background:white;border-bottom:1px solid var(--line);padding:14px max(4vw,(100% - 1216px)/2)}
+.logo{font-weight:750;font-size:19px;letter-spacing:-.5px;gap:9px}.small,small{font-size:13px;color:#59655e}button,input,select,textarea{font:inherit;color:inherit;accent-color:var(--green)}
+button,.btn,select,input[type=text],textarea{background:white;border:1px solid var(--line);border-radius:9px;padding:10px 15px;cursor:pointer}
+button:hover,.btn:hover{border-color:#81515a}button:focus-visible,input:focus-visible{outline:3px solid #41b28d}
+.primary{background:var(--fg);color:white;border:0;font-weight:600}.primary:hover{background:var(--green)}
+nav button{border:0;background:none;color:#606c65;padding:8px 14px;font-weight:600}
+nav a{padding:8px;text-underline-offset:4px}nav .on{color:var(--green);background:#f3ece9}
+main{width:min(92%,1216px);margin:36px auto 64px}
+h1,h2,h3,p{margin:0}h1{font-size:clamp(28px,3vw,40px);letter-spacing:-1px;line-height:1.28;margin:6px 0}
+h2{font-size:21px}h3{font-size:17px}p{color:#56625b}
+.eyebrow,.num{font:bold 12px/1.5 Consolas,monospace;letter-spacing:1px;color:var(--green)}
+
+.panel,.card,.choice{background:white;border:1px solid var(--line);border-radius:10px;padding:22px}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:18px;margin:22px 0}
+.card{display:flex;flex-direction:column;gap:12px;overflow-wrap:anywhere}.card .row{margin-top:auto;justify-content:space-between}a{color:var(--green)}.card p{font-size:14px}
+label{display:block;margin-top:14px}input[type=text],textarea,select{width:100%;margin-top:6px;cursor:auto}textarea{resize:vertical}
+input[type=checkbox]{width:17px;height:17px;vertical-align:middle;margin:0 8px 0 0}
+#materials,#tasks,#tools{display:grid;grid-template-columns:1fr 1fr;gap:0 14px}
+#tasks,#tools{grid-template-columns:1fr}.note{margin-top:12px;padding:13px 16px;background:#ece8e0;color:#443a36;border-radius:10px;font-size:14px}
+details{padding:14px 0;border-bottom:1px solid var(--line)}summary{cursor:pointer;font-weight:bold}details p{margin:8px 0}
+#notice{color:#905900} [hidden]{display:none!important}
+@media(max-width:900px){.layout,.grid{grid-template-columns:1fr}header{flex-wrap:wrap;gap:8px}nav{order:3;width:100%;justify-content:center;gap:1px}main{margin-top:22px}.bar{flex-wrap:wrap}.panel{padding:16px}.controls{gap:8px;padding:12px}.logo{font-size:17px}nav button{padding:8px 10px}#save{font-size:13px}.row{flex-wrap:wrap}}
+</style>
+<header><div class="logo">{{Film plan}}</div>
+<nav><button>{{Checklist}}</button><button>{{References}}</button><!--PAIR--></nav><button class="primary" id="save">{{Export plan}}</button></header>
+<main><div id="notice" role="status"></div>
+<section><div class="grid"><div class="panel"><h2>{{Film goals}}</h2>
+<label>{{Product or project}}<input type="text" id="name" placeholder="{{Product name}}"></label>
+<label>{{Audience}}<input type="text" id="audience" placeholder="{{Who will watch and what do they know?}}"></label>
+<label>{{Outcome}}<textarea id="goal" placeholder="{{What change should viewers recognize?}}"></textarea></label>
+<div class="flex"><label>{{Aspect ratio}}<select id="ratio"><option>{{Undecided}}</option><option>16:9</option><option>9:16</option><option>1:1</option></select></label><label>{{Duration}}<select id="length"><option>15 sec</option><option>30 sec</option><option>45 sec</option><option>60 sec</option><option selected>{{Fit the story}}</option></select></label></div>
+<label>{{Platform, budget and limits}}<textarea id="limits" placeholder="{{For example, YouTube, local only, no live actors}}"></textarea></label>
+</div><div class="panel"><h2>{{Available assets}}</h2><div id="materials"></div>
+<label>{{Inventory and gaps}}<textarea id="assets" rows="3" placeholder="{{List files and ranges or let the agent check them}}"></textarea></label>
+<label>{{Music source}}<select id="music"><option>{{Undecided}}</option><option>{{Existing project track}}</option><option>{{Licensed score}}</option><option>{{Location sound and effects}}</option><option>{{Silent film}}</option></select></label>
+<details id="musicLinks"><summary>{{Find free music}}</summary><div id="sources"></div>
+<label>{{Track, source and license}}<textarea id="musicCredit" rows="2" placeholder="{{Track URL, creator, terms and credit}}"></textarea></label></details>
+<label>{{Voice and effects}}<textarea id="sound" placeholder="{{What should we hear? Where should the sound drop out?}}"></textarea></label>
+<label>{{Preferred approach}}<input id="direction" type="text" placeholder="{{Leave blank for the agent to recommend one}}"></label><p class="note" id="summary"></p><button id="browse">{{Choose a reference}}</button> <button id="clear">{{Clear reference}}</button></div>
+<div class="panel"><h2>{{Production options}}</h2><div id="tools"></div></div>
+<div class="panel"><div class="bar"><h2>{{Preflight}}</h2><b id="count"></b></div><div id="tasks"></div><div class="note" id="ready"></div>
+<label>{{Notes}}<textarea id="notes" rows="3"></textarea></label><div class="row"><button id="download" class="primary">{{Export plan}}</button><button id="load">{{Load draft}}</button><input hidden type="file" id="upload" accept=".json"></div></div></div></section>
+<section hidden><h1>{{Film references}}</h1><p>{{Sampled frames have approximate times. Audio notes indicate a full listen.}}</p>
+<input type="text" id="search" placeholder="{{Search title, technique or asset…}}" aria-label="{{Search references}}"><div id="library" class="grid"></div></section>
+
+</main>
+<script>
+const DATA=/*DATA*/
+
+/*APP*/
+</script></html>

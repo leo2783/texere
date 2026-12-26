@@ -1,0 +1,36 @@
+<!doctype html><html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width, initial-scale=1">
+<title>{{Project proposal}}</title><style>
+body{max-width:960px;padding:4vw;margin:auto;color:#252727;font:16px/1.75 system-ui,sans-serif;overflow-wrap:anywhere}h1{line-height:1.3;font-size:clamp(26px,4vw,42px)}h2{margin:30px 0 8px}article{border-top:1px solid #ddd;padding:14px 0}summary{cursor:pointer;font-weight:bold}small{color:#565d5b}textarea,button{font:inherit;padding:10px;border-radius:6px;border:1px solid #bbb}textarea{box-sizing:border-box;width:100%}button{background:#202424;color:white;cursor:pointer}#why{font-size:19px}p{margin:.45rem 0}
+</style><main><b id="name"></b><h1 id="question"></h1><p id="why"></p><p id="context"></p>
+<h2>{{How it will look}}</h2><div id="proof"></div><h2 id="status"></h2><div id="issues"></div>
+<h2><label for="reply">{{Send Agent feedback}}</label></h2>
+<textarea rows="4" id="reply" placeholder="{{Expand a question to include it in feedback.}}"></textarea>
+<button id="copy">{{Copy reply}}</button> <small role="status" id="notice">{{Paste into chat before closing.}}</small></main>
+<script>
+const data=/*DATA*/
+const $=id=>document.getElementById(id)
+function add(parent,type,text){const e=document.createElement(type);e.textContent=text;parent.append(e);return e}
+document.title=$('name').textContent=data.name
+$('question').textContent=data.question;$('why').textContent=data.reason
+$('context').textContent=[data.context?.audience,data.context?.promise,data.context?.constraints].filter(Boolean).join(' ')
+for(const item of data.claims||[]){
+  const part=add($('proof'),'article','')
+  const d=add(part,'details','');d.open=true
+  add(d,'summary',item.question)
+  add(d,'p',item.answer)
+  add(d,'p',item.visual)
+  add(d,'small',__text('Source — ')+(item.evidence||__text('Unverified')))
+  add(d,'p',item.gain)
+  add(d,'button',__text('Discuss this')).onclick=()=>{$('reply').value+=item.question+'\n';$('reply').focus()}
+}
+$('status').textContent=data.issues.length?__text('What is missing?'):__text('Evidence listed. Verify in the rough cut.')
+for(const g of data.issues){
+ const part=add($('issues'),'article','')
+ add(part,'b',g.question+' '+g.missing);add(part,'p',g.impact);add(part,'p',g.owner+' '+g.next)
+}
+$('copy').onclick=async()=>{
+ if(!$('reply').value.trim())return $('reply').focus()
+ try{await navigator.clipboard.writeText(data.name+'\n'+$('reply').value);$('notice').textContent=__text('Copied. Paste into chat.')}
+ catch{$('reply').select();$('notice').textContent=__text('Copy the selected text manually.')}
+}
+</script></html>
