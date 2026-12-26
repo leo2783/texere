@@ -24,6 +24,7 @@ same branch. Open a pull request against the intended base.
 | Offline pages | [Templates](skills/texere/assets) and [scripts](skills/texere/scripts) | Try first load, selection, export, reload and timed feedback at desktop and mobile widths |
 | Installation | [CLI](bin/texere.mjs) and [package manifest](package.json) | Install the packed artifact into a fresh directory and verify existing destinations are protected |
 | Examples | [Examples](examples/README.md) | Keep working inputs and intentional outputs together. Exclude scratch renders and private data |
+| Website | [React site](site/) | Check both languages, responsive layout, playback and the agent message |
 
 Write shared instructions in English. Let users choose the language of each
 deliverable. Keep [English](README.md) and [Traditional Chinese](README.zh-TW.md)
@@ -51,6 +52,21 @@ Use the filename produced by your build and a fresh test directory. Check
 that the archive contains the CLI, Skill, both READMEs and license. Keep
 examples, tests and local previews outside the package. Public release is a
 separate maintainer action.
+
+## Preview the website
+
+After the root setup, use Node.js 24 and Chrome to run the site checks.
+
+```sh
+npm ci --prefix site
+npm run build --prefix site
+npm test --prefix site
+npm run preview --prefix site
+```
+
+Open the printed URL under `/texere/`. The build reads reference titles and
+links from the Skill index. [GitHub Actions](.github/workflows/pages.yml)
+publishes `site/dist` when the site or its inputs change on `main`.
 
 ## Check references and rendered films
 

@@ -1,6 +1,6 @@
 # <img src="https://raw.githubusercontent.com/leo2783/texere/main/skills/texere/assets/logo.svg" width="44" height="44" alt=""> Texere
 
-[English](https://github.com/leo2783/texere/blob/main/README.md) · 繁體中文 · [npm](https://www.npmjs.com/package/texere) · [Releases](https://github.com/leo2783/texere/releases)
+[English](https://github.com/leo2783/texere/blob/main/README.md) · 繁體中文 · [網站](https://leo2783.github.io/texere/?lang=zh) · [npm](https://www.npmjs.com/package/texere) · [Releases](https://github.com/leo2783/texere/releases)
 
 Texere 是一套製作產品宣傳片的 Agent Skill。提供專案、截圖或螢幕錄影，就能從分鏡企劃做到成片。素材還沒備齊時，也可以先找出缺少的鏡頭。
 
