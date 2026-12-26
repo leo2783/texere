@@ -1,0 +1,204 @@
+import test from 'node:test'
+import assert from 'node:assert/strict'
+import {mkdtempSync,readFileSync,writeFileSync,rmSync} from 'node:fs'
+import {join} from 'node:path'
+import {tmpdir} from 'node:os'
+import {spawnSync} from 'node:child_process'
+import {gaps} from '../skills/texere/scripts/gaps.mjs'
+import {board} from '../skills/texere/scripts/board.mjs'
+import {existsSync,readdirSync} from 'node:fs'
+import {dirname,relative} from 'node:path'
+test('安裝副本生成可離線使用的企劃並保護既有檔案',t=>{
+  const root=mkdtempSync(join(tmpdir(),'cv-'))
+  t.after(()=>rmSync(root,{recursive:true,force:true}))
+  function run(...args){return spawnSync(process.execPath,args,{encoding:'utf8'}).status}
+  assert.equal(run('cli.mjs','install',root),0)
+  assert.equal(run('cli.mjs','install',root),1)
+  const path=join(root,'texere')
+  assert.equal(readFileSync(join(path,'LICENSE'),'utf8'),readFileSync('LICENSE','utf8'))
+  const config=readFileSync(join(path,'agents/openai.yaml'),'utf8')
+  const icons=[...config.matchAll(/^  icon_(small|large): "([^"]+)"/gm)]
+  assert.equal(icons.length,2)
+  for(const [,size,file] of icons){
+    const data=readFileSync(join(path,file))
+    if(size==='small'){
+      assert.equal(data.toString('ascii',1,4),'PNG')
+      assert.equal(data.readUInt32BE(16),data.readUInt32BE(20))
+      assert.equal(data[25],6)
+    }else{
+      assert.match(data.toString(),/<svg[^>]+viewBox=/)
+      assert.ok(data.toString().toLowerCase().includes(config.match(/brand_color: "(#[a-f0-9]{6})"/i)[1].toLowerCase()))
+    }
+  }
+  const cases=JSON.parse(readFileSync(join(path,'references/openai.json')))
+  const lookup=spawnSync(process.execPath,[join(path,'scripts/audit.mjs'),'--reference',cases[0].id],{encoding:'utf8'})
+  assert.equal(lookup.status,0,lookup.stderr)
+  assert.deepEqual(JSON.parse(lookup.stdout).transfer,cases[0].transfer)
+  assert.ok(cases.length>=26)
+  assert.equal(new Set(cases.map(x=>x.id)).size,cases.length)
+  assert.equal(cases.filter(x=>x.audio).length,2)
+  const html=join(root,'a.html'),json=join(root,'data.json')
+  writeFileSync(json,JSON.stringify({name:'</script><script>alert(1)</script>'}))
+  assert.equal(run(join(path,'scripts/board.mjs'),html,json),0)
+  const s=readFileSync(html,'utf8')
+  assert.equal(s.match(/<script>/g).length,1)
+  new Function(s.split('<script>')[1].split('</script>')[0])
+  assert.equal(run('cli.mjs','board',html),1)
+})
+test('入口可到達所有模組，連結指向套件內檔案',()=>{
+  const root='skills/texere',seen=new Set()
+  function walk(file){
+    if(seen.has(file))return
+    seen.add(file)
+    assert.ok(existsSync(file),file)
+    if(file.endsWith('.md'))for(const [,link] of readFileSync(file,'utf8').matchAll(/\]\(([^)]+)\)/g)){
+      const dest=join(dirname(file),link)
+      assert.ok(!relative(root,dest).startsWith('..'),dest)
+      walk(dest)
+    }
+  }
+  walk(join(root,'SKILL.md'))
+  for(const file of readdirSync(root,{recursive:true}))if(file.endsWith('.md'))assert.ok(seen.has(join(root,file)),file)
+})
+test('相同的可用素材可以支持不同提案，不預設示例或方向',t=>{
+  const root=mkdtempSync(join(tmpdir(),'brief-'))
+  t.after(()=>rmSync(root,{recursive:true,force:true}))
+  for(const [name,visual,avoid] of [['行程助手','多筆訂單排入同一張行事曆','色票'],['調色工具','局部色票改變，其餘像素保留','訂單']]){
+    const review={question:'改變了什麼？',reason:visual,context:{audience:'第一次使用',promise:'能核對結果',subject:name,constraints:'本機'},claims:[{question:'結果？',answer:visual,visual,evidence:'錄屏 2 秒處',gain:visual,status:'verified'}]}
+    const src=join(root,name+'.json'),out=src+'.html'
+    writeFileSync(src,JSON.stringify({name,review,materials:['操作錄屏']}))
+    board(out,src)
+    const html=readFileSync(out,'utf8')
+    assert.ok(html.includes(visual)&&!html.includes(avoid))
+    assert.deepEqual(gaps(review),[])
+    review.claims.push({...review.claims[0]})
+    assert.ok(gaps(review).some(x=>x.missing.includes('same information')))
+    review.cuts=[{scenes:[{at:0}]}]
+    review.claims=[{...review.claims[0],visual:'',status:'conflict'}]
+    const report=gaps(review)[0].missing
+    for(const m of ['action','difference','shot'])assert.ok(report.includes(m))
+  }
+})
+test('雙頁保留企劃和互連，審片不帶內部註記',t=>{
+  const root=mkdtempSync(join(tmpdir(),'paired-'))
+  t.after(()=>rmSync(root,{recursive:true,force:true}))
+  const plan=join(root,'plan.json'),review=join(root,'review.json'),folder=join(root,'out')
+  assert.throws(()=>board(join(root,'plan.html')),/agent/i)
+  writeFileSync(plan,JSON.stringify({name:'產品',goal:'展示匯出',audience:'開發者',direction:'先看輸出成果',assets:'錄屏',sound:'無聲',ratio:'16:9',length:'15 秒',beats:[{at:0,visual:'下載的檔案展開'}]}))
+  writeFileSync(join(root,'cut.mp4'),Buffer.from([0,0,0,12,102,116,121,112,0,0,0,0]))
+  writeFileSync(review,JSON.stringify({name:'產品',review:{question:'內部問題',reason:'內部理由',claims:[{evidence:'內部驗證'}],cuts:[{name:'初剪',file:'cut.mp4',why:'內部判斷',scenes:[{at:0,title:'成果',note:'內部註記'}]}]}}))
+  const run=()=>spawnSync(process.execPath,['cli.mjs','pages',folder,plan,review])
+  assert.equal(run().status,0)
+  const a=readFileSync(join(folder,'plan.html'),'utf8'),b=readFileSync(join(folder,'review.html'),'utf8')
+  assert.ok(a.includes('Approve this version')&&a.includes('下載的檔案展開')&&a.includes('展示匯出')&&a.includes('href="review.html"'))
+  assert.ok(b.includes('href="plan.html"')&&b.includes('成果'))
+  assert.doesNotMatch(b,/內部|審片說明|鏡頭依據|<svg/)
+  new Function(b.split('<script>')[1].split('</script>')[0])
+  assert.equal(run().status,1)
+})
+test('區分缺音試片、刻意無聲與錯誤片長',t=>{
+  if(spawnSync('ffmpeg',['-version']).status!==0||spawnSync('ffprobe',['-version']).status!==0)return t.skip('缺少 FFmpeg 或 FFprobe')
+  const root=mkdtempSync(join(tmpdir(),'qc-'))
+  t.after(()=>rmSync(root,{recursive:true,force:true}))
+  const file=join(root,'clip.mp4')
+  assert.equal(spawnSync('ffmpeg',['-v','error','-f','lavfi','-i','color=white:size=128x72:duration=1','-an','-c:v','mpeg4',file]).status,0)
+  const qc=(...args)=>spawnSync(process.execPath,['skills/texere/scripts/media.mjs','qc',file,...args])
+  const missing=qc('1')
+  assert.equal(missing.status,2)
+  assert.equal(JSON.parse(missing.stdout).audio,'missing')
+  assert.equal(qc('1','--silent').status,0)
+  assert.equal(qc('2','--silent').status,2)
+})
+test('同色案例提供可檢查的起訖，聽感與剪輯分開',()=>{
+  const cases=JSON.parse(readFileSync('skills/texere/references/openai.json'))
+  const examples=cases.filter(c=>c.space)
+  assert.ok(examples.length>=3)
+  for(const {space:s,seconds} of examples){
+    assert.ok(s.from>=0&&s.from<s.to&&s.to<=seconds)
+    assert.ok(s.start&&s.end&&s.start!==s.end&&s.check)
+  }
+  for(const c of cases.filter(c=>c.audio)){
+    assert.ok(c.audioEdit)
+    assert.doesNotMatch(c.audio+c.audioEdit,/週期候選|無法據此|倍速/)
+  }
+  const sources=JSON.parse(readFileSync('skills/texere/references/music-sources.json'))
+  assert.ok(sources.length>=4)
+  for(const s of sources){
+    assert.ok(s.note&&s.name)
+    for(const url of [s.url,s.terms].filter(Boolean))assert.equal(new URL(url).protocol,'https:')
+  }
+})
+test('多方案離線切換、播放、採用、發送回覆及回載一致',async t=>{
+  const root=mkdtempSync(join(tmpdir(),'cv-choice-'))
+  t.after(()=>rmSync(root,{recursive:true,force:true}))
+  const json=join(root,'p.json'),html=join(root,'plan.html')
+  const proposal={name:'紙雕',audience:'設計師',goal:'選運鏡',direction:'特寫',assets:'樣張',sound:'風聲',ratio:'16:9',length:'3 秒',beats:[{at:0,visual:'輪廓'}]}
+  const choose=(label,visual)=>({label,direction:label+'開場',beats:[{at:0,visual}],clip:'sample.mp4'})
+  const one=choose('遠景','全貌'),two=choose('近景','紙纖維')
+  const save=options=>writeFileSync(json,JSON.stringify({...proposal,options}))
+  save([{...one,clip:'../other.mp4'},two])
+  assert.throws(()=>board(html,json),/directory/)
+  save([{...one,clip:undefined},two])
+  assert.throws(()=>board(html,json),/representative frame/)
+  if(spawnSync('ffmpeg',['-version']).status!==0)return t.skip('需 FFmpeg')
+  assert.equal(spawnSync('ffmpeg',['-v','error','-f','lavfi','-i','color=green:s=160x90:d=1','-c:v','libx264',join(root,'sample.mp4')]).status,0)
+  save([one,one])
+  assert.throws(()=>board(html,json),/unique/)
+  save([one,two])
+  board(html,json)
+  const {chromium}=await import('playwright-core')
+  let browser
+  try{browser=await chromium.launch({channel:'chrome'})}
+  catch(e){if(/not found|doesn't exist/.test(e.message))return t.skip('需 Chrome');throw e}
+  t.after(()=>browser.close())
+  const p=await browser.newPage({offline:true,viewport:{width:382,height:790}})
+  await p.addInitScript(()=>Object.defineProperty(navigator,'clipboard',{value:{writeText:async text=>{window.copied=text}}}))
+  p.setDefaultTimeout(5000)
+  const {pathToFileURL}=await import('node:url')
+  await p.goto(pathToFileURL(html).href)
+  await p.locator('#choices button').last().click()
+  assert.equal(await p.locator('#beats figcaption').innerText(),'紙纖維')
+  await p.locator('video').evaluate(async v=>{v.muted=true;await v.play()})
+  await p.waitForFunction(()=>document.querySelector('video').currentTime>0)
+  await p.locator('#accept').click()
+  assert.match(await p.locator('#result').inputValue(),/近景開場/)
+  assert.match(await p.evaluate(()=>window.copied),/近景開場/)
+  await p.locator('#change').click()
+  await p.locator('#reply').fill('多停半秒')
+  await p.locator('#send').click()
+  assert.match(await p.locator('#result').inputValue(),/近景開場\s+Request changes — 多停半秒/)
+  await p.locator('summary').click()
+  const [d]=await Promise.all([p.waitForEvent('download'),p.locator('#save').click()])
+  const saved=JSON.parse(readFileSync(await d.path()))
+  assert.equal(saved.selected,'近景')
+  writeFileSync(json,JSON.stringify(saved))
+  const loaded=join(root,'restored.html')
+  board(loaded,json)
+  await p.goto(pathToFileURL(loaded).href)
+  assert.equal(await p.locator('[aria-pressed=true]').innerText(),'近景')
+  assert.equal(await p.evaluate(()=>document.documentElement.scrollWidth<=innerWidth),true)
+})
+
+test('Texere accepts independent page languages and escapes translated UI strings',t=>{
+  const dir=mkdtempSync(join(tmpdir(),'texere-lang-'))
+  t.after(()=>rmSync(dir,{recursive:true,force:true}))
+  const data=JSON.parse(readFileSync('examples/plan/plan.json'))
+  const file=join(dir,'data.json')
+  const out=join(dir,'plan.html')
+  const hostile="</script><script>alert(1)</script>"
+  writeFileSync(file,JSON.stringify({...data,lang:'ar',dir:'rtl',ui:{'Approve this version':'اعتماد','Request changes':hostile}}))
+  board(out,file)
+  const html=readFileSync(out,'utf8')
+  assert.match(html,/lang="ar" dir="rtl"/)
+  assert.match(html,/اعتماد/)
+  assert.ok(!html.includes(hostile))
+  assert.doesNotMatch(html,/__text\(|\{\{Approve/)
+  new Function(html.split('<script>')[1].split('</script>')[0])
+  writeFileSync(file,JSON.stringify({lang:'ja',ui:{'Checklist':'確認リスト','Use reference':hostile}}))
+  const intake=join(dir,'intake.html')
+  board(intake,file)
+  const page=readFileSync(intake,'utf8')
+  assert.match(page,/確認リスト/)
+  assert.ok(!page.includes(hostile))
+  new Function(page.split('<script>')[1].split('</script>')[0])
+})
