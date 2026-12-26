@@ -1,0 +1,77 @@
+# Contributing to Texere
+
+## Set up a checkout
+
+Use Node.js 20 or newer and npm. Install Chrome for browser tests and put
+FFmpeg and FFprobe on PATH for media checks. From the repository root run
+
+```sh
+npm ci
+npm test
+```
+
+Check `git status --short --branch` before starting. Branch from an up-to-date
+base and name the branch for its purpose, for example `feature/clip-comparison`
+or `fix/review-seeking`. Keep a change, its tests and documentation on the
+same branch. Open a pull request against the intended base.
+
+## Where changes belong
+
+| Area | Location | Check |
+| --- | --- | --- |
+| Skill workflow | [SKILL.md](skills/texere/SKILL.md) and linked modules | Keep routing concise and verify every relative link |
+| Reference studies | [Reference index](skills/texere/references/openai.json) | Preserve source IDs, timestamps and distinctions between observation and editing advice |
+| Offline pages | [Templates](skills/texere/assets) and [scripts](skills/texere/scripts) | Try first load, selection, export, reload and timed feedback at desktop and mobile widths |
+| Installation | [CLI](cli.mjs) and [package manifest](package.json) | Install the packed artifact into a fresh directory and verify existing destinations are protected |
+| Examples | [Examples](examples/README.md) | Keep working inputs and intentional outputs together. Exclude scratch renders and private data |
+
+Write shared instructions in English. Let users choose the language of each
+deliverable. Keep [English](README.md) and [Traditional Chinese](README.zh-TW.md)
+documentation in sync for user-facing changes. Avoid embedding a single
+project's palette, story or pacing as a default.
+
+Only contribute material you have permission to share. Keep credentials,
+personal paths, private footage and generated working files out of Git.
+Link to reference films and document the parts you actually inspected.
+
+## Verify the change
+
+Add regression coverage under `test/` for changed behavior. Run `npm test`
+and report skipped checks or missing tools. For film changes follow the
+[rebuild instructions](examples/README.md), inspect transitions and listen
+to the complete export. For packaging changes run
+
+```sh
+npm run pack:local
+npx --yes --package=./dist/texere-0.1.0.tgz texere install .test-install
+npm publish ./dist/texere-0.1.0.tgz --dry-run
+```
+
+Use the filename produced by your build and a fresh test directory. Check
+that the archive contains the CLI, Skill, both READMEs and license. Keep
+examples, tests and local previews outside the package. Public release is a
+separate maintainer action.
+
+## Commits and pull requests
+
+Split unrelated changes into focused commits. Use an English imperative
+subject with a type and scope. Common types are `feat`, `fix`, `docs`,
+`style`, `refactor`, `perf`, `test` and `chore`. Explain the reason and
+observable behavior in the body. Include the relevant version, paths and
+maintainer. For example
+
+```text
+fix(review): preserve the selected time when typing feedback
+
+Pin the playhead when the comment field receives focus so the note
+stays attached to the frame the reviewer selected.
+
+- version: 0.1.0
+- scope: skills/texere/assets/review.html, test/skill.test.mjs
+- maintainer: leo
+```
+
+Check `git diff --cached --check` and `git diff --cached --stat` before
+committing. Review the full branch diff before pushing. In the pull request,
+describe the problem, the change, verified results and remaining limitations.
+Include a short visual comparison for visible changes.
