@@ -22,7 +22,7 @@ same branch. Open a pull request against the intended base.
 | Skill workflow | [SKILL.md](skills/texere/SKILL.md) and linked modules | Keep routing concise and verify every relative link |
 | Reference studies | [Reference index](skills/texere/references/openai.json) | Preserve source IDs, timestamps and distinctions between observation and editing advice |
 | Offline pages | [Templates](skills/texere/assets) and [scripts](skills/texere/scripts) | Try first load, selection, export, reload and timed feedback at desktop and mobile widths |
-| Installation | [CLI](cli.mjs) and [package manifest](package.json) | Install the packed artifact into a fresh directory and verify existing destinations are protected |
+| Installation | [CLI](bin/texere.mjs) and [package manifest](package.json) | Install the packed artifact into a fresh directory and verify existing destinations are protected |
 | Examples | [Examples](examples/README.md) | Keep working inputs and intentional outputs together. Exclude scratch renders and private data |
 
 Write shared instructions in English. Let users choose the language of each
@@ -51,6 +51,21 @@ Use the filename produced by your build and a fresh test directory. Check
 that the archive contains the CLI, Skill, both READMEs and license. Keep
 examples, tests and local previews outside the package. Public release is a
 separate maintainer action.
+
+## Check references and rendered films
+
+Search the offline index and compare the actual export with the planned shots.
+
+```sh
+npm run audit:film -- --find desktop opening
+npm run audit:film -- --reference bJldMYfRvMQ
+npm run verify:film -- film.mp4 audit.json
+```
+
+Prepare audit.json using the [delivery checks](skills/texere/evaluation/delivery.md).
+Exit code 2 calls for review. Inspect flagged holds, repeated compositions,
+occlusion and similar audio envelopes in context. For intentional silence
+or localized pages, see the [working file formats](skills/texere/references/contracts.md).
 
 ## Commits and pull requests
 

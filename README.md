@@ -2,69 +2,54 @@
 
 English · [繁體中文](README.zh-TW.md)
 
-Texere is an agent skill for turning product footage, screenshots and working software into launch films. It helps you choose a story, see a filled plan before rendering and review a cut with timestamped notes. It includes 26 offline reference studies and requires no additional model weights.
+Texere is an agent skill for making product launch films from a working project, screenshots or screen recordings. Go from storyboard to finished film, or start with a list of shots you still need.
 
-## Install with npm
+![Night Crossing, a 22-second film made with Texere](examples/night-crossing/preview.webp)
 
-Texere 0.1.0 is a local package. It has not been published to the public registry. Use Node.js 20 or newer. Choose one installation route.
+## Quick start
 
-**From the package file** in the directory containing the download
-
-```sh
-npm install -g ./texere-0.1.0.tgz
-texere install
-```
-
-**From the repository** to build a tested package first
+With Node.js 20 or later, run this command from the Texere repository root and choose where to install the skill.
 
 ```sh
-npm ci
-npm run pack:local
-npm install -g ./dist/texere-0.1.0.tgz
-texere install
+npm run texere -- install
 ```
 
-For a one-time install without a global CLI, run `npx --yes --package=./texere-0.1.0.tgz texere install` beside the tarball. From source, `node cli.mjs install` works without development dependencies.
+<details>
+<summary>Install from an npm package or specify a destination</summary>
 
-The npm command installs the CLI. The second command copies the skill into `$CODEX_HOME/skills/texere` or `~/.codex/skills/texere`. Specify a different parent with `texere install ./my-skills`. Existing destinations are protected. The CLI does not remove older skills.
-
-## Make a film
-
-Ask your agent in the project directory.
-
-> $texere Make a 20-second launch film from this project. Compare two openings using our assets. Write the plan in Spanish and the film in English. Include a page for timed feedback.
-
-Choose any language for conversation, pages, film, narration or captions. English instructions do not constrain the result. When unspecified, the agent follows the conversation and the intended audience.
-
-The [skill](skills/texere/SKILL.md) checks evidence, selects a direction and produces the film with available tools. Ask for a plan only to stop before rendering. For full production, open **plan.html** to evaluate the recommendation and **review.html** to comment on the cut. Copy feedback into the conversation before closing. Changes to a plan do not rerender the film automatically.
-
-## Offline tools
+If you have the npm package in `dist/`, run this from the repository root.
 
 ```sh
-texere --version
-texere board intake.html
-texere board plan.html plan.json
-texere pages delivery plan.json review.json
+npx ./dist/texere-0.1.0.tgz install
 ```
 
-The optional intake exports a JSON draft. The plan needs a completed timeline. Paired pages require matching project names, an MP4 and scene times. Use new output paths. Read [file formats and language settings](skills/texere/references/contracts.md) for examples. Template labels default to English and support supplied translations.
+| Destination | Command from the repository root |
+| --- | --- |
+| Codex | `npm run texere -- install --agent codex` |
+| Claude Code | `npm run texere -- install --agent claude` |
+| All detected destinations | `npm run texere -- install --agent all` |
+| Custom folder | `npm run texere -- install ./skills` |
 
-In the source repository, open [Night Crossing](examples/night-crossing/plan.html) locally or try the [examples](examples/README.md). The demo and production sources stay outside the npm package.
+</details>
 
-## Development and verification
+## Example prompts
 
-See [Contributing](CONTRIBUTING.md) for setup, commit conventions and release checks.
+Select Texere in your agent and start with what you have.
 
-Install development dependencies with `npm ci`. Browser tests use Chrome. Install FFmpeg and FFprobe on PATH for media inspection and rendering. The sample rebuild uses `npm run film`. Computer control, Canvas, C++ and Blender are optional production routes.
+**Check your footage**
 
-```sh
-npm test
-npm run audit:film -- --find desktop opening
-npm run audit:film -- --reference bJldMYfRvMQ
-npm run verify:film -- film.mp4 audit.json
-npm publish ./dist/texere-0.1.0.tgz --dry-run
-```
+> Review these screenshots and recordings. Which features can I already show clearly? Give me a prioritized list of shots I still need.
 
-Use [delivery checks](skills/texere/evaluation/delivery.md) to prepare audit.json. An exit code of 2 requests review, including holds, repeated layouts, overlap and similar audio envelopes. Check flagged frames and listen through the final mix. For intentional silence see [media reports](skills/texere/references/contracts.md).
+**Compare openings**
 
-References are for research. Use original or authorized assets and check each recording's terms and credits. The [music directory](skills/texere/references/music-sources.json) supplies links only. Texere is independent of OpenAI. See the [MIT License](LICENSE).
+> Storyboard two openings from the same recording. Start one with the result and the other with the action. Show them side by side and wait for my pick before editing.
+
+**Make a launch film**
+
+> Make a 20-second launch film in English for this project. Pick one feature with a clear before and after. Make it easy to follow for someone seeing the product for the first time. Keep the interface sounds and skip the voiceover.
+
+## Deliverables
+
+A full production includes the film and two pages you can open in a browser. Preview the storyboard, pacing and music in `plan.html`. In `review.html`, pause on a shot, leave a note and copy the timestamped feedback into chat.
+
+[Example files](examples/README.md) · [Contributing](CONTRIBUTING.md) · [MIT license](LICENSE)

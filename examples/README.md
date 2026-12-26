@@ -9,8 +9,8 @@ Open [the plan](night-crossing/plan.html) locally. Choose **Send** to replay the
 Run from the repository root with Node.js 20+. The two JSON files demonstrate the built-in templates. The finished example above uses custom pages.
 
 ```sh
-node cli.mjs board plan.html examples/plan/plan.json
-node cli.mjs pages screening examples/plan/plan.json examples/plan/review.json
+npm run texere -- board plan.html examples/plan/plan.json
+npm run texere -- pages screening examples/plan/plan.json examples/plan/review.json
 node skills/texere/scripts/gaps.mjs examples/plan/review.json
 ```
 
