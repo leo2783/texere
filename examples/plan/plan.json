@@ -1,0 +1,17 @@
+{
+  "name": "Night Crossing",
+  "audience": "First-time filmmakers",
+  "direction": "Cut to night as a train enters a tunnel.",
+  "assets": "Train, mountains and tunnel illustrations",
+  "goal": "Show how an edit joins three drawings into one journey.",
+  "ratio": "16:9",
+  "length": "22 seconds",
+  "sound": "Plucked strings give way to sustained notes.",
+  "beats": [
+    {"at":0,"visual":"Three drawings and the request."},
+    {"at":4.1,"visual":"Compare the day and night shots."},
+    {"at":7.75,"visual":"Follow the train across the bridge."},
+    {"at":12.5,"visual":"Reveal the moonlit city."},
+    {"at":18.5,"visual":"Send a request with $texere."}
+  ]
+}

@@ -1,0 +1,24 @@
+<!doctype html><html lang=en><meta charset=utf-8><meta name=viewport content="width=device-width,initial-scale=1"><title>Texere • Night Crossing • Review</title>
+<link rel=stylesheet href=style.css>
+<header><b>Texere · R4 · 22s</b><a href=plan.html>View the plan</a></header>
+<main>
+<video id=film controls playsinline preload=metadata src=film.mp4></video>
+<nav id=chapters aria-label="Jump to a section"></nav>
+<h2>Leave a note</h2>
+<label for=note>Comment time <output id=stamp>00:00.00</output></label>
+<textarea id=note placeholder="What should change?"></textarea>
+<button id=add>Add note</button>
+<div id=results hidden><pre id=notes></pre><button id=copy>Copy feedback</button><p id=status>Copy and paste into chat before closing. Notes stay on this page.</p></div>
+</main>
+<script>
+const byId=id=>document.getElementById(id),v=byId('film'),msg=byId('note'),entries=[]
+const stamp=t=>'00:'+t.toFixed(2).padStart(5,'0')
+const at=[0,4.1,7.75,11.4,12.5,13.3,18.5]
+at.forEach(t=>{const b=document.createElement('button'); b.textContent=stamp(t);b.onclick=()=>{v.pause();v.currentTime=t};byId('chapters').append(b)})
+v.ontimeupdate=()=>{byId('stamp').textContent=stamp(msg.value ? pinned??v.currentTime : v.currentTime);Array.from(byId('chapters').children).forEach((b,i)=>b.setAttribute('aria-pressed',v.currentTime>=at[i]&&v.currentTime<(at[i+1]||23)))}
+let pinned
+msg.onfocus=()=>{v.pause();if(!msg.value)pinned=v.currentTime}
+msg.oninput=()=>{if(!msg.value)pinned=undefined;else if(pinned===undefined)pinned=v.currentTime;byId('stamp').textContent=stamp(pinned??v.currentTime)}
+byId('add').onclick=()=>{if(!msg.value.trim())return msg.focus();entries.push(stamp(pinned??v.currentTime)+'  '+msg.value.trim());msg.value='';pinned=undefined;byId('stamp').textContent=stamp(v.currentTime);byId('notes').textContent='Texere / Night Crossing R4\n'+entries.join('\n');byId('results').hidden=false;byId('status').textContent='Copy and paste into chat before closing. Notes stay on this page.'}
+byId('copy').onclick=async()=>{try{await navigator.clipboard.writeText(byId('notes').textContent);byId('status').textContent='Copied. Paste into chat before closing.'}catch{window.getSelection().selectAllChildren(byId('notes'));byId('status').textContent='Use your device’s Copy command, then paste into chat.'}}
+</script></html>
