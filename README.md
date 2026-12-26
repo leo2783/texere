@@ -1,6 +1,6 @@
 # <img src="https://raw.githubusercontent.com/leo2783/texere/main/skills/texere/assets/logo.svg" width="44" height="44" alt=""> Texere
 
-English · [繁體中文](https://github.com/leo2783/texere/blob/main/README.zh-TW.md) · [npm](https://www.npmjs.com/package/texere) · [Releases](https://github.com/leo2783/texere/releases)
+English · [繁體中文](https://github.com/leo2783/texere/blob/main/README.zh-TW.md) · [Website](https://leo2783.github.io/texere/?lang=en) · [npm](https://www.npmjs.com/package/texere) · [Releases](https://github.com/leo2783/texere/releases)
 
 Texere is an agent skill for making product launch films from a working project, screenshots or screen recordings. Go from storyboard to finished film, or start with a list of shots you still need.
 

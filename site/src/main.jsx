@@ -1,0 +1,135 @@
+import React, { useEffect, useRef, useState } from 'react'
+import { createRoot } from 'react-dom/client'
+import '@fontsource/literata/latin-600.css'
+import '@fontsource/literata/latin-600-italic.css'
+import '@fontsource-variable/manrope'
+import '@fontsource/noto-serif-tc/700.css'
+import './style.css'
+import './explore.css'
+import { Labels, Icon, Install } from './controls.jsx'
+import { Explore } from './Explore.jsx'
+import logo from '../../skills/texere/assets/logo.svg'
+import film from '../../examples/night-crossing/film.mp4'
+import poster from './daylight.webp'
+
+const repo = 'https://github.com/leo2783/texere'
+
+const labels = {
+  en: {
+    flow: 'Deliverables', install: 'Get started',
+    lang: 'en', title: 'Agent skill for product launch films', docs: 'Docs', guide: '#quick-start',
+    heading: <>An agent skill for<br/><em>launch films.</em></>,
+    description: 'Give Codex or Claude Code your project, screenshots or recordings. Texere guides your agent through storyboarding, editing and review.',
+    copy: 'Copy install command', copied: 'Copied', select: 'Copy the selected text',
+    play: 'Play the example film Night Crossing', error: 'Open the film on GitHub',
+  },
+  zh: {
+    flow: '交付內容', install: '安裝與使用',
+    lang: 'zh-Hant', title: '產品宣傳片製作 Skill', docs: '使用說明', guide: '/blob/main/README.zh-TW.md#快速開始',
+    heading: <>用 Agent 製作<br/><em>產品宣傳片</em></>,
+    description: 'Texere 是 Codex 和 Claude Code 的製片 Skill。提供專案、截圖或錄影，就能規劃分鏡、剪輯和審片。',
+    copy: '複製安裝指令', copied: '已複製', select: '請手動複製',
+    play: '播放製作範例《Night Crossing》', error: '在 GitHub 開啟影片',
+  },
+}
+
+function initialLanguage() {
+  const query = new URLSearchParams(location.search).get('lang')
+  if (query === 'zh' || query === 'en') return query
+  try {
+    const saved = localStorage.getItem('texere.language')
+    if (saved === 'zh' || saved === 'en') return saved
+  } catch { /* Storage can be disabled. */ }
+  return navigator.language.startsWith('zh') ? 'zh' : 'en'
+}
+
+function Header({ language, changeLanguage, text }) {
+  const other = language === 'zh' ? 'en' : 'zh'
+  return <header>
+    <div className="brand"><img width="44" height="44" src={logo} alt=""/>Texere</div>
+    <nav>
+      <a className="jump" href="#install">{text.install}</a>
+      <a className="jump" href="#workflow">{text.flow}</a>
+      <a href={repo + text.guide}>{text.docs}</a>
+      <a href={repo} aria-label="GitHub">
+        <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">
+          <path d="M12 .7a11.6 11.6 0 0 0-3.7 22.6c.6.1.8-.3.8-.6v-2.3c-3.2.7-3.9-1.4-3.9-1.4-.5-1.4-1.3-1.7-1.3-1.7-1.1-.7.1-.7.1-.7 1.1.1 1.7 1.2 1.7 1.2 1.1 1.8 2.8 1.3 3.5 1 .1-.8.4-1.3.7-1.6-2.6-.3-5.3-1.3-5.3-5.7 0-1.3.5-2.3 1.2-3.2-.1-.3-.5-1.5.2-3.1 0 0 1-.3 3.2 1.2a11 11 0 0 1 5.8 0C17.2 4.9 18.2 5.2 18.2 5.2c.7 1.6.3 2.8.2 3.1.7.9 1.2 1.9 1.2 3.2 0 4.5-2.7 5.4-5.3 5.7.4.4.8 1.1.8 2.2v3.3c0 .3.2.7.8.6A11.6 11.6 0 0 0 12 .7Z"/>
+        </svg>
+        <span>GitHub</span>
+      </a>
+      <button lang={labels[other].lang} onClick={() => changeLanguage(other)}>
+        <Icon><circle cx="12" cy="12" r="10"/><ellipse cx="12" cy="12" rx="4" ry="10"/><path d="M2 12h20"/></Icon>
+        {other === 'zh' ? '中文' : 'English'}
+      </button>
+    </nav>
+  </header>
+}
+
+function Screening({ text }) {
+  const player = useRef(null)
+  const [started, setStarted] = useState(false)
+  const [failed, setFailed] = useState(false)
+
+  function play() {
+    const video = player.current
+    setStarted(true)
+    video.play().catch(error => {
+      if (error.name !== 'AbortError') setStarted(false)
+    })
+  }
+
+  return <section className="player" aria-label="Night Crossing">
+    <video ref={player} src={film} poster={poster} aria-label="Night Crossing"
+      playsInline preload="metadata" controls={started}
+      onError={() => setFailed(true)} />
+    {failed ? <a className="error" href={repo + '/blob/main/examples/night-crossing/film.mp4'}>{text.error}</a> :
+      !started && <button className="play" onClick={play} aria-label={text.play}>
+        <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6 4a1 1 0 0 1 1.5-.87l14 8a1 1 0 0 1 0 1.74l-14 8A1 1 0 0 1 6 20Z"/></svg>
+      </button>}
+    {!started && !failed && <span className="duration">0:22</span>}
+  </section>
+}
+
+function App() {
+  const [language, setLanguage] = useState(initialLanguage)
+  const text = labels[language]
+  useEffect(() => {
+    // The browser may resolve a deep link before React mounts its target.
+    const target = document.getElementById(location.hash.slice(1))
+    target?.scrollIntoView()
+  }, [])
+  useEffect(() => {
+    document.documentElement.lang = text.lang
+    document.title = 'Texere — ' + text.title
+    document.querySelector('meta[name=description]').content = text.title + ' · ' + text.description
+  }, [text])
+
+  function changeLanguage(next) {
+    setLanguage(next)
+    const url = new URL(location.href)
+    url.searchParams.set('lang', next)
+    history.replaceState(null, '', url)
+    try { localStorage.setItem('texere.language', next) } catch { /* The URL retains the choice. */ }
+  }
+
+  return <Labels.Provider value={text}>
+    <link rel="icon" href={logo}/>
+    <Header language={language} changeLanguage={changeLanguage} text={text}/>
+    <main>
+      <div className="desk">
+        <div className="intro">
+          <h1>{text.heading}</h1>
+          <p>{text.description}</p>
+          <div className="actions">
+            <Install/>
+            <a href="#install">{text.install}</a>
+          </div>
+        </div>
+        <Screening text={text}/>
+      </div>
+      <Explore language={language}/>
+    </main>
+  </Labels.Provider>
+}
+
+createRoot(document.getElementById('root')).render(<App/>)
