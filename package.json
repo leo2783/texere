@@ -11,17 +11,18 @@
     "node": ">=20"
   },
   "bin": {
-    "texere": "cli.mjs"
+    "texere": "bin/texere.mjs"
   },
   "files": [
-    "cli.mjs",
+    "bin/texere.mjs",
     "skills/texere",
     "README.zh-TW.md"
   ],
   "scripts": {
+    "texere": "node bin/texere.mjs",
     "test": "node --test test/skill.test.mjs test/audit.test.mjs test/delivery.test.mjs",
     "audit:film": "node skills/texere/scripts/audit.mjs",
-    "board": "node cli.mjs board",
+    "board": "node bin/texere.mjs board",
     "film": "node examples/night-crossing/render.mjs",
     "prepack": "npm test",
     "verify:film": "node skills/texere/scripts/delivery.mjs",

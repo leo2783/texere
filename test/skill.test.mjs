@@ -6,14 +6,38 @@ import {tmpdir} from 'node:os'
 import {spawnSync} from 'node:child_process'
 import {gaps} from '../skills/texere/scripts/gaps.mjs'
 import {board} from '../skills/texere/scripts/board.mjs'
-import {existsSync,readdirSync} from 'node:fs'
+import {existsSync,readdirSync,mkdirSync} from 'node:fs'
 import {dirname,relative} from 'node:path'
+test('安裝前選擇 Agent，批次安裝保留既有版本',t=>{
+  const root=mkdtempSync(join(tmpdir(),'texere-'))
+  t.after(()=>rmSync(root,{recursive:true,force:true}))
+  const codex=join(root,'custom-codex'),claude=join(root,'custom-claude')
+  const env={...process.env,CODEX_HOME:codex,CLAUDE_CONFIG_DIR:claude}
+  const run=(...args)=>spawnSync(process.execPath,['bin/texere.mjs','install',...args],{env,encoding:'utf8'})
+  const skill=dir=>join(dir,'skills','texere','SKILL.md')
+  assert.equal(run('--agent','all').status,1)
+  assert.equal(run('--agent','unknown').status,1)
+  assert.deepEqual(readdirSync(root),[])
+  mkdirSync(codex)
+  const unattended=run()
+  assert.equal(unattended.status,1)
+  assert.match(unattended.stdout,/custom-codex/)
+  assert.equal(existsSync(skill(codex)),false)
+  assert.equal(run('--agent','claude').status,0)
+  assert.ok(existsSync(skill(claude)))
+  assert.equal(existsSync(skill(codex)),false)
+  writeFileSync(skill(claude),'keep')
+  assert.equal(run('--agent','all').status,0)
+  assert.equal(readFileSync(skill(claude),'utf8'),'keep')
+  assert.ok(existsSync(skill(codex)))
+  assert.equal(run('--agent','codex').status,1)
+})
 test('安裝副本生成可離線使用的企劃並保護既有檔案',t=>{
   const root=mkdtempSync(join(tmpdir(),'cv-'))
   t.after(()=>rmSync(root,{recursive:true,force:true}))
   function run(...args){return spawnSync(process.execPath,args,{encoding:'utf8'}).status}
-  assert.equal(run('cli.mjs','install',root),0)
-  assert.equal(run('cli.mjs','install',root),1)
+  assert.equal(run('bin/texere.mjs','install',root),0)
+  assert.equal(run('bin/texere.mjs','install',root),1)
   const path=join(root,'texere')
   assert.equal(readFileSync(join(path,'LICENSE'),'utf8'),readFileSync('LICENSE','utf8'))
   const config=readFileSync(join(path,'agents/openai.yaml'),'utf8')
@@ -43,7 +67,7 @@ test('安裝副本生成可離線使用的企劃並保護既有檔案',t=>{
   const s=readFileSync(html,'utf8')
   assert.equal(s.match(/<script>/g).length,1)
   new Function(s.split('<script>')[1].split('</script>')[0])
-  assert.equal(run('cli.mjs','board',html),1)
+  assert.equal(run('bin/texere.mjs','board',html),1)
 })
 test('入口可到達所有模組，連結指向套件內檔案',()=>{
   const root='skills/texere',seen=new Set()
@@ -87,7 +111,7 @@ test('雙頁保留企劃和互連，審片不帶內部註記',t=>{
   writeFileSync(plan,JSON.stringify({name:'產品',goal:'展示匯出',audience:'開發者',direction:'先看輸出成果',assets:'錄屏',sound:'無聲',ratio:'16:9',length:'15 秒',beats:[{at:0,visual:'下載的檔案展開'}]}))
   writeFileSync(join(root,'cut.mp4'),Buffer.from([0,0,0,12,102,116,121,112,0,0,0,0]))
   writeFileSync(review,JSON.stringify({name:'產品',review:{question:'內部問題',reason:'內部理由',claims:[{evidence:'內部驗證'}],cuts:[{name:'初剪',file:'cut.mp4',why:'內部判斷',scenes:[{at:0,title:'成果',note:'內部註記'}]}]}}))
-  const run=()=>spawnSync(process.execPath,['cli.mjs','pages',folder,plan,review])
+  const run=()=>spawnSync(process.execPath,['bin/texere.mjs','pages',folder,plan,review])
   assert.equal(run().status,0)
   const a=readFileSync(join(folder,'plan.html'),'utf8'),b=readFileSync(join(folder,'review.html'),'utf8')
   assert.ok(a.includes('Approve this version')&&a.includes('下載的檔案展開')&&a.includes('展示匯出')&&a.includes('href="review.html"'))

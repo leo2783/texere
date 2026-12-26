@@ -122,7 +122,7 @@ test('安裝後離線檢查影片。保留合理定鏡，缺配樂或靜音分�
   const file=join(dir,'card.mp4'),data=join(dir,'audit.json')
   const result=spawnSync('ffmpeg',['-v','error','-f','lavfi','-i','color=white:s=160x90:d=3','-c:v','libx264',file])
   assert.equal(result.status,0,result.stderr.toString())
-  assert.equal(spawnSync(process.execPath,['cli.mjs','install',dir]).status,0)
+  assert.equal(spawnSync(process.execPath,['bin/texere.mjs','install',dir]).status,0)
   const plan={reference:null,sound:{mode:'silent',reason:'無聲展示牆'},shots:[{from:0,to:3,surface:'graphic',gain:'閱讀地址',holdReason:'保留閱讀時間'}]}
   function run(status){
     writeFileSync(data,JSON.stringify(plan))
