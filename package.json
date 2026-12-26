@@ -1,0 +1,34 @@
+{
+  "name": "texere",
+  "version": "0.1.0",
+  "description": "An agent skill for planning, producing and reviewing product launch films with offline references and HTML previews.",
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/leo2783/campaign_video_skill.git"
+  },
+  "engines": {
+    "node": ">=20"
+  },
+  "bin": {
+    "texere": "cli.mjs"
+  },
+  "files": [
+    "cli.mjs",
+    "skills/texere",
+    "README.zh-TW.md"
+  ],
+  "scripts": {
+    "test": "node --test test/skill.test.mjs test/audit.test.mjs test/delivery.test.mjs",
+    "audit:film": "node skills/texere/scripts/audit.mjs",
+    "board": "node cli.mjs board",
+    "film": "node examples/night-crossing/render.mjs",
+    "prepack": "npm test",
+    "verify:film": "node skills/texere/scripts/delivery.mjs",
+    "pack:local": "node -e \"require('node:fs').mkdirSync('dist',{recursive:true})\" && npm pack --pack-destination dist"
+  },
+  "devDependencies": {
+    "@napi-rs/canvas": "^1.2.1",
+    "playwright-core": "^1.66.1"
+  }
+}
