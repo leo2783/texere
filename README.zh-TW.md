@@ -4,7 +4,7 @@
 
 Texere 是一套製作產品宣傳片的 Agent Skill。提供專案、截圖或螢幕錄影，就能從分鏡企劃做到成片。素材還沒備齊時，也可以先找出缺少的鏡頭。
 
-![以 Texere 製作的 22 秒短片《Night Crossing》](https://raw.githubusercontent.com/leo2783/texere/main/examples/night-crossing/preview.webp)
+https://github.com/user-attachments/assets/5eccafe8-7a7b-4769-a9b8-bc574220b254
 
 ## 快速開始
 

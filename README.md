@@ -4,7 +4,7 @@ English · [繁體中文](https://github.com/leo2783/texere/blob/main/README.zh-
 
 Texere is an agent skill for making product launch films from a working project, screenshots or screen recordings. Go from storyboard to finished film, or start with a list of shots you still need.
 
-![Night Crossing, a 22-second film made with Texere](https://raw.githubusercontent.com/leo2783/texere/main/examples/night-crossing/preview.webp)
+https://github.com/user-attachments/assets/5eccafe8-7a7b-4769-a9b8-bc574220b254
 
 ## Quick start
 
