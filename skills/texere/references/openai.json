@@ -1,0 +1,1091 @@
+[
+  {
+    "id": "jgPRijtENYI",
+    "title": "GPT-6.3 Astra at work",
+    "seconds": 26,
+    "route": 0,
+    "tag": "Data montage",
+    "visual": "5s Edge-to-edge collage. 10s Two centered lines on white. 13s Same text above a large central number. 20s Close-up of an interior model.",
+    "adapt": "Let viewers read the baseline, move it to the margin and put the number in its place.",
+    "audio": "Drums enter near 13s, recurring about every 0.52s later. Electronic tail.",
+    "source": "OpenAI",
+    "space": {
+      "from": 10,
+      "to": 13,
+      "start": "Two centered lines on white",
+      "end": "Same text above a large central number",
+      "check": "Keep the baseline legible while the number takes center."
+    },
+    "audioEdit": "Align the key figure to the drum entrance and allow comparison time.",
+    "transfer": {
+      "intent": "Keep the comparison visible as a sourced result takes center.",
+      "action": "Let viewers read the baseline, move it to the margin and put the number in its place.",
+      "avoid": "Separate percentage cards that lose context.",
+      "check": "Can you see the number and its denominator or comparison group together?"
+    },
+    "samples": [
+      {
+        "at": 5,
+        "frame": "Edge-to-edge collage"
+      },
+      {
+        "at": 10,
+        "frame": "Two centered lines on white"
+      },
+      {
+        "at": 13,
+        "frame": "Same text above a large central number"
+      },
+      {
+        "at": 20,
+        "frame": "Close-up of an interior model"
+      }
+    ]
+  },
+  {
+    "id": "bJldMYfRvMQ",
+    "title": "Introducing ChatGPT Images 2.6",
+    "seconds": 35,
+    "route": 1,
+    "tag": "Interactive iteration",
+    "visual": "4s Single image on white. 7s Three images side by side, center largest. 10s Tilted overlapping images with stars beyond the frame. 17s One image and input bar. 21s Beams from glasses. 28s Full-frame close-up.",
+    "adapt": "Contrast open space with a full frame.",
+    "audio": "Music drops near 16s, typing remains and the beat returns near 18s.",
+    "source": "OpenAI",
+    "audioEdit": "Drop music during follow-up input, keep interaction sound and reveal on the returning beat at original speed.",
+    "space": {
+      "from": 7,
+      "to": 10,
+      "start": "Three images side by side, center largest",
+      "end": "Tilted overlapping images with stars beyond the frame",
+      "check": "Foreground covers part of the rear image while focus stays clear."
+    },
+    "transfer": {
+      "intent": "Narrow alternatives for one request to a verifiable result.",
+      "action": "Contrast open space with a full frame. Move the selected object over its neighbors and show the edit on the same detail.",
+      "avoid": "A carousel followed by an unrelated hero image.",
+      "check": "Without titles can you track one candidate through revision?"
+    },
+    "samples": [
+      {
+        "at": 4,
+        "frame": "Single image on white"
+      },
+      {
+        "at": 7,
+        "frame": "Three images side by side, center largest"
+      },
+      {
+        "at": 10,
+        "frame": "Tilted overlapping images with stars beyond the frame"
+      },
+      {
+        "at": 17,
+        "frame": "One image and input bar"
+      },
+      {
+        "at": 21,
+        "frame": "Beams from glasses"
+      },
+      {
+        "at": 28,
+        "frame": "Full-frame close-up"
+      }
+    ]
+  },
+  {
+    "id": "k6k-l4MAPCg",
+    "title": "Introducing OpenAI Voyager",
+    "seconds": 78,
+    "route": 2,
+    "tag": "Engineering wireframe",
+    "visual": "8s Grid and text. 23s Blue and yellow mechanical section. 39s Green structural lines.",
+    "adapt": "Align sketch, section and object at one joint.",
+    "audio": null,
+    "source": "OpenAI",
+    "transfer": {
+      "intent": "Use registration to explain how structure becomes a working product.",
+      "action": "Align sketch, section and object at one joint. Reveal material along the contour and operate the part.",
+      "avoid": "Three separate comparison panels.",
+      "check": "Does the joint align and clarify a function?"
+    },
+    "samples": [
+      {
+        "at": 8,
+        "frame": "Grid and text"
+      },
+      {
+        "at": 23,
+        "frame": "Blue and yellow mechanical section"
+      },
+      {
+        "at": 39,
+        "frame": "Green structural lines"
+      }
+    ]
+  },
+  {
+    "id": "DqJv5m-Tr6s",
+    "title": "Introducing GPT-6.3 Astra",
+    "seconds": 129,
+    "route": 2,
+    "tag": "Continuous camera",
+    "visual": "13s Gridded globe. 38s Harbor. 64s Sea surface. 116s Race car.",
+    "adapt": "Test two shots first.",
+    "audio": null,
+    "source": "OpenAI",
+    "transfer": {
+      "intent": "Hand movement from one setting to a new subject.",
+      "action": "Test two shots first. Cut in motion, match exit and entry direction and position, then reveal a result.",
+      "avoid": "Stopping before every whole-image pan.",
+      "check": "Does the eye follow the motion to useful information?"
+    },
+    "samples": [
+      {
+        "at": 13,
+        "frame": "Gridded globe"
+      },
+      {
+        "at": 38,
+        "frame": "Harbor"
+      },
+      {
+        "at": 64,
+        "frame": "Sea surface"
+      },
+      {
+        "at": 116,
+        "frame": "Race car"
+      }
+    ]
+  },
+  {
+    "id": "IsL4dVezs18",
+    "title": "GPT-6 with Intelligent UI",
+    "seconds": 70,
+    "route": 1,
+    "tag": "Problem and contrast",
+    "visual": "29s Scattered papers. 42s Car repair diagram. 56s Paper folding steps.",
+    "adapt": "Keep props fixed.",
+    "audio": null,
+    "source": "OpenAI",
+    "transfer": {
+      "intent": "Compare an obstacle with the change after intervention.",
+      "action": "Keep props fixed. Show the sticking point, necessary operation and completion of the same action.",
+      "avoid": "Side-by-side states without proof of new ability.",
+      "check": "Can behavior identify the solution without labels?"
+    },
+    "samples": [
+      {
+        "at": 29,
+        "frame": "Scattered papers"
+      },
+      {
+        "at": 42,
+        "frame": "Car repair diagram"
+      },
+      {
+        "at": 56,
+        "frame": "Paper folding steps"
+      }
+    ]
+  },
+  {
+    "id": "1QNsdr-Qx_I",
+    "title": "Introducing GPT-6 Astra",
+    "seconds": 162,
+    "route": 2,
+    "tag": "Historical echo",
+    "visual": "16s Back view before a large curtain. 32s Rocket drawing. 149s Rocket returns.",
+    "adapt": "Plant a shape and action early.",
+    "audio": null,
+    "source": "OpenAI",
+    "transfer": {
+      "intent": "Connect attempts across eras through a recognizable object.",
+      "action": "Plant a shape and action early. Match them across time or locations and finish on a functioning object.",
+      "avoid": "Alternating dates and unrelated photos.",
+      "check": "Without dates can you identify the goal and changed outcome?"
+    },
+    "samples": [
+      {
+        "at": 16,
+        "frame": "Back view before a large curtain"
+      },
+      {
+        "at": 32,
+        "frame": "Rocket drawing"
+      },
+      {
+        "at": 149,
+        "frame": "Rocket returns"
+      }
+    ]
+  },
+  {
+    "id": "PTuBIC_1tmc",
+    "title": "Meet Skydive in ChatGPT",
+    "seconds": 139,
+    "route": 1,
+    "tag": "Work in context",
+    "visual": "14s Person pouring a drink. 28s Calendar. 70s Screen back to person.",
+    "adapt": "Leave a task unfinished, bridge the command to visible response and resume the action.",
+    "audio": null,
+    "source": "OpenAI",
+    "transfer": {
+      "intent": "Introduce the tool through immediate need and return to the reaction.",
+      "action": "Leave a task unfinished, bridge the command to visible response and resume the action.",
+      "avoid": "An introduction followed only by interface steps.",
+      "check": "Would removing the tool shot leave the change unexplained?"
+    },
+    "samples": [
+      {
+        "at": 14,
+        "frame": "Person pouring a drink"
+      },
+      {
+        "at": 28,
+        "frame": "Calendar"
+      },
+      {
+        "at": 70,
+        "frame": "Screen back to person"
+      }
+    ]
+  },
+  {
+    "id": "Ja10jidCRf8",
+    "title": "Create live music videos with Skydive",
+    "seconds": 52,
+    "route": 2,
+    "tag": "Live performance",
+    "visual": "10s Projection behind singer. 21s Planet. 42s Cloudscape.",
+    "adapt": "Lock the foreground performer, vary the backdrop with events and maintain occlusion and light.",
+    "audio": null,
+    "source": "OpenAI",
+    "transfer": {
+      "intent": "Make a change in the environment the output.",
+      "action": "Lock the foreground performer, vary the backdrop with events and maintain occlusion and light.",
+      "avoid": "A stage thumbnail beside effect labels.",
+      "check": "Can the foreground anchor comparison and locate the change?"
+    },
+    "samples": [
+      {
+        "at": 10,
+        "frame": "Projection behind singer"
+      },
+      {
+        "at": 21,
+        "frame": "Planet"
+      },
+      {
+        "at": 42,
+        "frame": "Cloudscape"
+      }
+    ]
+  },
+  {
+    "id": "v7i4x1S1PqQ",
+    "title": "Closing Day",
+    "seconds": 134,
+    "route": 1,
+    "tag": "Short narrative",
+    "visual": "13s Ensemble. 40s Phone. 80s Second interaction. 107s Crowd celebrating.",
+    "adapt": "Show the setback, the choice, only the operation that turns events and the reaction.",
+    "audio": null,
+    "source": "OpenAI",
+    "transfer": {
+      "intent": "Connect obstacle, decision and consequence through a character goal.",
+      "action": "Show the setback, the choice, only the operation that turns events and the reaction.",
+      "avoid": "Feature names as plot twists.",
+      "check": "Would the reaction still make sense without the product? Find the pivotal decision."
+    },
+    "samples": [
+      {
+        "at": 13,
+        "frame": "Ensemble"
+      },
+      {
+        "at": 40,
+        "frame": "Phone"
+      },
+      {
+        "at": 80,
+        "frame": "Second interaction"
+      },
+      {
+        "at": 107,
+        "frame": "Crowd celebrating"
+      }
+    ]
+  },
+  {
+    "id": "HFM3se4lNiw",
+    "title": "Introducing the Codex app",
+    "seconds": 261,
+    "route": 1,
+    "tag": "Task demo",
+    "visual": "6s Window view and presenter. 26s Main workspace with presenter at right. 130s Browser result. 182s Interface and code detail.",
+    "adapt": "Establish the setting, follow the action into the workspace and enlarge the proof.",
+    "audio": null,
+    "source": "OpenAI",
+    "transfer": {
+      "intent": "Pass attention from task to operation to verifiable output.",
+      "action": "Establish the setting, follow the action into the workspace and enlarge the proof.",
+      "avoid": "A fixed frame with changing panels and chapter labels.",
+      "check": "Can viewers name the result changed by the action?"
+    },
+    "samples": [
+      {
+        "at": 6,
+        "frame": "Window view and presenter"
+      },
+      {
+        "at": 26,
+        "frame": "Main workspace with presenter at right"
+      },
+      {
+        "at": 130,
+        "frame": "Browser result"
+      },
+      {
+        "at": 182,
+        "frame": "Interface and code detail"
+      }
+    ]
+  },
+  {
+    "id": "PZxbaIp8PzE",
+    "title": "Cooking up a catering business with ChatGPT",
+    "seconds": 107,
+    "route": 1,
+    "tag": "Vertical documentary",
+    "visual": "10s Wok. 53s Vertical split screen. 75s Steamer. 96s Dining table.",
+    "adapt": "Film on a phone.",
+    "audio": null,
+    "source": "OpenAI",
+    "transfer": {
+      "intent": "Bring work back to the place of use.",
+      "action": "Film on a phone. Cut to the information affecting the next step, then show someone acting on it.",
+      "avoid": "Attractive phone footage unrelated to the work.",
+      "check": "Which decision loses its cause without the phone shot?"
+    },
+    "samples": [
+      {
+        "at": 10,
+        "frame": "Wok"
+      },
+      {
+        "at": 53,
+        "frame": "Vertical split screen"
+      },
+      {
+        "at": 75,
+        "frame": "Steamer"
+      },
+      {
+        "at": 96,
+        "frame": "Dining table"
+      }
+    ]
+  },
+  {
+    "id": "gzneGhpXwjU",
+    "title": "Introducing Sora 2",
+    "seconds": 1238,
+    "route": 0,
+    "tag": "Sample breakdown",
+    "visual": "123s Sample clip. 247s Explanation. 743s Phone and location side by side.",
+    "adapt": "Play one sample independently.",
+    "audio": null,
+    "source": "OpenAI",
+    "transfer": {
+      "intent": "Build expectation with output and revisit the conditions that shaped it.",
+      "action": "Play one sample independently. Hold the key difference and verify which setting produced it.",
+      "avoid": "Chaining samples with titles until the example upstages the product.",
+      "check": "Can viewers link the visible trait to a controllable setting?"
+    },
+    "samples": [
+      {
+        "at": 123,
+        "frame": "Sample clip"
+      },
+      {
+        "at": 247,
+        "frame": "Explanation"
+      },
+      {
+        "at": 743,
+        "frame": "Phone and location side by side"
+      }
+    ]
+  },
+  {
+    "id": "8UWKxJbjriY",
+    "title": "Introducing ChatGPT Atlas",
+    "seconds": 1335,
+    "route": 1,
+    "tag": "Team demonstration",
+    "visual": "133s Three people talking. 400s Screen and speaker. 935s Website demo.",
+    "adapt": "Establish participants, give controls space and keep small speaker insets clear of buttons.",
+    "audio": null,
+    "source": "OpenAI",
+    "transfer": {
+      "intent": "Transfer attention with the task as operators change.",
+      "action": "Establish participants, give controls space and keep small speaker insets clear of buttons. Return at handoff.",
+      "avoid": "Identical speaker layouts with no task progress.",
+      "check": "Can you follow one task through the handoff?"
+    },
+    "samples": [
+      {
+        "at": 133,
+        "frame": "Three people talking"
+      },
+      {
+        "at": 400,
+        "frame": "Screen and speaker"
+      },
+      {
+        "at": 935,
+        "frame": "Website demo"
+      }
+    ]
+  },
+  {
+    "id": "N9NeQi2pE7U",
+    "title": "The Intelligence Age",
+    "seconds": 60,
+    "route": 2,
+    "tag": "Dot formation",
+    "visual": "6s Sparse large black dots on white. 12s Dense small dots form an outline with internal gaps. 24s White dots reach the edges on black.",
+    "adapt": "Vary radius, spacing and destination.",
+    "audio": null,
+    "source": "Third-party repost",
+    "space": {
+      "from": 6,
+      "to": 12,
+      "start": "Sparse large black dots on white",
+      "end": "Dense small dots form an outline with internal gaps",
+      "check": "Outline and negative space remain legible at small size."
+    },
+    "transfer": {
+      "intent": "Make the same elements form a new recognizable subject.",
+      "action": "Vary radius, spacing and destination. Preserve holes and settle when the outline resolves.",
+      "avoid": "Particles sprinkled over an unchanged layout.",
+      "check": "Does removing the dots destroy the necessary shape?"
+    },
+    "samples": [
+      {
+        "at": 6,
+        "frame": "Sparse large black dots on white"
+      },
+      {
+        "at": 12,
+        "frame": "Dense small dots form an outline with internal gaps"
+      },
+      {
+        "at": 24,
+        "frame": "White dots reach the edges on black"
+      }
+    ]
+  },
+  {
+    "id": "vimeo-1161130375",
+    "title": "Meet the Codex app · Launch film",
+    "seconds": 132.6325,
+    "tag": "Desktop window opening",
+    "url": "https://player.vimeo.com/video/1161130375?h=2470243d0c",
+    "page": "https://openai.com/index/introducing-the-codex-app/",
+    "source": "OpenAI",
+    "visual": "1.5s Black product name on white. 2.6s Single window centered on blue desktop at roughly two thirds width with sidebar and project name. 3.8s Cursor reaches project name. 4.2s Name enlarged beyond window edges. 4.6s Menu opens below the same position. 124.67s Blue desktop with result in front and overlapping workspace on right.",
+    "adapt": "Establish project and window together.",
+    "samples": [
+      {
+        "at": 1.5,
+        "frame": "Black product name on white"
+      },
+      {
+        "at": 2.6,
+        "frame": "Single window centered on blue desktop at roughly two thirds width with sidebar and project name"
+      },
+      {
+        "at": 3.8,
+        "frame": "Cursor reaches project name"
+      },
+      {
+        "at": 4.2,
+        "frame": "Name enlarged beyond window edges"
+      },
+      {
+        "at": 4.6,
+        "frame": "Menu opens below the same position"
+      },
+      {
+        "at": 124.67,
+        "frame": "Blue desktop with result in front and overlapping workspace on right"
+      }
+    ],
+    "audio": null,
+    "space": {
+      "from": 2.6,
+      "to": 4.6,
+      "start": "Single window centered on blue desktop at roughly two thirds width with sidebar and project name",
+      "end": "Menu opens below the same position",
+      "check": "Can you locate the expanded field from wide to close?"
+    },
+    "transfer": {
+      "intent": "Orient newcomers before their first selection.",
+      "action": "Establish project and window together. Push toward the resting cursor, open the menu when readable and widen for comparison after the result.",
+      "avoid": "Retaining the full frame while text stays tiny.",
+      "check": "Can you locate the expanded field from wide to close?"
+    }
+  },
+  {
+    "id": "vimeo-1160883473",
+    "title": "Codex · Website image update",
+    "seconds": 46.4333,
+    "tag": "Two desktop windows",
+    "url": "https://player.vimeo.com/video/1160883473?h=93c924cb55",
+    "page": "https://openai.com/index/introducing-the-codex-app/",
+    "source": "OpenAI",
+    "visual": "0.15s Skills panel left and text website right on blue desktop. 1.5s Skill list fills view with narrow website strip. 5s Readable input with blue desktop below. 23.68s Both windows return with text still present. 36.22s Food photo in the same website section.",
+    "adapt": "Establish the gap in the work, approach the decisive action and return to check the filled area.",
+    "samples": [
+      {
+        "at": 0.15,
+        "frame": "Skills panel left and text website right on blue desktop"
+      },
+      {
+        "at": 1.5,
+        "frame": "Skill list fills view with narrow website strip"
+      },
+      {
+        "at": 5,
+        "frame": "Readable input with blue desktop below"
+      },
+      {
+        "at": 23.68,
+        "frame": "Both windows return with text still present"
+      },
+      {
+        "at": 36.22,
+        "frame": "Food photo in the same website section"
+      }
+    ],
+    "audio": null,
+    "space": {
+      "from": 5,
+      "to": 36.22,
+      "start": "Readable input with blue desktop below",
+      "end": "Food photo in the same website section",
+      "check": "Can you map the change to the original location?"
+    },
+    "transfer": {
+      "intent": "Compare one location when tool and work occupy different windows.",
+      "action": "Establish the gap in the work, approach the decisive action and return to check the filled area.",
+      "avoid": "Typing followed by an unrelated beauty shot.",
+      "check": "Can you map the change to the original location?"
+    }
+  },
+  {
+    "id": "vimeo-1160883436",
+    "title": "Codex · Spreadsheet skill",
+    "seconds": 22.6,
+    "tag": "Desktop selection and input",
+    "url": "https://player.vimeo.com/video/1160883436?h=59383c30f7",
+    "page": "https://openai.com/index/introducing-the-codex-app/",
+    "source": "OpenAI",
+    "visual": "0.15s Skill dialog centered in a window on blue. 1s Close view of lower right button with background visible. 2.6s Spreadsheet entry highlighted. 3.4s Matching skill token and initial text with blue below. 8s Token remains while sentence grows. 17.63s Full window visible again.",
+    "adapt": "Move from workspace to option.",
+    "samples": [
+      {
+        "at": 0.15,
+        "frame": "Skill dialog centered in a window on blue"
+      },
+      {
+        "at": 1,
+        "frame": "Close view of lower right button with background visible"
+      },
+      {
+        "at": 2.6,
+        "frame": "Spreadsheet entry highlighted"
+      },
+      {
+        "at": 3.4,
+        "frame": "Matching skill token and initial text with blue below"
+      },
+      {
+        "at": 8,
+        "frame": "Token remains while sentence grows"
+      },
+      {
+        "at": 17.63,
+        "frame": "Full window visible again"
+      }
+    ],
+    "audio": null,
+    "space": {
+      "from": 2.6,
+      "to": 3.4,
+      "start": "Spreadsheet entry highlighted",
+      "end": "Matching skill token and initial text with blue below",
+      "check": "Can you identify the selection during the next action?"
+    },
+    "transfer": {
+      "intent": "Show how the chosen feature governs the next input.",
+      "action": "Move from workspace to option. Carry its label or icon across the cut into the next input.",
+      "avoid": "A click with no visible selection afterward.",
+      "check": "Can you identify the selection during the next action?"
+    }
+  },
+  {
+    "id": "vimeo-1160883454",
+    "title": "Codex · Linear issue lookup",
+    "seconds": 36.8333,
+    "tag": "Desktop integration",
+    "url": "https://player.vimeo.com/video/1160883454?h=6b6c0e2c83",
+    "page": "https://openai.com/index/introducing-the-codex-app/",
+    "source": "OpenAI",
+    "visual": "0.15s Linear details centered on blue desktop. 1.5s Closer view of lower right action. 3s Text in lower input. 5s Linear token visible. 18.79s Authentication window in front. 28.73s Query lines in workspace.",
+    "adapt": "Identify the tool, carry its token through the task and preserve authorization and return when relevant.",
+    "samples": [
+      {
+        "at": 0.15,
+        "frame": "Linear details centered on blue desktop"
+      },
+      {
+        "at": 1.5,
+        "frame": "Closer view of lower right action"
+      },
+      {
+        "at": 3,
+        "frame": "Text in lower input"
+      },
+      {
+        "at": 5,
+        "frame": "Linear token visible"
+      },
+      {
+        "at": 18.79,
+        "frame": "Authentication window in front"
+      },
+      {
+        "at": 28.73,
+        "frame": "Query lines in workspace"
+      }
+    ],
+    "audio": null,
+    "space": {
+      "from": 0.15,
+      "to": 1.5,
+      "start": "Linear details centered on blue desktop",
+      "end": "Closer view of lower right action",
+      "check": "Which service was queried and when was access granted?"
+    },
+    "transfer": {
+      "intent": "Clarify data sources across tool switches and authentication.",
+      "action": "Identify the tool, carry its token through the task and preserve authorization and return when relevant.",
+      "avoid": "Skipping from input to result without showing access.",
+      "check": "Which service was queried and when was access granted?"
+    }
+  },
+  {
+    "id": "vimeo-1160883395",
+    "title": "Codex · Scheduled automation",
+    "seconds": 10,
+    "tag": "Desktop detail and overview",
+    "url": "https://player.vimeo.com/video/1160883395?h=6bdce26806",
+    "page": "https://openai.com/index/introducing-the-codex-app/",
+    "source": "OpenAI",
+    "visual": "0.15s Upper left window detail with desktop above and left. 1.5s Automation selected in sidebar and central content changes. 3s Wider window with options. 5s Centered form over dim workspace. 8s Schedule and action button visible. 9.8s Full window on blue desktop.",
+    "adapt": "Frame entry and affected panel.",
+    "samples": [
+      {
+        "at": 0.15,
+        "frame": "Upper left window detail with desktop above and left"
+      },
+      {
+        "at": 1.5,
+        "frame": "Automation selected in sidebar and central content changes"
+      },
+      {
+        "at": 3,
+        "frame": "Wider window with options"
+      },
+      {
+        "at": 5,
+        "frame": "Centered form over dim workspace"
+      },
+      {
+        "at": 8,
+        "frame": "Schedule and action button visible"
+      },
+      {
+        "at": 9.8,
+        "frame": "Full window on blue desktop"
+      }
+    ],
+    "audio": null,
+    "space": {
+      "from": 1.5,
+      "to": 5,
+      "start": "Automation selected in sidebar and central content changes",
+      "end": "Centered form over dim workspace",
+      "check": "What new information does each reframing reveal?"
+    },
+    "transfer": {
+      "intent": "Show options expanding and setup completing from a familiar entry.",
+      "action": "Frame entry and affected panel. Widen as content expands, keep essential context during setup and return to verify.",
+      "avoid": "Identical zooms for every click.",
+      "check": "What new information does each reframing reveal?"
+    }
+  },
+  {
+    "id": "vimeo-1129227761",
+    "title": "Meet ChatGPT Atlas · Launch film",
+    "seconds": 97.7,
+    "tag": "Desktop icon opening",
+    "url": "https://player.vimeo.com/video/1129227761?h=94755e8733",
+    "page": "https://openai.com/index/introducing-chatgpt-atlas/",
+    "source": "OpenAI",
+    "visual": "0.6s System Dock centered on white. 1s Dark blue Atlas icon added. 2.3s Only ChatGPT and Atlas remain. 2.6s Atlas alone in center. 3.8s Name appears in stages. 7s Input and logo in center.",
+    "adapt": "Begin at a real platform entry, remove unrelated choices and hand the same focus to the first usable feature.",
+    "samples": [
+      {
+        "at": 0.6,
+        "frame": "System Dock centered on white"
+      },
+      {
+        "at": 1,
+        "frame": "Dark blue Atlas icon added"
+      },
+      {
+        "at": 2.3,
+        "frame": "Only ChatGPT and Atlas remain"
+      },
+      {
+        "at": 2.6,
+        "frame": "Atlas alone in center"
+      },
+      {
+        "at": 3.8,
+        "frame": "Name appears in stages"
+      },
+      {
+        "at": 7,
+        "frame": "Input and logo in center"
+      }
+    ],
+    "audio": null,
+    "space": {
+      "from": 0.6,
+      "to": 2.6,
+      "start": "System Dock centered on white",
+      "end": "Atlas alone in center",
+      "check": "Do icon changes explain how to start?"
+    },
+    "transfer": {
+      "intent": "Locate a new tool in a familiar environment.",
+      "action": "Begin at a real platform entry, remove unrelated choices and hand the same focus to the first usable feature.",
+      "avoid": "Decorative icons or an unsupported platform.",
+      "check": "Do icon changes explain how to start?"
+    }
+  },
+  {
+    "id": "vimeo-1015752276",
+    "title": "Canvas · Document editing",
+    "seconds": 48.5333,
+    "tag": "Attachment and desktop window",
+    "url": "https://player.vimeo.com/video/1015752276?h=2a0d0242ef",
+    "page": "https://openai.com/index/introducing-canvas/",
+    "source": "OpenAI",
+    "visual": "0.3s Design notes attached in white input. 3s Writing request below attachment. 3.6s Full window on orange desktop with attachment and request above. 4s Article heading centered. 5.5s Body below title. 6.5s Chat and article split with orange strip at left. 19.9s Suggestion beside selection. 45.62s Orange desktop overview with revised heading.",
+    "adapt": "Identify the draft, show the developing document in context, approach its heading and connect selection to revision.",
+    "samples": [
+      {
+        "at": 0.3,
+        "frame": "Design notes attached in white input"
+      },
+      {
+        "at": 3,
+        "frame": "Writing request below attachment"
+      },
+      {
+        "at": 3.6,
+        "frame": "Full window on orange desktop with attachment and request above"
+      },
+      {
+        "at": 4,
+        "frame": "Article heading centered"
+      },
+      {
+        "at": 5.5,
+        "frame": "Body below title"
+      },
+      {
+        "at": 6.5,
+        "frame": "Chat and article split with orange strip at left"
+      },
+      {
+        "at": 19.9,
+        "frame": "Suggestion beside selection"
+      },
+      {
+        "at": 45.62,
+        "frame": "Orange desktop overview with revised heading"
+      }
+    ],
+    "audio": null,
+    "space": {
+      "from": 3.6,
+      "to": 6.5,
+      "start": "Full window on orange desktop with attachment and request above",
+      "end": "Chat and article split with orange strip at left",
+      "check": "What detail establishes document continuity after input?"
+    },
+    "transfer": {
+      "intent": "The document defines the task. Editing supplies the difference.",
+      "action": "Identify the draft, show the developing document in context, approach its heading and connect selection to revision.",
+      "avoid": "Generic typing followed by a different document.",
+      "check": "What detail establishes document continuity after input?"
+    }
+  },
+  {
+    "id": "vimeo-1052827364",
+    "title": "Deep research · Research report",
+    "seconds": 61.9667,
+    "tag": "Desktop sidebar",
+    "url": "https://player.vimeo.com/video/1052827364?h=da223fbb4f",
+    "page": "https://openai.com/index/introducing-deep-research/",
+    "source": "OpenAI",
+    "visual": "0.3s White window on pale blue at three quarters width. 1s Research mode selected in full window. 1.5s Frame disappears with mode token and text centered. 8s Longer prompt with token retained. 25.41s Lower window edge and desktop reappear. 49.57s Sources at right with pale blue outside.",
+    "adapt": "Locate the tool, approach mode and prompt, then widen toward sources when checking results.",
+    "samples": [
+      {
+        "at": 0.3,
+        "frame": "White window on pale blue at three quarters width"
+      },
+      {
+        "at": 1,
+        "frame": "Research mode selected in full window"
+      },
+      {
+        "at": 1.5,
+        "frame": "Frame disappears with mode token and text centered"
+      },
+      {
+        "at": 8,
+        "frame": "Longer prompt with token retained"
+      },
+      {
+        "at": 25.41,
+        "frame": "Lower window edge and desktop reappear"
+      },
+      {
+        "at": 49.57,
+        "frame": "Sources at right with pale blue outside"
+      }
+    ],
+    "audio": null,
+    "space": {
+      "from": 0.3,
+      "to": 1.5,
+      "start": "White window on pale blue at three quarters width",
+      "end": "Frame disappears with mode token and text centered",
+      "check": "What evidence becomes verifiable after widening?"
+    },
+    "transfer": {
+      "intent": "Reframe the same tool for input and verification.",
+      "action": "Locate the tool, approach mode and prompt, then widen toward sources when checking results.",
+      "avoid": "Wasting space during typing and cropping sources during verification.",
+      "check": "What evidence becomes verifiable after widening?"
+    }
+  },
+  {
+    "id": "vimeo-1102033544",
+    "title": "ChatGPT agent · Web task",
+    "seconds": 42,
+    "tag": "Task window on color",
+    "url": "https://player.vimeo.com/video/1102033544?h=8d108aa0a4",
+    "page": "https://openai.com/index/introducing-chatgpt-agent/",
+    "source": "OpenAI",
+    "visual": "1s Product name on white. 3s Task text and cursor over soft blue. 4.5s Small white window with cursor and short message. 6.5s Travel page loads with message across right edge. 8s Message outside right edge with website still clear.",
+    "adapt": "Leave space around a real task window.",
+    "samples": [
+      {
+        "at": 1,
+        "frame": "Product name on white"
+      },
+      {
+        "at": 3,
+        "frame": "Task text and cursor over soft blue"
+      },
+      {
+        "at": 4.5,
+        "frame": "Small white window with cursor and short message"
+      },
+      {
+        "at": 6.5,
+        "frame": "Travel page loads with message across right edge"
+      },
+      {
+        "at": 8,
+        "frame": "Message outside right edge with website still clear"
+      }
+    ],
+    "audio": null,
+    "space": {
+      "from": 4.5,
+      "to": 8,
+      "start": "Small white window with cursor and short message",
+      "end": "Message outside right edge with website still clear",
+      "check": "Can you see both the current state and the target?"
+    },
+    "transfer": {
+      "intent": "Keep target and execution status visible together.",
+      "action": "Leave space around a real task window. Extend status into the margin if it would hide the target.",
+      "avoid": "Tiny unreadable pages or notes on every action.",
+      "check": "Can you see both the current state and the target?"
+    }
+  },
+  {
+    "id": "vimeo-1124696991",
+    "title": "Apps in ChatGPT · App entry",
+    "seconds": 69.2358,
+    "tag": "Direct interaction opening",
+    "url": "https://player.vimeo.com/video/1124696991?h=48198ca371",
+    "page": "https://openai.com/index/introducing-apps-in-chatgpt/",
+    "source": "OpenAI",
+    "visual": "0.3s Plus, empty input and submit on white. 1.5s First letters of app name. 3s Input expands up with Booking.com name and icon. 5s Figma and new text in same place. 8s Coursera in the same input.",
+    "adapt": "Keep the initial input visible.",
+    "samples": [
+      {
+        "at": 0.3,
+        "frame": "Plus, empty input and submit on white"
+      },
+      {
+        "at": 1.5,
+        "frame": "First letters of app name"
+      },
+      {
+        "at": 3,
+        "frame": "Input expands up with Booking.com name and icon"
+      },
+      {
+        "at": 5,
+        "frame": "Figma and new text in same place"
+      },
+      {
+        "at": 8,
+        "frame": "Coursera in the same input"
+      }
+    ],
+    "audio": null,
+    "space": {
+      "from": 0.3,
+      "to": 3,
+      "start": "Plus, empty input and submit on white",
+      "end": "Input expands up with Booking.com name and icon",
+      "check": "Can you identify when text becomes a usable tool?"
+    },
+    "transfer": {
+      "intent": "Show recognition of typed text as it becomes a feature.",
+      "action": "Keep the initial input visible. Change that component at recognition and follow with a related task.",
+      "avoid": "Logo swaps without selection or use.",
+      "check": "Can you identify when text becomes a usable tool?"
+    }
+  },
+  {
+    "id": "vimeo-1024930683",
+    "title": "ChatGPT Search · Search entry",
+    "seconds": 42.6667,
+    "tag": "Control opening",
+    "url": "https://player.vimeo.com/video/1024930683?h=3900cf1ed8",
+    "page": "https://openai.com/index/introducing-chatgpt-search/",
+    "source": "OpenAI",
+    "visual": "0.3s Left input edge and attachment icon. 1.5s Globe appears beside it. 3s Blue globe next to cursor. 5s Button expands to Search. 8s Full input with mode active and text visible.",
+    "adapt": "Retain neighboring controls.",
+    "samples": [
+      {
+        "at": 0.3,
+        "frame": "Left input edge and attachment icon"
+      },
+      {
+        "at": 1.5,
+        "frame": "Globe appears beside it"
+      },
+      {
+        "at": 3,
+        "frame": "Blue globe next to cursor"
+      },
+      {
+        "at": 5,
+        "frame": "Button expands to Search"
+      },
+      {
+        "at": 8,
+        "frame": "Full input with mode active and text visible"
+      }
+    ],
+    "audio": null,
+    "space": {
+      "from": 1.5,
+      "to": 5,
+      "start": "Globe appears beside it",
+      "end": "Button expands to Search",
+      "check": "Can you see the active mode before typing?"
+    },
+    "transfer": {
+      "intent": "Introduce a new entry in a familiar interface.",
+      "action": "Retain neighboring controls. Reveal, select and expand the new entry in place, then show its scope.",
+      "avoid": "Desktop wide enough to lose the new button.",
+      "check": "Can you see the active mode before typing?"
+    }
+  },
+  {
+    "id": "vimeo-1049531514",
+    "title": "Operator · Live demonstration",
+    "seconds": 230.4803,
+    "tag": "Location opening",
+    "url": "https://player.vimeo.com/video/1049531514?h=00b672944f",
+    "page": "https://openai.com/index/introducing-operator/",
+    "source": "OpenAI",
+    "visual": "0.3s Product name against wall, plants and window shadows. 5s Laptop before presenter and monitor at right. 94.5s Monitor close-up retains bezel and room light. 138.29s Split workspace with recipe site at right. 184.38s Presenter and adjacent monitor return.",
+    "adapt": "Establish person and screen together.",
+    "samples": [
+      {
+        "at": 0.3,
+        "frame": "Product name against wall, plants and window shadows"
+      },
+      {
+        "at": 5,
+        "frame": "Laptop before presenter and monitor at right"
+      },
+      {
+        "at": 94.5,
+        "frame": "Monitor close-up retains bezel and room light"
+      },
+      {
+        "at": 138.29,
+        "frame": "Split workspace with recipe site at right"
+      },
+      {
+        "at": 184.38,
+        "frame": "Presenter and adjacent monitor return"
+      }
+    ],
+    "audio": null,
+    "space": {
+      "from": 0.3,
+      "to": 5,
+      "start": "Product name against wall, plants and window shadows",
+      "end": "Laptop before presenter and monitor at right",
+      "check": "Can you identify the same task and device on return?"
+    },
+    "transfer": {
+      "intent": "Show who initiates an action through a real device.",
+      "action": "Establish person and screen together. Move in for reading and return to how the result is used.",
+      "avoid": "Unrelated office footage disconnected from the screen.",
+      "check": "Can you identify the same task and device on return?"
+    }
+  }
+]

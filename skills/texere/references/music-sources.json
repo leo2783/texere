@@ -1,0 +1,25 @@
+[
+  {
+    "name": "OpenGameArt · CC0",
+    "url": "https://opengameart.org/content/cc0-music",
+    "note": "Check each recording for CC0."
+  },
+  {
+    "name": "YouTube Audio Library",
+    "url": "https://www.youtube.com/audiolibrary",
+    "terms": "https://support.google.com/youtube/answer/3376882?hl=en",
+    "note": "Filter by attribution terms."
+  },
+  {
+    "name": "Mixkit",
+    "url": "https://mixkit.co/free-stock-music/",
+    "terms": "https://mixkit.co/license/",
+    "note": "For online ads check the Stock Music license."
+  },
+  {
+    "name": "Incompetech",
+    "url": "https://incompetech.com/music/royalty-free/",
+    "terms": "https://incompetech.com/music/royalty-free/licenses/",
+    "note": "Free CC terms require credit."
+  }
+]
