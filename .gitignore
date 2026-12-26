@@ -1,0 +1,8 @@
+node_modules/
+*.tgz
+preview/
+.test-*/
+campaign-board.html
+
+dist/
+texere-board.html
