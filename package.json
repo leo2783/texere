@@ -1,11 +1,24 @@
 {
   "name": "texere",
   "version": "0.1.0",
-  "description": "An agent skill for planning, producing and reviewing product launch films with offline references and HTML previews.",
+  "description": "An agent skill for turning screenshots, screen recordings and working software into product launch videos.",
   "license": "MIT",
+  "homepage": "https://github.com/leo2783/texere#readme",
+  "bugs": {
+    "url": "https://github.com/leo2783/texere/issues"
+  },
+  "keywords": [
+    "agent-skills",
+    "video-production",
+    "product-demo",
+    "storyboard",
+    "video-editing",
+    "codex",
+    "claude-code"
+  ],
   "repository": {
     "type": "git",
-    "url": "git+https://github.com/leo2783/campaign_video_skill.git"
+    "url": "git+https://github.com/leo2783/texere.git"
   },
   "engines": {
     "node": ">=20"

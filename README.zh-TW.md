@@ -1,40 +1,34 @@
-# <img src="skills/texere/assets/logo.svg" width="44" height="44" alt=""> Texere
+# <img src="https://raw.githubusercontent.com/leo2783/texere/main/skills/texere/assets/logo.svg" width="44" height="44" alt=""> Texere
 
-[English](README.md) · 繁體中文
+[English](https://github.com/leo2783/texere/blob/main/README.md) · 繁體中文 · [npm](https://www.npmjs.com/package/texere) · [Releases](https://github.com/leo2783/texere/releases)
 
 Texere 是一套製作產品宣傳片的 Agent Skill。提供專案、截圖或螢幕錄影，就能從分鏡企劃做到成片。素材還沒備齊時，也可以先找出缺少的鏡頭。
 
-![以 Texere 製作的 22 秒短片《Night Crossing》](examples/night-crossing/preview.webp)
+![以 Texere 製作的 22 秒短片《Night Crossing》](https://raw.githubusercontent.com/leo2783/texere/main/examples/night-crossing/preview.webp)
 
 ## 快速開始
 
-使用 Node.js 20 以上版本，在 Texere 專案根目錄執行以下指令，然後選擇安裝位置。
+需要 Node.js 20 以上版本。在終端機執行以下指令，選擇要安裝 Texere 的 Agent。
 
 ```sh
-npm run texere -- install
+npx texere install
 ```
 
 <details>
-<summary>使用 npm 套件或指定安裝位置</summary>
+<summary>指定 Agent 或自訂安裝目錄</summary>
 
-若已有放在 `dist/` 的 npm 套件檔，請在專案根目錄執行以下指令。
-
-```sh
-npx ./dist/texere-0.1.0.tgz install
-```
-
-| 安裝位置 | 專案根目錄指令 |
+| 安裝位置 | 指令 |
 | --- | --- |
-| Codex | `npm run texere -- install --agent codex` |
-| Claude Code | `npm run texere -- install --agent claude` |
-| 所有偵測到的位置 | `npm run texere -- install --agent all` |
-| 自訂目錄 | `npm run texere -- install ./skills` |
+| Codex | `npx texere install --agent codex` |
+| Claude Code | `npx texere install --agent claude` |
+| 所有偵測到的位置 | `npx texere install --agent all` |
+| 自訂目錄 | `npx texere install ./skills` |
 
 </details>
 
 ## 使用範例
 
-在 Agent 中選用 Texere，從你手邊的素材開始。
+在 Agent 中選用 Texere。你可以只要補拍清單或分鏡，也可以直接製作成片。
 
 **檢查素材**
 
@@ -52,4 +46,4 @@ npx ./dist/texere-0.1.0.tgz install
 
 完整製作會交付影片和兩個可在瀏覽器開啟的頁面。`plan.html` 展示分鏡、節奏與配樂安排。`review.html` 可在播放時標記要修改的片段，並把附有時間碼的留言複製回對話。
 
-[範例檔案](examples/README.md) · [貢獻指南](CONTRIBUTING.md) · [MIT 授權](LICENSE)
+[範例檔案](https://github.com/leo2783/texere/blob/main/examples/README.md) · [貢獻指南](https://github.com/leo2783/texere/blob/main/CONTRIBUTING.md) · [MIT 授權](https://github.com/leo2783/texere/blob/main/LICENSE)

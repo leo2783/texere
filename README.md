@@ -1,40 +1,34 @@
-# <img src="skills/texere/assets/logo.svg" width="44" height="44" alt=""> Texere
+# <img src="https://raw.githubusercontent.com/leo2783/texere/main/skills/texere/assets/logo.svg" width="44" height="44" alt=""> Texere
 
-English · [繁體中文](README.zh-TW.md)
+English · [繁體中文](https://github.com/leo2783/texere/blob/main/README.zh-TW.md) · [npm](https://www.npmjs.com/package/texere) · [Releases](https://github.com/leo2783/texere/releases)
 
 Texere is an agent skill for making product launch films from a working project, screenshots or screen recordings. Go from storyboard to finished film, or start with a list of shots you still need.
 
-![Night Crossing, a 22-second film made with Texere](examples/night-crossing/preview.webp)
+![Night Crossing, a 22-second film made with Texere](https://raw.githubusercontent.com/leo2783/texere/main/examples/night-crossing/preview.webp)
 
 ## Quick start
 
-With Node.js 20 or later, run this command from the Texere repository root and choose where to install the skill.
+With Node.js 20 or later, run the following command and choose your agent.
 
 ```sh
-npm run texere -- install
+npx texere install
 ```
 
 <details>
-<summary>Install from an npm package or specify a destination</summary>
+<summary>Choose an agent or a custom skills directory</summary>
 
-If you have the npm package in `dist/`, run this from the repository root.
-
-```sh
-npx ./dist/texere-0.1.0.tgz install
-```
-
-| Destination | Command from the repository root |
+| Destination | Command |
 | --- | --- |
-| Codex | `npm run texere -- install --agent codex` |
-| Claude Code | `npm run texere -- install --agent claude` |
-| All detected destinations | `npm run texere -- install --agent all` |
-| Custom folder | `npm run texere -- install ./skills` |
+| Codex | `npx texere install --agent codex` |
+| Claude Code | `npx texere install --agent claude` |
+| All detected destinations | `npx texere install --agent all` |
+| Custom folder | `npx texere install ./skills` |
 
 </details>
 
 ## Example prompts
 
-Select Texere in your agent and start with what you have.
+Select Texere in your agent. You can ask for a shot list, a storyboard or a finished video.
 
 **Check your footage**
 
@@ -52,4 +46,4 @@ Select Texere in your agent and start with what you have.
 
 A full production includes the film and two pages you can open in a browser. Preview the storyboard, pacing and music in `plan.html`. In `review.html`, pause on a shot, leave a note and copy the timestamped feedback into chat.
 
-[Example files](examples/README.md) · [Contributing](CONTRIBUTING.md) · [MIT license](LICENSE)
+[Example files](https://github.com/leo2783/texere/blob/main/examples/README.md) · [Contributing](https://github.com/leo2783/texere/blob/main/CONTRIBUTING.md) · [MIT license](https://github.com/leo2783/texere/blob/main/LICENSE)
