@@ -1,0 +1,148 @@
+[
+  {
+    "id":"matte",
+    "intent":["composite","multi-style","dots","slats","aperture","transition"],
+    "module":"matte.mjs",
+    "engine":"Canvas 2D",
+    "deps":"CanvasRenderingContext2D",
+    "cost":"Two scenes plus mask geometry per frame",
+    "usage":"matte(ctx,t,drawA,drawB,{mode:'dots',count:24,origin:[.5,.5],angle:0,seed:7}). See library/techniques.md.",
+    "join":"Use opaque live scenes and let a shared object cross above the mask.",
+    "check":"Inspect first, last and half frames. Avoid repeated reveals or doubled subjects."
+  },
+  {
+    "id":"wave",
+    "intent":["sound wave","waveform","radial morph","transition"],
+    "module":"wave.mjs",
+    "engine":"Canvas 2D",
+    "deps":"CanvasRenderingContext2D with roundRect",
+    "cost":"O(count) per frame, 112 bars by default",
+    "usage":"wave(ctx,t,{width,height,seconds,color,accent,petals}) with progress 0..1. See wave.md for a complete example.",
+    "join":"Continue the source rhythm into the bars and align the final ring with a circular destination.",
+    "check":"Keep a stable center and no unintended clipping. Procedural bars do not measure audio."
+  },
+  {
+    "id": "focus",
+    "intent": [
+      "collection",
+      "selection",
+      "transition"
+    ],
+    "module": "focus.mjs",
+    "engine": "JS",
+    "deps": "Node 20+",
+    "cost": "low (<1 ms/frame)",
+    "usage": "focus(items,selected,t,center) maps {x,y,scale} objects into draw order, winner last. Use t in [0,1] and center [x,y].",
+    "join": "Place the selected item last. Match the next shot to its final center.",
+    "check": "At t=1 the chosen mark stays opaque and others leave the reading zone."
+  },
+  {
+    "id": "interact",
+    "intent": [
+      "pointer",
+      "cursor",
+      "click",
+      "selection",
+      "ui"
+    ],
+    "module": "interact.mjs",
+    "engine": "JS",
+    "deps": "Node 20+",
+    "cost": "low (<1 ms/frame)",
+    "usage": "interact([x0,y0],[x1,y1],t,{arrive,press,release,arc,maxRipple}) returns {x,y,scale,pressed,selected,rippleRadius,rippleAlpha}. Use hitTarget([x,y],[l,t,r,b],pad) to verify interior landing.",
+    "join": "Land the click cleanly inside the distinguishing control's interior before dimming alternatives. Trigger the state change on selected.",
+    "check": "Pointer travels smoothly, lands inside target bounds (not on a corner edge), compresses on press and emits a ripple on release."
+  },
+  {
+    "id": "camera",
+    "intent": [
+      "parallax",
+      "orbit",
+      "depth"
+    ],
+    "module": "camera.mjs",
+    "engine": "JS",
+    "deps": "Node 20+",
+    "cost": "low (<1 ms/frame)",
+    "usage": "camera({cx,cy,f,x,y,z,yaw,pitch})([x,y,z]) returns [screenX,screenY,scale] or null behind near plane. Use orbit({cx,cy,f,target:[0,0,0],radius,azimuth,elevation}) for a fixed subject or lookAt({cx,cy,f,position,target}) for a moving one. Positive Z forward. Angles in radians.",
+    "join": "Use one projection for the entire scene. Cut while the same landmark is visible.",
+    "check": "Closer layers move farther for the same lateral move. Cull points behind near."
+  },
+  {
+    "id": "scatter",
+    "intent": [
+      "particles",
+      "morph",
+      "disintegrate",
+      "assemble"
+    ],
+    "module": "scatter.mjs",
+    "engine": "JS",
+    "deps": "Node 20+",
+    "cost": "medium (1–15 ms/frame for 5k–30k points)",
+    "usage": "scatter(count,seed) returns mix(i,t,fromXYZ,toXYZ,radius) for particle i, t in [0,1]. Use common camera for depth.",
+    "join": "Sample both silhouettes into equal point counts. Keep seed and point order fixed. Resolve into crisp artwork.",
+    "check": "Compare endpoints to inputs, verify midpoint hue stays clean and replay an arbitrary middle frame."
+  },
+  {
+    "id": "kinetic",
+    "intent": [
+      "type",
+      "stagger",
+      "copy"
+    ],
+    "module": "kinetic.mjs",
+    "engine": "JS",
+    "deps": "Node 20+",
+    "cost": "low (<1 ms/frame)",
+    "usage": "kinetic(words,t,spread=.45) yields word, alpha and offsetEm. Draw at baseline + fontSize*offsetEm.",
+    "join": "Reveal the key phrase first. Finish before the reading hold.",
+    "check": "Line breaks remain fixed, all words settle and no descenders clip."
+  },
+  {
+    "id": "glass",
+    "intent": [
+      "refraction",
+      "wipe",
+      "shader"
+    ],
+    "module": "glass.mjs",
+    "engine": "Three.js / GLSL",
+    "deps": "three, WebGL2 (Chrome/Playwright)",
+    "cost": "medium (20–80 ms/frame in software WebGL)",
+    "usage": "glass(THREE,fromTexture,toTexture) yields surface, seek(t), dispose(). Add surface to a separate full-screen scene and render with a camera. Requires WebGL2 and three.",
+    "join": "Match dimensions and color spaces. Use only between full-bleed plates with compatible framing—never across thin UI card borders over a contrasting light-to-dark jump.",
+    "check": "The first and last pixels must match the respective plate. Check for a dark seam or warped card edges."
+  },
+  {
+    "id": "studio",
+    "intent": [
+      "product",
+      "lighting",
+      "materials",
+      "orbit"
+    ],
+    "module": "studio.py",
+    "engine": "Blender Python",
+    "deps": "Blender 4+ (Cycles CPU)",
+    "cost": "high (1–5 s/frame at 8 samples)",
+    "usage": "blender -b --factory-startup --python-exit-code 1 -P library/studio.py -- /absolute/path.png 0.08. Use studio(subject,t) with centered geometry in a new scene. Cycles CPU preview at eight samples.",
+    "join": "Render matching frame numbers with transparent film. Composite on a plate in the same perspective.",
+    "check": "The highlight follows the surface. The silhouette clears all edges."
+  },
+  {
+    "id": "flow",
+    "intent": [
+      "vortex",
+      "particles",
+      "overlay"
+    ],
+    "module": "flow.cpp",
+    "engine": "C++17",
+    "deps": "g++ (C++17), FFmpeg",
+    "cost": "low–medium (~5 ms/frame for 50k particles at 640x360)",
+    "usage": "g++ -std=c++17 -O2 library/flow.cpp -o flow. Pipe ./flow 640 360 50000 60 to ffmpeg -f rawvideo -pixel_format rgba -video_size 640x360 -framerate 30 -i - -c:v qtrle flow.mov via binary-safe pipe.",
+    "join": "Use as an alpha layer across the join. Keep the focal area clear.",
+    "check": "Check frame count, layer opacity near both ends and deterministic replay."
+  }
+]

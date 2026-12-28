@@ -1,0 +1,106 @@
+[
+  {
+    "id": "selection",
+    "intent": "Reveal one choice among many",
+    "examples": [
+      "5dsbNngehvs",
+      "vimeo-1129227761",
+      "vimeo-1124696991",
+      "vimeo-1024930683"
+    ],
+    "evidence": "An icon or input survives a change in surrounding options.",
+    "direct": "Keep the selection point fixed until recognition. Clear space around the selected silhouette before expanding it. Let adjacent objects vary in depth.",
+    "check": "Can the active item be identified on both sides without a label?",
+    "exception": "Leave alternatives visible when comparison is the task.",
+    "template": "focus"
+  },
+  {
+    "id": "workspace",
+    "intent": "Explain a change inside a tool",
+    "examples": [
+      "vimeo-1161130375",
+      "vimeo-1160883436",
+      "vimeo-1160883454",
+      "vimeo-1160883395",
+      "vimeo-1052827364",
+      "vimeo-1102033544"
+    ],
+    "evidence": "Window edges and task tokens mark the location during close inspection.",
+    "direct": "Start with a recognizable edge. Bring the control into reading range, keep its token and widen to the resulting state. Preserve the real interface palette.",
+    "check": "Is there an identifiable landmark after every change of scale?",
+    "exception": "Stay close for a single control with a self-contained result.",
+    "template": "camera"
+  },
+  {
+    "id": "compare",
+    "intent": "Show an edit or a measurable gain",
+    "examples": [
+      "jgPRijtENYI",
+      "bJldMYfRvMQ",
+      "vimeo-1160883473",
+      "vimeo-1015752276"
+    ],
+    "evidence": "A baseline, image set or document location provides a comparison.",
+    "direct": "Hold one alignment across the edit. Place the new detail at that point, then expand the result to occupy the frame. Reserve strong contrast for the difference.",
+    "check": "Can a muted viewer point to the original and changed detail?",
+    "exception": "Keep both versions visible for subtle changes.",
+    "template": "focus"
+  },
+  {
+    "id": "structure",
+    "intent": "Make an abstract system visible",
+    "examples": [
+      "k6k-l4MAPCg",
+      "IsL4dVezs18",
+      "N9NeQi2pE7U"
+    ],
+    "evidence": "Dots, diagrams and structural lines expose internal organization.",
+    "direct": "Choose one unit, change density or alignment to form the silhouette, and protect negative space within it. Use a contrasting field.",
+    "check": "Does the shape read at thumbnail size without captions?",
+    "exception": "Use a diagram for precise labels instead of many moving marks.",
+    "template": "scatter"
+  },
+  {
+    "id": "motif",
+    "intent": "Connect different environments",
+    "examples": [
+      "DqJv5m-Tr6s",
+      "1QNsdr-Qx_I",
+      "Ja10jidCRf8"
+    ],
+    "evidence": "Scales and settings vary widely. A repeated subject or visual direction can connect them.",
+    "direct": "Carry one contour, motion axis or color across a change of material. Reintroduce the motif with a changed function.",
+    "check": "Is there a visible link and new information at the landing?",
+    "exception": "Use a clean cut when a match implies false causality.",
+    "template": "camera"
+  },
+  {
+    "id": "consequence",
+    "intent": "Show a task in its real context",
+    "examples": [
+      "PTuBIC_1tmc",
+      "v7i4x1S1PqQ",
+      "PZxbaIp8PzE"
+    ],
+    "evidence": "Task details appear alongside scenes of activity and consequences.",
+    "direct": "Establish need with a physical detail. Match screen and location lighting. Return to the same activity with a verifiable change.",
+    "check": "Is the consequence observable outside the UI?",
+    "exception": "Use an artifact alone when filming people would add nothing.",
+    "template": "focus"
+  },
+  {
+    "id": "demo",
+    "intent": "Ground a long demonstration",
+    "examples": [
+      "HFM3se4lNiw",
+      "gzneGhpXwjU",
+      "8UWKxJbjriY",
+      "vimeo-1049531514"
+    ],
+    "evidence": "Speaker, device and real workspace views alternate with examples.",
+    "direct": "Keep one reference edge or task across handoffs. Allocate screen area to the evidence. Allow room light and device texture to establish place.",
+    "check": "Is the relevant output readable when commentary is muted?",
+    "exception": "Drop the framing view in short demos if the task already identifies the place.",
+    "template": "camera"
+  }
+]

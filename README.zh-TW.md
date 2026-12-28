@@ -46,4 +46,18 @@ npx texere install
 
 完整製作會交付影片和兩個可在瀏覽器開啟的頁面。`plan.html` 展示分鏡、節奏與配樂安排。`review.html` 可在播放時標記要修改的片段，並把附有時間碼的留言複製回對話。
 
+**將留言存入專案**　使用 0.1.1 產生的頁面時，在已安裝的 `texere` 目錄執行以下指令，將範例路徑換成兩個頁面所在的資料夾。開啟終端顯示的本機網址，送出的留言會寫入同目錄的 `plan.feedback.json` 和 `review.feedback.json`。直接開啟 HTML 時，留言只會留在原瀏覽器，切換前請先匯出。
+
+```sh
+node scripts/feedback.mjs /path/to/delivery
+```
+
+**檢視剪輯**　在同一個目錄執行 `node scripts/library.mjs story`，按敘事問題查找適合的手法。用 `node scripts/library.mjs shot` 查詢鏡頭選擇。逐幀分析需要 FFmpeg、FFprobe，以及已安裝 NumPy 和 opencv-python-headless 的 Python 3.10 以上版本。
+
+```sh
+node scripts/frames.mjs /path/to/film.mp4 --step 0.5
+```
+
+報告保留每個原始解碼幀，並加入相鄰幀的混合樣本供對照。混合樣本無法還原原片未拍到的動作。
+
 [範例檔案](https://github.com/leo2783/texere/blob/main/examples/README.md) · [貢獻指南](https://github.com/leo2783/texere/blob/main/CONTRIBUTING.md) · [MIT 授權](https://github.com/leo2783/texere/blob/main/LICENSE)

@@ -46,4 +46,18 @@ Select Texere in your agent. You can ask for a shot list, a storyboard or a fini
 
 A full production includes the film and two pages you can open in a browser. Preview the storyboard, pacing and music in `plan.html`. In `review.html`, pause on a shot, leave a note and copy the timestamped feedback into chat.
 
+**Save feedback in the project.** For pages generated with 0.1.1, run the following command from the installed `texere` directory. Replace the example path with the folder containing the pages. Open the printed local URL. Submitted notes are saved to `plan.feedback.json` and `review.feedback.json` beside the pages. Opening an HTML file directly keeps notes in the browser. Export them before switching browsers.
+
+```sh
+node scripts/feedback.mjs /path/to/delivery
+```
+
+**Inspect an edit.** From the same directory, use `node scripts/library.mjs story` to find a narrative technique by symptom and `node scripts/library.mjs shot` for camera choices. For frame analysis, install FFmpeg, FFprobe and Python 3.10+ with NumPy and opencv-python-headless.
+
+```sh
+node scripts/frames.mjs /path/to/film.mp4 --step 0.5
+```
+
+The report keeps each decoded frame and adds blended samples for comparison. The blends cannot recover motion the source never captured.
+
 [Example files](https://github.com/leo2783/texere/blob/main/examples/README.md) · [Contributing](https://github.com/leo2783/texere/blob/main/CONTRIBUTING.md) · [MIT license](https://github.com/leo2783/texere/blob/main/LICENSE)

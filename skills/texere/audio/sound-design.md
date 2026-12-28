@@ -1,5 +1,7 @@
 # Sound design
 
+For a new direction, treat a previous score as a timing reference unless the brief requires reuse. Audition the edit without effects. Compare at matched loudness and identify a material sound tied to the subject, a change of instrumentation at the decision and a musical release at the outcome. If only the UI clicks differ, the score is still the same. Listen for conspicuous loops, inaudible introductions, unintended silence and endings cut before decay. Record what was heard separately from the generation prompt. Keep scores in project assets.
+
 Read [sources and recovery](fallback.md) first. Define what sound communicates. Keep interaction feedback clear, dialogue complete and intentional silence available. Balance score, ambience, voice and effects for this film.
 
 ## Research

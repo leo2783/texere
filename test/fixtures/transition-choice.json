@@ -1,0 +1,82 @@
+{
+  "product": "Texere agent skill for product launch films",
+  "audience": "Project owners with screenshots",
+  "tension": "How can two static images form a connected film?",
+  "beats": [
+    {
+      "from": 0,
+      "to": 87,
+      "frame": 48,
+      "role": "need",
+      "seen": "Texere Agent skill above two stills separated by three dots. The question reads Two screenshots of my app. One launch film?",
+      "gain": "Two still images of one app are available but the movement between them is missing.",
+      "why": "The opening starts from the available material.",
+      "loss": "There would be no constraint to resolve."
+    },
+    {
+      "from": 87,
+      "to": 195,
+      "frame": 171,
+      "role": "decision",
+      "seen": "The left record dissolves to a flower. At right lime bars bend, an orange border and tick appear, and the header credits Texere and Your pick · Sound wave appears.",
+      "gain": "Texere proposes and the user chooses between a dissolve and an animated transition.",
+      "why": "The missing link requires a creative decision.",
+      "loss": "The wave could read as a player visualization.",
+      "choice": "Use the sound wave instead of crossfading.",
+      "consequence": "The spinning disc must lead to a wave and the wave into a flower.",
+      "collaborative": true,
+      "proposalCue": "Texere proposes two transitions.",
+      "selectionCue": "Your pick · Sound wave"
+    },
+    {
+      "from": 195,
+      "to": 311,
+      "frame": 263,
+      "role": "result",
+      "seen": "Your cut · Sound wave stays in view as the record moves from the right to the center and tilts under a needle as a red playhead advances across a strip.",
+      "gain": "The still is broken into moving elements for the first shot.",
+      "why": "The selected idea starts from the sound source.",
+      "loss": "The wave would lack its visual origin."
+    },
+    {
+      "from": 311,
+      "to": 393,
+      "frame": 345,
+      "role": "result",
+      "seen": "Lime bars ripple across black and curl into a circle above matching timeline thumbnails.",
+      "gain": "The chosen wave becomes a circular silhouette.",
+      "why": "The record gives way to sound.",
+      "loss": "There would be no evidence of the chosen route."
+    },
+    {
+      "from": 393,
+      "to": 459,
+      "frame": 454,
+      "role": "result",
+      "seen": "A radial flower opens on blue and settles into the right side of the second screen.",
+      "gain": "The circular motion reaches the second still.",
+      "why": "The wave ring provides the petal arrangement.",
+      "loss": "The destination would be missing."
+    },
+    {
+      "from": 459,
+      "to": 548,
+      "frame": 502,
+      "role": "payoff",
+      "seen": "Two stationary screenshots at left sit opposite one replaying film at right.",
+      "gain": "The inputs stay fixed while the film contains newly animated intermediate shots.",
+      "why": "The resolved transition can be checked against both originals.",
+      "loss": "The viewer could attribute all the motion to the source app."
+    },
+    {
+      "from": 548,
+      "to": 660,
+      "frame": 636,
+      "role": "action",
+      "seen": "The flower disperses into an orange emblem. Texere, an agent skill for product launch films, and npx texere install appear.",
+      "gain": "The skill is installable with a specific command.",
+      "why": "The completed comparison gives a reason to install.",
+      "loss": "The next step would be unclear."
+    }
+  ]
+}

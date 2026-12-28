@@ -1,5 +1,11 @@
 # Reference research
 
+For original production choose the subject and staging from the brief before consulting references. Default to `node scripts/library.mjs method` and then one method id for a technique without source subjects or samples. Stop there unless a particular reference, comparison or source verification is requested. For an original concept with no selected reference, set reference to null and omit study. Keep the following case lookup for deliberate research.
+
+For repeated style decisions start with the [compact style library](../library/guide.md). For timing evidence use [frame analysis](../evaluation/qa.md) and keep project measurements separate from transferable guidance.
+
+Separate local technique from overall direction. For a style claim compare opening, development and resolution against directly observed shots. Record subject scale, negative space, motion path, timing of type and transition mechanics, plus a visible difference. A shared workflow proves no resemblance in art direction. If only index notes are available, identify the precise transferable action and leave overall resemblance unverified.
+
 Search the bundled [OpenAI index](openai.json) by task, evidence and production constraints. Default to offline use without fetching or playing originals. Distinguish launches, feature demos and presenter videos by ID. Keep timecodes separate.
 
 Run `node scripts/audit.mjs --find desktop opening` or omit terms to list all. Use `node scripts/audit.mjs --reference ID` for samples, guidance and source. visual contains sampling notes. transfer includes suitable intent, suggested action, a failure to avoid and a check. Never present a proposed move as observed fact.

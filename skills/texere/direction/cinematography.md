@@ -1,5 +1,7 @@
 # Camera and staging
 
+Ask what the viewer needs to understand before choosing a lens. Run `node scripts/library.mjs shot` for the question index and `node scripts/library.mjs shot cause` for one intent. In the working shot list place the exact claim beside the shot size, viewpoint, move or hold, edit cue and falsifiable check. Adapt the alternative when the material cannot support the preferred move. The lookup is unordered. Never play through the index as a sequence.
+
 Choose the detail that must read. Orient with wide shots, show operations in medium shots and verify fine change close up. Lock comparisons. Measure legibility at output size before choosing lens or crop. Keep landmarks during zooms.
 
 Keep screen controls, trigger and response within easy reach of the eye. Check eyelines, hands and axis in live footage. Establish space, focus and light for 3D. Match parallax to camera travel.

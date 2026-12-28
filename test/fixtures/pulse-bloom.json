@@ -1,0 +1,57 @@
+{
+  "product": "Texere",
+  "audience": "Developers preparing a launch",
+  "tension": "Only two static screenshots are available",
+  "beats": [
+    {
+      "from": 0,
+      "to": 93,
+      "frame": 55,
+      "role": "need",
+      "seen": "Two player screens and a request for a launch film",
+      "gain": "Identifies the input",
+      "why": "Sets up the task",
+      "loss": "No source for the change"
+    },
+    {
+      "from": 93,
+      "to": 183,
+      "frame": 154,
+      "role": "result",
+      "seen": "Three thumbnails under the brand",
+      "gain": "A storyboard exists",
+      "why": "The request produces a layout",
+      "loss": "No preview of the sequence"
+    },
+    {
+      "from": 183,
+      "to": 513,
+      "frame": 270,
+      "role": "example",
+      "seen": "A record spins under a stylus then a waveform and flower fill the frame",
+      "gain": "Shows the music artwork in motion",
+      "why": "The left thumbnail expands",
+      "loss": "No full-screen sample"
+    },
+    {
+      "from": 513,
+      "to": 573,
+      "frame": 540,
+      "role": "example",
+      "seen": "Flower fragments assemble into the brand",
+      "gain": "Links sample to mark",
+      "why": "The flower is the previous cover",
+      "loss": "Brand transition disappears"
+    },
+    {
+      "from": 573,
+      "to": 660,
+      "frame": 640,
+      "role": "action",
+      "seen": "Brand, category and install command",
+      "gain": "Indicates how to install",
+      "why": "The logo settles",
+      "loss": "No next step"
+    }
+  ]
+}
