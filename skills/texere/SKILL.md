@@ -22,26 +22,24 @@ See [Working files](references/contracts.md) for data formats and local commands
 
 ## Film production
 
-Read [Delivery](evaluation/delivery.md) first. Lead with a change the product makes possible. Test the strongest result as an opening and as the central sequence. Keep planning and review outside the film unless they are the selling point or essential to comprehension. For a scored promo, develop the arrangement across the piece. Follow explicit sound requests.
+Carry forward the brief, authorized inputs, intended viewer, product promise, visible proof, chosen visual rules, sound and delivery constraints. Read only the linked material for the decision at hand. Keep frame logs, past concepts, example films, source catalogs, plan HTML and review notes outside the creative brief. For revisions carry the accepted direction and current feedback. Consult [research](references/research.md) for reference work and [file contracts](references/contracts.md) when using a tool.
 
-1. **Preproduction.** Check [product](context/product.md), [audience](context/audience.md) and [assets](context/asset-analysis.md). Choose a promise and visible proof with [creative strategy](creative/creative-strategy.md). Use [reference research](references/research.md) in offline index mode by default. Build the situation, trigger and recognizable outcome with project assets. Test [sound availability](audio/fallback.md). Deliver a filled, usable plan.html following [interactive HTML](presentation/html.md).
-2. **Rough cut.** Build a [continuous sequence](creative/storytelling.md) without chapter headings or decorative entrances. Test removing shots at real cut points before refining background, framing and subject size. If stills convey the entire action, rethink the events. Use [visual language](creative/visual-language.md) and [art direction](creative/art-direction.md) to guide attention. Refine risky joins using [cinematography](direction/cinematography.md), [motion](direction/motion-design.md), [transitions](direction/transitions.md), [pacing](direction/pacing.md) and [sound](audio/sound-design.md). Apply [stage checks](evaluation/gates.md).
-3. **Final.** [Render](production/render.md), run delivery.mjs per [delivery checks](evaluation/delivery.md), then [inspect the outputs](evaluation/qa.md). Fix known framing, rhythm, narrative and listening issues at source, render again and verify before updating the review page. Keep the plan accessible. Reproduce any interactions promised on screen in the delivered pages. Distinguish rough cuts from finished work and retain requested versions.
+1. **Choose the proof.** Verify [product facts](context/product.md), [audience](context/audience.md), [available assets](context/asset-analysis.md) and [sound availability](audio/fallback.md). For an open brief, [compare premises](creative/creative-strategy.md) by the decisions and outcomes they show before committing to a motif or score. For the [story](creative/storytelling.md), identify the viewer's central question, what is at stake and the moment that answers it. Show the actual kind of product and how it is used. If the sample competes with the product, test opening order. For range use [connected transformations](direction/style-montage.md) and [capability direction](direction/directing.md).
+2. **Cut before decorating.** Build a rough cut on one timeline. Prototype the hardest join. Carry an unfinished action into its consequence or juxtapose alternatives to reveal a meaningful difference. Vary medium, scale and movement where they reveal new possibilities. Show the work at full size. Reserve boards and process UI for a claim only they can prove. Follow [interactive HTML](presentation/html.md) for a filled plan and separate review page. Keep the proposal layout out of the film.
+3. **Review and revise.** Watch the exported rough cut muted without the brief, then with sound. At each join compare motion, legibility and new information. Test causal order for a process and the inference created by juxtaposition for a montage. For weak storytelling use `node scripts/library.mjs story` to find one relevant technique. Apply [stage checks](evaluation/gates.md). [Render](production/render.md) and run [delivery checks](evaluation/delivery.md). Verify fixes against decoded frames, listen to the mix, test both pages and repeat until known defects are resolved or a specific limit is documented. Preserve source files.
 
-## Project context
+The same maker completes planning, production, muted self-review, revision and delivery. Only involve a separate reviewer when explicitly requested. Report audience testing separately. Keep checks private.
 
-Use brief working notes for small tasks or a project record for longer revisions. Check existing decisions against the latest brief.
+## Load as needed
 
-- Goal covers product, example, audience knowledge, desired action, placement and delivery boundary.
-- Evidence connects each viewer question to an answer, source and timestamp, visible action, new information and remaining risk.
-- Creative decisions cover tradeoffs, opening promise, asset roles, sound, essential copy if any, language, format and duration.
-- Verification records versions, tested and pending items, feedback and what changed or stayed.
+- Framing and hierarchy — [visual language](creative/visual-language.md), [art direction](creative/art-direction.md), [cinematography](direction/cinematography.md).
+- Action and overlap — [motion](direction/motion-design.md), [transitions](direction/transitions.md), [projection](direction/projection.md). Query [templates](library/guide.md) for the selected operation only.
+- Timing and mix — [pacing](direction/pacing.md), [sound](audio/sound-design.md). Follow explicit narration, music and silence requests.
+- Delivery issues — [QA](evaluation/qa.md) for the affected medium. Keep detailed diagnostics on disk and reopen only the relevant frame range.
 
 ## Decisions and handoff
 
-For entry, exit or foreground occlusion, test the [path and overlap](direction/projection.md) even in flat illustration and UI. Inspect partial overlap separately on both sides in the rendered file.
-
-Default to no explanatory cards or narration. Test each line per [story](creative/storytelling.md). Preserve required captions, disclosures and requested text. Keep scene labels, intent, checks and process notes private. For pages, frames, motion and revisions, compare each decoration with and without it per [art direction](creative/art-direction.md). Preserve functional cues and deliberate brand expression.
+Default to no explanatory cards or narration. Test each line per [story](creative/storytelling.md). Preserve requested copy, captions, disclosures and functional cues. Keep scene labels, intent and process notes private.
 
 Use available files, direct interaction and actual exports before asking questions. Ask a focused question with a recommendation if remaining ambiguity changes the subject, central claim, cost or style, or the decision is irreversible. Check whether a full-length example helps viewers identify the product. Route missing evidence to assets, identity confusion to product, broken causality to story, visual or audio issues to their respective modules, and missing choices to HTML. Recheck adjacent joins after targeted revisions.
 

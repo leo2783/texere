@@ -2,6 +2,8 @@
 
 Use Node.js 20+. Commands below start in the skill directory. Use absolute project paths and fresh output paths. Create only the files the task needs.
 
+Use [templates](../library/guide.md) for selective loading, [frame inspection](../evaluation/qa.md) for motion evidence. For structured tool-launch inspection see [story format](story.md). To merge a batch of scan summaries, give each report the case ID followed by a dot and a suffix, omitting the Vimeo prefix. Append the one-line stdout summaries to a project file, then run `node scripts/study.mjs summaries.jsonl > studies.json`. A null scan marks missing measurements. Keep local files out of the installed library.
+
 ```sh
 node scripts/media.mjs scan ./footage
 node scripts/gaps.mjs ./project.json
@@ -19,11 +21,14 @@ Follow the user's language choices for each artifact independently. Each input m
 
 ## Filled proposal
 
+Supply a tradeoff per direction. Download creative brief exports only selected direction, goal, audience, name, format, duration, sound and constraints. Keep the full JSON for reopening the plan. Never send that full archive as a generation prompt. For a capability film see [director evidence](../direction/directing.md).
+
 The agent provides the fields below. Explain the shot idea in direction and viewer takeaway in goal. Start beats at zero and increase seconds strictly. Describe visible change. Optional image paths point to PNG, JPEG or WebP inside the plan directory for embedding. Supply project-specific frames whenever appearance matters. Optional limits and musicCredit capture constraints and attribution. Include only client-facing data. Use the separate intake for draft loading.
 
-```json
-{"name":"Map","audience":"Travelers","goal":"Find the next turn","direction":"Start on the result and revisit the choice","assets":"Screen capture","sound":"Location audio","ratio":"16:9","length":"15 seconds","beats":[{"at":0,"visual":"Route fills the screen","image":"frames/result.jpg"},{"at":4,"visual":"Return to the route selection"}]}
-```
+Use the selected project's own values. The field lists below describe structure only. Brackets indicate arrays.
+
+- Plan text fields — `name`, `audience`, `goal`, `direction`, `assets`, `sound`, `ratio`, `length`.
+- `beats[]` — `at` in seconds, `visual` as text and optional `image` as a relative path.
 
 For comparison add options with at least two entries. Each requires a unique label, direction, beats starting at zero and an image in those beats or a playable clip (relative MP4 inside the directory). Compare only the disputed segment if appropriate. Retain audio when mixes differ. Set selected to the recommended label or the first will be used. Keep shared fields at top level. Switching updates direction, preview and timeline. Replies and exports include the choice.
 
@@ -31,18 +36,10 @@ For comparison add options with at least two entries. Each requires a unique lab
 
 With name and review, board shows evidence, gaps and decisions without cuts. With cuts it embeds MP4s. Use only authorized local files relative to the JSON. Embedding adds about one third to file size. Use a custom folder for large media.
 
-```json
-{
-  "name":"Map",
-  "review":{
-    "question":"Is the junction clear?",
-    "reason":"A closer view reveals the turn.",
-    "context":{"audience":"New users","promise":"Recognize the turn","subject":"Route selection","constraints":"Mobile"},
-    "claims":[{"question":"Which road?","answer":"Left fork","evidence":"capture.mp4","visual":"Route expands","gain":"Identify the fork","at":0,"status":"verified"}],
-    "cuts":[{"name":"Wide","file":"clip.mp4","why":"Orientation","scenes":[{"at":0,"title":"Junction","note":"Check road labels"}]}]
-  }
-}
-```
+- Root — `name` and a `review` object with `question`, `reason`, `context`, `claims` and optional `cuts`.
+- `review.context` — `audience`, `promise`, `subject`, `constraints`.
+- `review.claims[]` — `question`, `answer`, `evidence`, `visual`, `gain`, `status` and optional `at` in seconds.
+- `review.cuts[]` — `name`, `file`, `why` and `scenes[]` containing `at`, `title`, `note`.
 
 First cut is recommended. Start scenes at zero and increase strictly. Match claim at to a primary scene start. Omit before editing. Use status verified, illustrated, missing or conflict. For unverified items supply impact, next and owner (agent or user). gaps checks fields, flags, repeated descriptions and scene mapping. Verify accuracy and meaning independently.
 
@@ -58,25 +55,17 @@ qc expects audio. For deliberate silence without an audio stream use `node scrip
 
 ## Reference and shot audit
 
-Keep audit.json private. Use the chosen reference ID and index mode by default. Target times are film seconds. For direct study use viewed with study.id, from, to and observed in source seconds. See [delivery](../evaluation/delivery.md) for additional shot and sound fields.
+Keep audit.json private. For original work set reference to null and omit study. When a specific reference is selected, use its ID and index mode for indirect observations. Target times are film seconds. For direct study use viewed with study.id, from, to and observed in source seconds. See [delivery](../evaluation/delivery.md) for additional shot and sound fields.
 
 ```sh
-node scripts/audit.mjs --find desktop opening
-node scripts/audit.mjs --reference bJldMYfRvMQ
+node scripts/library.mjs method
 node scripts/audit.mjs film.mp4 audit.json
 node scripts/audit.mjs film.mp4
 ```
 
-```json
-{
-  "reference":"bJldMYfRvMQ",
-  "study":{"mode":"index","target":{"from":0,"to":3,"before":"Two route options","action":"Expand the chosen route","after":"Junction fills the frame","evidence":"Previously obscured fork is visible"}},
-  "shots":[
-    {"from":0,"to":3,"surface":"graphic","before":"Two routes","after":"Selected junction","gain":"See where to turn"},
-    {"from":3,"to":5,"surface":"graphic","before":"Destination","after":"Destination","holdReason":"Read address","gain":"Confirm destination"}
-  ]
-}
-```
+- Root — `reference`, optional `study` and `shots[]`.
+- `study.target` — `from`, `to`, `before`, `action`, `after`, `evidence`. Keep film times distinct from observed source times.
+- `shots[]` — `from`, `to`, `surface`, `before`, `after`, `gain`. Include `holdReason` when the state stays unchanged.
 
 Cover the full film at actual cuts, including examples. Record the cost in information or rhythm of removal in gain. Set removable true for dispensable shots. Compare overlay and visibleText for redundancy. Setting both preexisting and claimsGenerated flags a conflict. The script checks supplied data and cannot prove viewing or comprehension.
 

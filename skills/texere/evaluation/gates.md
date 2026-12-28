@@ -4,17 +4,21 @@
 
 Check audience, single promise, evidence, technique, assets, sound and delivery. Compare a known state before and after the key action. Save the trigger and values. Repeat with a different input. Distinguish supplied, prefilled, computed and agent-selected content. Never claim an existing result was generated.
 
-Hide opening notes. Identify the subject before or during the first action. Replace generic blanks or keyboards with a distinctive entry or result.
+Watch the first complete change without the brief. Identify the product, the input and a visible consequence. If a different product could use the same footage with a title swap, restore the missing operation before refining the opening.
 
 ## Rough cut
 
-Watch the whole cut then the opening and riskiest joins. Hide explanations and mute. Identify subject, constraint, action, change and exact proof frame. If cards depart, buttons change or pages switch without results, review [transitions](../direction/transitions.md). Compare thumbnails for repetition and watch motion at speed. Record the cut influenced by the reference.
+Pause just before the decisive reveal. What could still go either way, or what earlier cause remains unknown? Resume and point to the evidence that settles it. If the answer arrived much earlier, try ending there and compare what is lost. For a montage, compare the shots separately and together. Reversible order can work when the combination adds meaning or feeling. Keep a useful contrast even when neither shot causes the other.
+
+Play the entire export muted before looking at descriptions. For a [range demonstration](../direction/style-montage.md), remove the process explanations and end cards temporarily. Identify the usable work that remains. Examine the last clear image before each change and the first clear image after it. Which specific feature, motion or unresolved question connects them? What has changed for the viewer? Replace a decorative bridge when the answer depends only on shared colors, a wipe or a comment in the plan.
+
+For a [tool launch](../creative/storytelling.md), compare the actual input to the resulting work. Inspect previous and next frames around rapid changes, edges of moving text, and camera motion at full speed. Watch again with sound and verify the points where the mix develops or resolves. Distinguish the plan, observed frames, self-review and any audience evidence. Repeat on the final encode.
 
 ### Remove before polishing
 
 Test every real cut including nested examples. Chapters can span several shots. Record what viewers know before each shot and what decision, result or limit it reveals. Cut directly to the next shot. Merge or remove if understanding, credibility and emotion survive.
 
-For pauses and orientation, identify the rushed join, confusing location or weakened feeling after removal. Variety, exhausting assets, reference similarity, length and shot counts alone cannot justify shots.
+Test inside long shots too. Follow [reading time](../direction/pacing.md) from the last useful change to the next one, including across a cut. For pauses and orientation, identify the missed word, rushed join, confusing location or weakened feeling after removal. Variety, reference similarity, length and shot counts alone cannot justify shots.
 
 ### Background and coverage
 
@@ -38,4 +42,4 @@ Rework page-by-page sequences before final rendering. Disclose untested continui
 
 Record reference adaptation in audit.json per [contracts](../references/contracts.md). Run audit.mjs on rough and final. Compare limitedMotion and unlistedChanges against actual operations, purposeful pauses, cuts and internal motion. Answer transfer.check with timecodes. Without a reference analyze the film directly. Never add irrelevant motion to clear a flag.
 
-Decode delivery files. Apply [QA](qa.md) and [audio fallback](../audio/fallback.md). Distinguish finished audio, planned silence and missing sound. Test navigation, adoption, revision and timed replies. Keep checks private. Report viewing, listening, sampling and measurement coverage. Automatic playback cannot establish comprehension. Repair failed stages. Preserve requested originals and independent test samples.
+Decode delivery files. Apply applicable [QA](qa.md) and [audio fallback](../audio/fallback.md). Distinguish finished audio, planned silence and missing sound. Review the exported film muted without consulting production notes, then verify HTML pages in a real browser across desktop and mobile viewports for navigation, playback, adoption, revision and timed replies. Keep checks private. Report viewing, listening, sampling and measurement coverage. Automatic playback and AI blind watch cannot substitute for real human comprehension tests; disclose both clearly. Verify repairs in the delivered media and preserve originals.

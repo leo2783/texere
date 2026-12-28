@@ -46,6 +46,7 @@ function update(){
   $('ready').textContent=missing.length?__text('Fill in product, audience and goal or export for the agent to check.'):!have.length?__text('Select available assets.'):__text('Export the plan to save changes.')
 }
 document.addEventListener('input',update)
+// This is the intake file format. Compatible package releases share it.
 function project(){
   return {lang:DATA.preset.lang,ui:DATA.preset.ui,dir:DATA.preset.dir,version:'0.1.0',...Object.fromEntries(fields.map(k=>[k,$(k).value])),reference:chosen,
     materials:marked('materials',items),confirmed:marked('tasks',tasks),pending:tasks.filter(x=>!marked('tasks',tasks).includes(x))}

@@ -1,5 +1,5 @@
 #!/usr/bin/env node
-import {cpSync,mkdirSync,statSync,lstatSync} from 'node:fs'
+import {cpSync,mkdirSync,statSync,lstatSync,readFileSync} from 'node:fs'
 import {createInterface} from 'node:readline/promises'
 import {fileURLToPath} from 'node:url'
 import {join,resolve} from 'node:path'
@@ -37,7 +37,9 @@ function install(base){
   const dest=join(base,'texere')
   mkdirSync(base,{recursive:true})
   mkdirSync(dest)
-  cpSync(fileURLToPath(new URL('../skills/texere/',import.meta.url)),dest,{recursive:true})
+  const source=fileURLToPath(new URL('../skills/texere/',import.meta.url))
+  cpSync(source,dest,{recursive:true,filter:path=>
+    path!==join(source,'library','previews')&&!path.endsWith('__pycache__')})
   cpSync(new URL('../LICENSE',import.meta.url),join(dest,'LICENSE'))
   console.log('Installed in',dest)
 }
@@ -53,7 +55,7 @@ try {
     }
   }else if(cmd==='board') board(a,b)
   else if(cmd==='pages') pages(a,b,c)
-  else if(cmd==='--version') console.log('0.1.0')
+  else if(cmd==='--version') console.log(JSON.parse(readFileSync(new URL('../package.json',import.meta.url),'utf8')).version)
   else {
     console.log('texere board [output.html] [project.json]\ntexere pages new-directory plan.json review.json\n'+usage)
     if(cmd && cmd!=='--help') process.exitCode=1

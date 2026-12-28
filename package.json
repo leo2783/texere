@@ -1,6 +1,6 @@
 {
   "name": "texere",
-  "version": "0.1.0",
+  "version": "0.1.1",
   "description": "An agent skill for turning screenshots, screen recordings and working software into product launch videos.",
   "license": "MIT",
   "homepage": "https://github.com/leo2783/texere#readme",
@@ -29,11 +29,13 @@
   "files": [
     "bin/texere.mjs",
     "skills/texere",
+    "!skills/texere/library/previews/**",
+    "!skills/texere/**/__pycache__/**",
     "README.zh-TW.md"
   ],
   "scripts": {
     "texere": "node bin/texere.mjs",
-    "test": "node --test test/skill.test.mjs test/audit.test.mjs test/delivery.test.mjs",
+    "test": "node --test test/skill.test.mjs test/audit.test.mjs test/delivery.test.mjs test/motion.test.mjs",
     "audit:film": "node skills/texere/scripts/audit.mjs",
     "board": "node bin/texere.mjs board",
     "film": "node examples/night-crossing/render.mjs",
@@ -43,6 +45,7 @@
   },
   "devDependencies": {
     "@napi-rs/canvas": "^1.2.1",
-    "playwright-core": "^1.66.1"
+    "playwright-core": "^1.66.1",
+    "three": "^0.188.0"
   }
 }

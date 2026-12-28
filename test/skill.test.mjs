@@ -6,8 +6,69 @@ import {tmpdir} from 'node:os'
 import {spawnSync} from 'node:child_process'
 import {gaps} from '../skills/texere/scripts/gaps.mjs'
 import {board} from '../skills/texere/scripts/board.mjs'
+import {feedbackServer} from '../skills/texere/scripts/feedback.mjs'
 import {existsSync,readdirSync,mkdirSync} from 'node:fs'
 import {dirname,relative} from 'node:path'
+test('CLI version matches the npm manifest and lockfile',()=>{
+  const {version}=JSON.parse(readFileSync('package.json','utf8'))
+  const lock=JSON.parse(readFileSync('package-lock.json','utf8'))
+  assert.equal(lock.version,version)
+  assert.equal(lock.packages[''].version,version)
+  const result=spawnSync(process.execPath,['bin/texere.mjs','--version'],{encoding:'utf8'})
+  assert.equal(result.status,0,result.stderr)
+  assert.equal(result.stdout.trim(),version)
+})
+test('審片意見跨瀏覽器讀回，過期視窗不能覆蓋，離線可匯出',async t=>{
+  const dir=mkdtempSync(join(tmpdir(),'texere-notes-'))
+  t.after(()=>rmSync(dir,{recursive:true,force:true}))
+  const input=join(dir,'input.json'),out=join(dir,'review.html')
+  writeFileSync(join(dir,'a.mp4'),'0000ftyp')
+  writeFileSync(input,JSON.stringify({name:'Test',review:{question:'q',reason:'r',cuts:[{name:'A',file:'a.mp4',why:'a',scenes:[{at:0,title:'Start',note:'a'}]}]}}))
+  board(out,input)
+  const server=feedbackServer(dir)
+  await new Promise(ok=>server.listen(0,'127.0.0.1',ok))
+  t.after(()=>server.close())
+  const url='http://127.0.0.1:'+server.address().port+'/review.html'
+  assert.equal((await fetch(url,{method:'POST',body:'{}'})).status,403)
+  assert.equal((await fetch(new URL('/input.json',url))).status,404)
+  const {chromium}=await import('playwright-core')
+  let browser
+  try{browser=await chromium.launch({channel:'chrome'})}catch(e){return t.skip(e.message)}
+  t.after(()=>browser.close())
+  const a=await browser.newPage(),b=await browser.newPage()
+  a.setDefaultTimeout(5000);b.setDefaultTimeout(5000)
+  await Promise.all([a.goto(url),b.goto(url)])
+  const note='改轉場 </script> 第一句'
+  async function comment(page,value){
+    await page.fill('#comment',value)
+    const sent=page.waitForResponse(r=>r.request().method()==='POST')
+    await page.click('#add')
+    return (await sent).status()
+  }
+  assert.equal(await comment(a,note),200)
+  assert.equal(await comment(b,'stale'),409)
+  const stored=()=>JSON.parse(readFileSync(join(dir,'review.feedback.json'),'utf8')).state.comments
+  assert.equal(stored()[0].text,note)
+  await b.reload()
+  assert.ok((await b.textContent('#comments')).includes(note))
+  const removed=b.waitForResponse(r=>r.request().method()==='POST')
+  await b.getByText('Remove',{exact:true}).click()
+  assert.equal((await removed).status(),200)
+  assert.deepEqual(stored(),[])
+  const {pathToFileURL}=await import('node:url')
+  await a.goto(pathToFileURL(out).href)
+  await a.fill('#comment','offline');await a.click('#add');await a.reload()
+  assert.match(await a.textContent('#comments'),/offline/)
+  const download=a.waitForEvent('download')
+  await a.getByText('Export notes',{exact:true}).click()
+  const file=await download
+  assert.match(file.suggestedFilename(),/feedback\.json$/)
+  b.once('dialog',d=>d.accept())
+  const imported=b.waitForResponse(r=>r.request().method()==='POST')
+  await b.setInputFiles('input[type=file]',await file.path())
+  assert.equal((await imported).status(),200)
+  assert.equal(stored()[0].text,'offline')
+})
 test('安裝前選擇 Agent，批次安裝保留既有版本',t=>{
   const root=mkdtempSync(join(tmpdir(),'texere-'))
   t.after(()=>rmSync(root,{recursive:true,force:true}))
@@ -193,6 +254,10 @@ test('多方案離線切換、播放、採用、發送回覆及回載一致',asy
   assert.match(await p.locator('#result').inputValue(),/近景開場\s+Request changes — 多停半秒/)
   await p.locator('summary').click()
   const [d]=await Promise.all([p.waitForEvent('download'),p.locator('#save').click()])
+  const [brief]=await Promise.all([p.waitForEvent('download'),p.locator('#handoff').click()])
+  const compact=JSON.parse(readFileSync(await brief.path()))
+  assert.equal(compact.direction,'近景開場')
+  assert.doesNotMatch(JSON.stringify(compact),/遠景|base64|beats|options|紙纖維/)
   const saved=JSON.parse(readFileSync(await d.path()))
   assert.equal(saved.selected,'近景')
   writeFileSync(json,JSON.stringify(saved))
@@ -225,4 +290,30 @@ test('Texere accepts independent page languages and escapes translated UI string
   assert.match(page,/確認リスト/)
   assert.ok(!page.includes(hostile))
   new Function(page.split('<script>')[1].split('</script>')[0])
+})
+
+import {stageInput,checkInput} from './clean-input.mjs'
+test('獨立驗收僅接受產品事實及原始識別，攔截舊案素材與改名替換',t=>{
+  const dir=mkdtempSync(join(tmpdir(),'texere-independent-'))
+  t.after(()=>rmSync(dir,{recursive:true,force:true}))
+  const input=join(dir,'input')
+  stageInput(input)
+  assert.throws(()=>stageInput(input))
+  writeFileSync(join(input,'poster.webp'),'poster')
+  assert.throws(()=>checkInput(input),/Unexpected/)
+  const other=join(dir,'other')
+  stageInput(other)
+  writeFileSync(join(other,'logo.png'),'poster')
+  assert.throws(()=>checkInput(other),/Changed/)
+})
+
+test('正式安裝不得帶入維護者的素材白名單或上下文預算工具',t=>{
+  const root=mkdtempSync(join(tmpdir(),'texere-production-'))
+  t.after(()=>rmSync(root,{recursive:true,force:true}))
+  assert.equal(spawnSync(process.execPath,['bin/texere.mjs','install',root]).status,0)
+  const skill=join(root,'texere')
+  for(const path of readdirSync(skill,{recursive:true})){
+    assert.doesNotMatch(path,/(^|[\\/])(test|clean-input\.mjs|context\.mjs|direction-research\.md)($|[\\/])/)
+    if(/\.(md|mjs|html)$/.test(path))assert.doesNotMatch(readFileSync(join(skill,path),'utf8'),/clean-input\.mjs|scripts\/context\.mjs|historical fixtures|stageInput\(/)
+  }
 })

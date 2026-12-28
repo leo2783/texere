@@ -19,13 +19,28 @@ footer{margin-top:10px}textarea{display:block;width:100%;padding:10px;border-rad
 #choices{display:flex;gap:8px;flex-wrap:wrap;margin-top:22px}
 #choices [aria-pressed=true]{background:#202220;color:white}
 video{display:block;width:100%;max-height:60vh;background:#111;margin-top:16px}
+main{width:min(92%,1200px)}
+header{padding:24px 0;border-color:#292e2a}
+#name{letter-spacing:-.03em;font-size:21px}
+#direction{font:normal clamp(28px,3.5vw,54px)/1.08 Georgia,serif;letter-spacing:-.035em;margin:12px 0 20px}
+#study{display:grid;grid-template-columns:minmax(0,1.65fr) minmax(0,1fr);gap:4vw;align-items:center;margin:30px 0}
+#study:has(video[hidden]):has(img[hidden]){display:block}
+video,#still{margin:0;max-height:56vh;object-fit:contain;background:#191c1a}
+#choices button{border:0;border-radius:0;border-bottom:3px solid transparent;background:none}
+#choices [aria-pressed=true]{background:none;color:#193c33;border-color:#196653;font-weight:650}
+#tradeoff{border-left:3px solid #196653;padding-left:14px;margin:20px 0}
+#beats{display:flex;overflow:auto;scroll-snap-type:x proximity}
+figure{flex:0 0 min(245px,85%);scroll-snap-align:start;border-top:1px solid #858d83;padding-top:9px}
+time{font-family:monospace;color:#196653}footer{border-top:1px solid #292e2a;padding:20px 0}
+.primary{background:#174e40}
+@media(max-width:740px){#study{display:block}#direction{margin-top:22px}#choices{margin-top:12px}button{min-height:44px}}
 </style>
 <main><header><strong id="name"></strong><!--PAIR--></header>
 <div id="choices" hidden role="group" aria-label="{{Compare approaches}}"></div>
-<video id="preview" playsinline controls hidden></video>
-<h1 id="direction"></h1><p id="goal"></p><small id="facts"></small>
-<div id="beats"></div><p id="sound"></p>
-<details><summary>{{Materials and constraints}}</summary><p id="assets"></p><p id="limits"></p><p id="musicCredit"></p><button id="save">{{Download plan JSON}}</button></details>
+<section id="study"><div><video id="preview" playsinline controls hidden></video><img id="still" hidden alt=""></div><div>
+<h1 id="direction"></h1><p id="goal"></p><small id="facts"></small><p id="tradeoff" hidden></p><p id="sound"></p></div></section>
+<div id="beats"></div>
+<details><summary>{{Materials and constraints}}</summary><p id="assets"></p><p id="limits"></p><p id="musicCredit"></p><button id="handoff">{{Download creative brief}}</button> <button id="save">{{Download plan JSON}}</button></details>
 <footer><div class="actions"><button id="accept" class="primary">{{Approve this version}}</button><button id="change">{{Request changes}}</button></div><small>{{Paste the reply into chat}}</small></footer>
 <div id="edit" hidden><label for="reply">{{What should change?}}</label><textarea rows="2" id="reply"></textarea><button id="send">{{Copy revision request}}</button></div>
 <p id="status" role="status"></p><textarea hidden readonly aria-label="{{Reply}}" id="result"></textarea>
@@ -36,7 +51,15 @@ const $=id=>document.getElementById(id)
 document.title=plan.name+' · '+__text('Film proposal')
 for(const k of ['name','direction','goal','sound','assets','limits','musicCredit'])$(k).textContent=plan[k]||''
 $('facts').textContent=[plan.audience,plan.length,plan.ratio].filter(Boolean).join(' · ')
+const originalTradeoff=plan.tradeoff
 function showTimeline(){
+ const still=plan.beats.find(b=>b.image)
+ $('still').hidden=!still||!$('preview').hidden
+ $('still').alt=still?.alt||''
+ if(still)$('still').src=still.image
+ $('tradeoff').textContent=plan.tradeoff||''
+ $('tradeoff').hidden=!plan.tradeoff
+ $('beats').scrollLeft=0
 $('beats').replaceChildren()
 for(const scene of plan.beats){
  const f=document.createElement('figure')
@@ -47,6 +70,7 @@ for(const scene of plan.beats){
 }
 }
 function choose(option){
+ plan.tradeoff=option.tradeoff||originalTradeoff
  plan.selected=option.label
  plan.direction=option.direction
  plan.beats=option.beats
@@ -69,6 +93,13 @@ if(plan.options){
  }
  choose(plan.options.find(o=>o.label===plan.selected)||plan.options[0])
 }else showTimeline()
+$('handoff').onclick=()=>{
+ const {name,audience,goal,direction,ratio,length,sound,limits}=plan
+ const brief={name,audience,goal,direction,ratio,length,sound,limits}
+ const a=document.createElement('a');a.download='creative-brief.json'
+ a.href=URL.createObjectURL(new Blob([JSON.stringify(brief,null,2)],{type:'application/json'}))
+ a.click();setTimeout(()=>URL.revokeObjectURL(a.href),5000)
+}
 $('save').onclick=()=>{
  const a=document.createElement('a');a.download='texere-plan.json'
  a.href=URL.createObjectURL(new Blob([JSON.stringify(plan,null,2)],{type:'application/json'}))
@@ -80,7 +111,17 @@ async function copy(note){
  try{await navigator.clipboard.writeText(v);$('status').textContent=__text('Copied. Paste into chat.')}
  catch{$('result').hidden=false;$('result').select();$('status').textContent=__text('Copy the selected text manually.')}
 }
-$('accept').onclick=()=>{$('edit').hidden=true;copy(__text('Approve this version'))}
+$('accept').onclick=()=>{$('edit').hidden=true;decision='approved';commit();copy(__text('Approve this version'))}
 $('change').onclick=()=>{$('edit').hidden=false;$('result').hidden=true;$('status').textContent='';$('reply').focus()}
-$('send').onclick=()=>{const note=$('reply').value.trim();if(note)copy(__text('Request changes')+' — '+note);else $('reply').focus()}
+$('send').onclick=()=>{const note=$('reply').value.trim();if(note){decision='changes';commit();copy(__text('Request changes')+' — '+note)}else $('reply').focus()}
+/*FEEDBACK*/
+let decision=''
+const commit=bindFeedback({scope:/*SCOPE*/null,container:$('accept').closest('footer'),
+ read:()=>({decision,selected:plan.selected,reply:decision==='changes'?$('reply').value:''}),
+ restore(state){
+   if(!['approved','changes'].includes(state.decision)||typeof state.reply!=='string')throw Error('Invalid decision')
+   if(plan.options)choose(plan.options.find(o=>o.label===state.selected))
+   decision=state.decision;$('reply').value=state.reply;$('edit').hidden=decision!=='changes'
+   $('status').textContent=decision==='approved'?__text('Approve this version'):__text('Request changes')
+ }})
 </script></html>

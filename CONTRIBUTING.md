@@ -3,7 +3,11 @@
 ## Set up a checkout
 
 Use Node.js 20 or newer and npm. Install Chrome for browser tests and put
-FFmpeg and FFprobe on PATH for media checks. From the repository root run
+FFmpeg and FFprobe on PATH for media checks. Frame analysis tests also need
+Python 3.10+ with NumPy and opencv-python-headless. Set `TEXERE_PYTHON` to
+select a Python interpreter. For full motion coverage set `BLENDER` and `CXX`
+to the Blender and C++17 compiler executables if `blender` and `g++` are
+not on PATH. Tests render temporary previews from source. From the repository root run
 
 ```sh
 npm ci
@@ -44,8 +48,8 @@ to the complete export. For packaging changes run
 
 ```sh
 npm run pack:local
-npx --yes --package=./dist/texere-0.1.0.tgz texere install .test-install
-npm publish ./dist/texere-0.1.0.tgz --dry-run
+npx --yes --package=./dist/texere-0.1.1.tgz texere install .test-install
+npm publish ./dist/texere-0.1.1.tgz --dry-run
 ```
 
 Use the filename produced by your build and a fresh test directory. Check
@@ -97,7 +101,7 @@ fix(review): preserve the selected time when typing feedback
 Pin the playhead when the comment field receives focus so the note
 stays attached to the frame the reviewer selected.
 
-- version: 0.1.0
+- version: 0.1.1
 - scope: skills/texere/assets/review.html, test/skill.test.mjs
 - maintainer: leo
 ```

@@ -102,14 +102,14 @@ function refresh(){
    const row=el('div',$('comments'),'')
    el('button',row,(data.cuts.length>1?data.cuts[c.cut].name+' ':'')+fmt(c.t)).onclick=()=>select(c.cut,c.t)
    el('span',row,c.text)
-   el('button',row,__text('Remove')).onclick=()=>{comments.splice(i,1);refresh()}
+   el('button',row,__text('Remove')).onclick=()=>{comments.splice(i,1);refresh();commit()}
  })
 }
 $('comment').onfocus=()=>{video.pause();if(!$('comment').value)stamp={cut:active,t:video.currentTime}}
 function add(){
  const text=$('comment').value.trim()
  if(!text){$('comment').focus();return}
- comments.push({...stamp,text});$('comment').value='';refresh();$('message').textContent=__text('Copy feedback before closing.')
+ comments.push({...(stamp||{cut:active,t:video.currentTime}),text});$('comment').value='';stamp=null;refresh();commit()
 }
 $('add').onclick=add
 $('copy').onclick=async()=>{
@@ -120,4 +120,10 @@ $('copy').onclick=async()=>{
  catch{$('response').hidden=false;$('result').select();$('message').textContent=__text('Reply selected. Copy it manually.')}
 }
 select(0)
+/*FEEDBACK*/
+const commit=bindFeedback({scope:/*SCOPE*/null,container:$('comments').parentElement,read:()=>({comments}),
+ restore(state){
+   if(!Array.isArray(state.comments)||state.comments.some(c=>!Number.isInteger(c.cut)||!data.cuts[c.cut]||!Number.isFinite(c.t)||c.t<0||typeof c.text!=='string'))throw Error('Invalid notes')
+   comments.splice(0,comments.length,...state.comments);refresh()
+ }})
 </script></html>

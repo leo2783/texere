@@ -124,6 +124,26 @@ em { color: var(--accent); }
   text-align: center;
 }
 
+#films { min-width: 0; scroll-margin-top: 2rem; container-type: inline-size; }
+.film-choices {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 1rem;
+  margin-top: .6rem;
+}
+.film-choices button {
+  border-bottom: 2px solid #101d3226;
+  padding: .55rem 0;
+  font-size: clamp(.875rem, 2.65cqw, 1.125rem);
+  font-weight: 700;
+  color: var(--muted);
+}
+.film-choices button span { font-variant-numeric: tabular-nums; font-weight: 500; }
+.film-choices button[aria-pressed=true] { color: var(--ink); border-color: var(--accent); }
+.film-choices button[aria-pressed=true] span { color: #a83408; }
+@container (max-width: 27rem) {
+  .film-choices button { flex-direction: column; gap: .1em; }
+}
 .player {
   aspect-ratio: 16/9;
   position: relative;

@@ -1,5 +1,30 @@
 [
   {
+    "id": "5dsbNngehvs",
+    "title": "Now available: ChatGPT for Real Estate",
+    "source": "OpenAI",
+    "seconds": 65.2,
+    "tag": "Plugin selection and outcome",
+    "visual": "720p silent video, 1956 frames at 30 fps. The selected house stays recognizable from the row to a single confirmation. Surrounding marks change position while the center remains readable. Full-frame cuts at 1134 and 1392.",
+    "adapt": "Keep the selected mark recognizable as the layout changes.",
+    "space": {"from":4.267,"to":8,"start":"House icon in list","end":"Same icon on central confirmation","check":"Follow the selected item through the change."},
+    "transfer": {
+      "intent":"Direct attention from a collection to one result.",
+      "action":"Retain the chosen item's silhouette, reduce nearby contrast, then show the resulting work.",
+      "avoid":"Decorative icon clouds that obscure the result.",
+      "check":"Can viewers match the selection to the confirmation and identify what it enables?"
+    },
+    "samples":[
+      {"at":4.267,"index":128,"frame":"Pointer on the first plugin row."},
+      {"at":5.267,"index":158,"frame":"The row stands alone on a pale background."},
+      {"at":8,"index":240,"frame":"House mark and installed status together in front of scattered app icons."},
+      {"at":10,"index":300,"frame":"Two lines of type with a teal phrase about listings."},
+      {"at":35,"index":1050,"frame":"Two listings with photographs and prices in a browser over blue."},
+      {"at":61,"index":1830,"frame":"Installation prompt with the house icon and teal plugin name."},
+      {"at":65.167,"index":1955,"frame":"OpenAI mark on white."}
+    ]
+  },
+  {
     "id": "jgPRijtENYI",
     "title": "GPT-6.3 Astra at work",
     "seconds": 26,
