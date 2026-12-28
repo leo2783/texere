@@ -33,7 +33,7 @@ const labels = {
     flow: '交付內容', install: '安裝與使用',
     lang: 'zh-Hant', title: '產品宣傳片製作 Skill', docs: '使用說明', guide: '/blob/main/README.zh-TW.md#快速開始',
     heading: <>用 Agent 製作<br/><em>產品宣傳片</em></>,
-    description: 'Texere 是 Codex 和 Claude Code 的製片 Skill。提供專案、截圖或錄影，就能規劃分鏡、剪輯和審片。',
+    description: 'Texere 是 Agent 的製作影片 Skill。提供專案、截圖或錄影，就能規劃分鏡、剪輯和審片',
     copy: '複製安裝指令', copied: '已複製', select: '請手動複製',
     compare: '比較版本示範影片', play: title => '播放《' + title + '》', error: '在 GitHub 開啟影片',
   },
