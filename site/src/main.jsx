@@ -11,8 +11,14 @@ import { Explore } from './Explore.jsx'
 import logo from '../../skills/texere/assets/logo.svg'
 import film from '../../examples/night-crossing/film.mp4'
 import poster from './daylight.webp'
+import layers from '../../examples/hear-every-layer/film.mp4'
+import layersPoster from '../../examples/hear-every-layer/poster.jpg'
 
 const repo = 'https://github.com/leo2783/texere'
+const films = [
+  { version: '0.1.0', title: 'Night Crossing', duration: '0:22', src: film, poster, folder: 'night-crossing' },
+  { version: '0.1.1', title: 'Hear Every Layer', duration: '1:00', src: layers, poster: layersPoster, folder: 'hear-every-layer' },
+]
 
 const labels = {
   en: {
@@ -21,7 +27,7 @@ const labels = {
     heading: <>An agent skill for<br/><em>launch films.</em></>,
     description: 'Give Codex or Claude Code your project, screenshots or recordings. Texere guides your agent through storyboarding, editing and review.',
     copy: 'Copy install command', copied: 'Copied', select: 'Copy the selected text',
-    play: 'Play the example film Night Crossing', error: 'Open the film on GitHub',
+    compare: 'Compare films by version', play: title => 'Play ' + title, error: 'Open the film on GitHub',
   },
   zh: {
     flow: '交付內容', install: '安裝與使用',
@@ -29,7 +35,7 @@ const labels = {
     heading: <>用 Agent 製作<br/><em>產品宣傳片</em></>,
     description: 'Texere 是 Codex 和 Claude Code 的製片 Skill。提供專案、截圖或錄影，就能規劃分鏡、剪輯和審片。',
     copy: '複製安裝指令', copied: '已複製', select: '請手動複製',
-    play: '播放製作範例《Night Crossing》', error: '在 GitHub 開啟影片',
+    compare: '比較版本示範影片', play: title => '播放《' + title + '》', error: '在 GitHub 開啟影片',
   },
 }
 
@@ -65,7 +71,7 @@ function Header({ language, changeLanguage, text }) {
   </header>
 }
 
-function Screening({ text }) {
+function Screening({ text, clip }) {
   const player = useRef(null)
   const [started, setStarted] = useState(false)
   const [failed, setFailed] = useState(false)
@@ -78,16 +84,40 @@ function Screening({ text }) {
     })
   }
 
-  return <section className="player" aria-label="Night Crossing">
-    <video ref={player} src={film} poster={poster} aria-label="Night Crossing"
+  return <section className="player" aria-label={clip.title}>
+    <video ref={player} src={clip.src} poster={clip.poster} aria-label={clip.title}
       playsInline preload="metadata" controls={started}
       onError={() => setFailed(true)} />
-    {failed ? <a className="error" href={repo + '/blob/main/examples/night-crossing/film.mp4'}>{text.error}</a> :
-      !started && <button className="play" onClick={play} aria-label={text.play}>
+    {failed ? <a className="error" href={repo + '/blob/main/examples/' + clip.folder + '/film.mp4'}>{text.error}</a> :
+      !started && <button className="play" onClick={play} aria-label={text.play(clip.title)}>
         <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6 4a1 1 0 0 1 1.5-.87l14 8a1 1 0 0 1 0 1.74l-14 8A1 1 0 0 1 6 20Z"/></svg>
       </button>}
-    {!started && !failed && <span className="duration">0:22</span>}
+    {!started && !failed && <span className="duration">{clip.duration}</span>}
   </section>
+}
+
+function FilmComparison({ text }) {
+  const [selected, setSelected] = useState(() => {
+    const version = new URLSearchParams(location.search).get('film')
+    return films.find(item => item.version === version) ?? films.at(-1)
+  })
+
+  function choose(item) {
+    const url = new URL(location.href)
+    url.searchParams.set('film', item.version)
+    history.replaceState(null, '', url)
+    setSelected(item)
+  }
+
+  return <div id="films">
+    <Screening key={selected.version} text={text} clip={selected}/>
+    <div className="film-choices" role="group" aria-label={text.compare}>
+      {films.map(item => <button key={item.version} aria-pressed={selected === item}
+        onClick={() => choose(item)}>
+        <span>{item.version}</span> {item.title}
+      </button>)}
+    </div>
+  </div>
 }
 
 function App() {
@@ -125,7 +155,7 @@ function App() {
             <a href="#install">{text.install}</a>
           </div>
         </div>
-        <Screening text={text}/>
+        <FilmComparison text={text}/>
       </div>
       <Explore language={language}/>
     </main>

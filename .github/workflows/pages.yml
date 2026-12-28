@@ -7,6 +7,7 @@ on:
       - "skills/texere/references/openai.json"
       - "skills/texere/assets/logo.svg"
       - "examples/night-crossing/**"
+      - "examples/hear-every-layer/**"
       - ".github/workflows/pages.yml"
   workflow_dispatch:
 

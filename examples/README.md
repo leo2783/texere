@@ -1,5 +1,14 @@
 # Texere examples
 
+## Compare releases
+
+| Version | Film | What to watch |
+| --- | --- | --- |
+| 0.1.0 | [Night Crossing](night-crossing/film.mp4) · 22 s | Follow the train through a change in light and setting. |
+| 0.1.1 | [Hear Every Layer](hear-every-layer/film.mp4) · 60 s | Compare the three storyboard panels with the combined motion at 42 seconds. |
+
+The two films use different briefs and durations. The newer film uses an illustrated synthesizer and an original instrumental score. The sounds are visualized within a single mix.
+
 ## Watch Night Crossing
 
 Open [the plan](night-crossing/plan.html) locally. Choose **Send** to replay the closing action. In [the review](night-crossing/review.html), jump to 11.4 and 13.3 seconds to compare the two sides of the tunnel. The [22-second film](night-crossing/film.mp4) works independently. Keep the folder together for offline playback.

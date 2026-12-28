@@ -4,7 +4,10 @@
 
 Texere 是一套製作產品宣傳片的 Agent Skill。提供專案、截圖或螢幕錄影，就能從分鏡企劃做到成片。素材還沒備齊時，也可以先找出缺少的鏡頭。
 
-https://github.com/user-attachments/assets/5eccafe8-7a7b-4769-a9b8-bc574220b254
+| 0.1.0 · Night Crossing | 0.1.1 · Hear Every Layer |
+| --- | --- |
+| [![列車駛過高架橋](https://raw.githubusercontent.com/leo2783/texere/main/site/src/daylight.webp)](https://leo2783.github.io/texere/?lang=zh&film=0.1.0#films) | [![跳球、低音振膜與弦樂波形](https://raw.githubusercontent.com/leo2783/texere/main/examples/hear-every-layer/poster.jpg)](https://leo2783.github.io/texere/?lang=zh&film=0.1.1#films) |
+| [▶ 播放 0:22](https://leo2783.github.io/texere/?lang=zh&film=0.1.0#films) · 跟著列車從白天駛入夜色。 | [▶ 播放 1:00](https://leo2783.github.io/texere/?lang=zh&film=0.1.1#films) · 從合成器截圖到分鏡，看撥奏、低音和弦樂如何合成一支動態作品。 |
 
 ## 快速開始
 
