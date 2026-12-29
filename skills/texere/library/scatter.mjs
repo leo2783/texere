@@ -1,3 +1,5 @@
+// Compile once with count and a fixed seed. Sample (i,t,fromXYZ,toXYZ,radius) in world units.
+// Increase radius for a wider midpoint, lower it when endpoints are hard to associate. Keep point IDs stable.
 export function scatter(count,seed=1){
   if(!Number.isSafeInteger(count)||count<1)throw Error('Invalid particle count')
   const random=()=>((seed=(Math.imul(seed,1664525)+1013904223)>>>0)/4294967296)

@@ -1,25 +1,37 @@
 [
   {
-    "id":"matte",
-    "intent":["composite","multi-style","dots","slats","aperture","transition"],
-    "module":"matte.mjs",
-    "engine":"Canvas 2D",
-    "deps":"CanvasRenderingContext2D",
-    "cost":"Two scenes plus mask geometry per frame",
-    "usage":"matte(ctx,t,drawA,drawB,{mode:'dots',count:24,origin:[.5,.5],angle:0,seed:7}). See library/techniques.md.",
-    "join":"Use opaque live scenes and let a shared object cross above the mask.",
-    "check":"Inspect first, last and half frames. Avoid repeated reveals or doubled subjects."
+    "id": "matte",
+    "intent": [
+      "composite",
+      "multi-style",
+      "dots",
+      "slats",
+      "aperture",
+      "transition"
+    ],
+    "module": "matte.mjs",
+    "engine": "Canvas 2D",
+    "deps": "CanvasRenderingContext2D",
+    "cost": "Two scenes plus mask geometry per frame",
+    "usage": "matte(ctx,t,drawA,drawB,{mode:'dots',count:24,origin:[.5,.5],angle:0,seed:7}). See library/techniques.md.",
+    "join": "Use opaque live scenes and let a shared object cross above the mask.",
+    "check": "Inspect first, last and half frames. Avoid repeated reveals or doubled subjects."
   },
   {
-    "id":"wave",
-    "intent":["sound wave","waveform","radial morph","transition"],
-    "module":"wave.mjs",
-    "engine":"Canvas 2D",
-    "deps":"CanvasRenderingContext2D with roundRect",
-    "cost":"O(count) per frame, 112 bars by default",
-    "usage":"wave(ctx,t,{width,height,seconds,color,accent,petals}) with progress 0..1. See wave.md for a complete example.",
-    "join":"Continue the source rhythm into the bars and align the final ring with a circular destination.",
-    "check":"Keep a stable center and no unintended clipping. Procedural bars do not measure audio."
+    "id": "wave",
+    "intent": [
+      "sound wave",
+      "waveform",
+      "radial morph",
+      "transition"
+    ],
+    "module": "wave.mjs",
+    "engine": "Canvas 2D",
+    "deps": "CanvasRenderingContext2D with roundRect",
+    "cost": "O(count) per frame, 112 bars by default",
+    "usage": "wave(ctx,t,{width,height,seconds,color,accent,petals}) with progress 0..1. See wave.md for a complete example.",
+    "join": "Continue the source rhythm into the bars and align the final ring with a circular destination.",
+    "check": "Keep a stable center and no unintended clipping. Procedural bars do not measure audio."
   },
   {
     "id": "focus",
@@ -30,7 +42,7 @@
     ],
     "module": "focus.mjs",
     "engine": "JS",
-    "deps": "Node 20+",
+    "deps": "Node 24.22.3+",
     "cost": "low (<1 ms/frame)",
     "usage": "focus(items,selected,t,center) maps {x,y,scale} objects into draw order, winner last. Use t in [0,1] and center [x,y].",
     "join": "Place the selected item last. Match the next shot to its final center.",
@@ -47,7 +59,7 @@
     ],
     "module": "interact.mjs",
     "engine": "JS",
-    "deps": "Node 20+",
+    "deps": "Node 24.22.3+",
     "cost": "low (<1 ms/frame)",
     "usage": "interact([x0,y0],[x1,y1],t,{arrive,press,release,arc,maxRipple}) returns {x,y,scale,pressed,selected,rippleRadius,rippleAlpha}. Use hitTarget([x,y],[l,t,r,b],pad) to verify interior landing.",
     "join": "Land the click cleanly inside the distinguishing control's interior before dimming alternatives. Trigger the state change on selected.",
@@ -62,7 +74,7 @@
     ],
     "module": "camera.mjs",
     "engine": "JS",
-    "deps": "Node 20+",
+    "deps": "Node 24.22.3+",
     "cost": "low (<1 ms/frame)",
     "usage": "camera({cx,cy,f,x,y,z,yaw,pitch})([x,y,z]) returns [screenX,screenY,scale] or null behind near plane. Use orbit({cx,cy,f,target:[0,0,0],radius,azimuth,elevation}) for a fixed subject or lookAt({cx,cy,f,position,target}) for a moving one. Positive Z forward. Angles in radians.",
     "join": "Use one projection for the entire scene. Cut while the same landmark is visible.",
@@ -78,7 +90,7 @@
     ],
     "module": "scatter.mjs",
     "engine": "JS",
-    "deps": "Node 20+",
+    "deps": "Node 24.22.3+",
     "cost": "medium (1–15 ms/frame for 5k–30k points)",
     "usage": "scatter(count,seed) returns mix(i,t,fromXYZ,toXYZ,radius) for particle i, t in [0,1]. Use common camera for depth.",
     "join": "Sample both silhouettes into equal point counts. Keep seed and point order fixed. Resolve into crisp artwork.",
@@ -93,7 +105,7 @@
     ],
     "module": "kinetic.mjs",
     "engine": "JS",
-    "deps": "Node 20+",
+    "deps": "Node 24.22.3+",
     "cost": "low (<1 ms/frame)",
     "usage": "kinetic(words,t,spread=.45) yields word, alpha and offsetEm. Draw at baseline + fontSize*offsetEm.",
     "join": "Reveal the key phrase first. Finish before the reading hold.",
@@ -144,5 +156,416 @@
     "usage": "g++ -std=c++17 -O2 library/flow.cpp -o flow. Pipe ./flow 640 360 50000 60 to ffmpeg -f rawvideo -pixel_format rgba -video_size 640x360 -framerate 30 -i - -c:v qtrle flow.mov via binary-safe pipe.",
     "join": "Use as an alpha layer across the join. Keep the focal area clear.",
     "check": "Check frame count, layer opacity near both ends and deterministic replay."
+  },
+  {
+    "id": "layout",
+    "intent": [
+      "reorder",
+      "group",
+      "grid",
+      "collapse"
+    ],
+    "module": "layout.mjs",
+    "engine": "JS",
+    "deps": "Node 24.22.3+ or modern browser",
+    "cost": "O(items)",
+    "usage": "grid(items,{dx,dy,columns,groups}) then layout(from,to,t,{stagger,arc})",
+    "join": "Keep IDs across both states. Use constrain for label destinations.",
+    "check": "Check crossings and the final group of each item."
+  },
+  {
+    "id": "shared-element",
+    "intent": [
+      "transfer",
+      "resize",
+      "handoff"
+    ],
+    "module": "shared-element.mjs",
+    "engine": "Canvas 2D",
+    "deps": "Node 24.22.3+ with Canvas 2D or browser canvas",
+    "cost": "Two scenes, one active plate",
+    "usage": "sharedElement(ctx,from,to,t,{before,after,draw,cut,arc})",
+    "join": "Draw the item once over both backgrounds.",
+    "check": "Look for duplicated edges at the ownership change."
+  },
+  {
+    "id": "viewport",
+    "intent": [
+      "zoom",
+      "crop",
+      "follow"
+    ],
+    "module": "viewport.mjs",
+    "engine": "Canvas 2D",
+    "deps": "Node 24.22.3+ with Canvas 2D or browser canvas",
+    "cost": "One image crop",
+    "usage": "viewport(source,screen,target,t,{zoom,anchor}).draw(ctx,image)",
+    "join": "Use map to project the pointer too.",
+    "check": "Check the active control and a recognizable edge."
+  },
+  {
+    "id": "typing",
+    "intent": [
+      "input",
+      "selection",
+      "erase",
+      "caret"
+    ],
+    "module": "typing.mjs",
+    "engine": "JS",
+    "deps": "Node 24.22.3+ or modern browser",
+    "cost": "O(graphemes)",
+    "usage": "typing(text,insert,t,{start,end,select,erase})",
+    "join": "Use the returned before string to position the caret.",
+    "check": "Check grapheme boundaries and the last complete word."
+  },
+  {
+    "id": "drag",
+    "intent": [
+      "drop",
+      "snap",
+      "pointer"
+    ],
+    "module": "drag.mjs",
+    "engine": "JS",
+    "deps": "Node 24.22.3+ or modern browser",
+    "cost": "O(1)",
+    "usage": "drag(item,grab,drop,slot,t,{press,release,arc})",
+    "join": "Draw preview while hovering, then commit on accepted.",
+    "check": "Check grab offset and rejected drops."
+  },
+  {
+    "id": "scroll",
+    "intent": [
+      "inertia",
+      "pinned",
+      "header"
+    ],
+    "module": "scroll.mjs",
+    "engine": "Canvas 2D",
+    "deps": "Node 24.22.3+ with Canvas 2D or browser canvas",
+    "cost": "One clipped content pass",
+    "usage": "scroll(view,contentHeight,t,{from,to,header,friction}).draw(ctx,content,fixed)",
+    "join": "Pin context above moving rows.",
+    "check": "Check the last row and sticky header."
+  },
+  {
+    "id": "panel",
+    "intent": [
+      "sidebar",
+      "menu",
+      "modal"
+    ],
+    "module": "panel.mjs",
+    "engine": "Canvas 2D",
+    "deps": "Node 24.22.3+ with Canvas 2D or browser canvas",
+    "cost": "One clipped layer",
+    "usage": "panel(ctx,box,t,draw,{edge,distance})",
+    "join": "Keep labels and shell under the same clip.",
+    "check": "Inspect the opening edge and settled text."
+  },
+  {
+    "id": "match-cut",
+    "intent": [
+      "contour",
+      "match",
+      "cut"
+    ],
+    "module": "match-cut.mjs",
+    "engine": "Canvas 2D",
+    "deps": "Node 24.22.3+ with Canvas 2D or browser canvas",
+    "cost": "O(landmarks)",
+    "usage": "matchCut(ctx,t,paintA,paintB,{from,to,cut,hold})",
+    "join": "Pair ordered landmarks. Allow overscan.",
+    "check": "Check alignment error and the first released frame."
+  },
+  {
+    "id": "path",
+    "intent": [
+      "line",
+      "trail",
+      "route"
+    ],
+    "module": "path.mjs",
+    "engine": "Canvas 2D",
+    "deps": "Node 24.22.3+ with Canvas 2D or browser canvas",
+    "cost": "O(visible segments)",
+    "usage": "path(points).draw(ctx,t,trail) returns the tip and tangent",
+    "join": "Attach an annotation to the same moving tip.",
+    "check": "Check travel speed at uneven waypoint spacing."
+  },
+  {
+    "id": "morph",
+    "intent": [
+      "outline",
+      "tween"
+    ],
+    "module": "morph.mjs",
+    "engine": "JS",
+    "deps": "Node 24.22.3+ or modern browser",
+    "cost": "O(count²) setup, O(count) seek",
+    "usage": "morph(from,to,{count,shift})(t)",
+    "join": "Compile closed contours once, then sample progress.",
+    "check": "Check winding and halfway self-intersection."
+  },
+  {
+    "id": "typography",
+    "intent": [
+      "baseline",
+      "wipe",
+      "replace",
+      "reflow"
+    ],
+    "module": "typography.mjs",
+    "engine": "Canvas 2D",
+    "deps": "Node 24.22.3+ with Canvas 2D or browser canvas",
+    "cost": "O(runs)",
+    "usage": "typography(ctx,from,to,t,{box,lift})",
+    "join": "Keep a stable run ID across a word replacement.",
+    "check": "Check descenders and glyph seams during the wipe."
+  },
+  {
+    "id": "diagram",
+    "intent": [
+      "branch",
+      "network",
+      "dependency"
+    ],
+    "module": "diagram.mjs",
+    "engine": "Canvas 2D",
+    "deps": "Node 24.22.3+ with Canvas 2D or browser canvas",
+    "cost": "O(nodes + edges)",
+    "usage": "diagram(nodes,edges,t) gives links and visible nodes",
+    "join": "Draw each link before its arriving node.",
+    "check": "Check every source precedes its child."
+  },
+  {
+    "id": "chart",
+    "intent": [
+      "graph",
+      "line",
+      "bar",
+      "data"
+    ],
+    "module": "chart.mjs",
+    "engine": "Canvas 2D",
+    "deps": "Node 24.22.3+ with Canvas 2D or browser canvas",
+    "cost": "O(values)",
+    "usage": "chart(from,to,t,box,{domain}).draw(ctx,mode)",
+    "join": "Reuse the same zero and domain for compared shots.",
+    "check": "Verify signed values and the final numeric labels."
+  },
+  {
+    "id": "annotation",
+    "intent": [
+      "callout",
+      "leader",
+      "label"
+    ],
+    "module": "annotation.mjs",
+    "engine": "Canvas 2D",
+    "deps": "Node 24.22.3+ with Canvas 2D or browser canvas",
+    "cost": "O(obstacles³)",
+    "usage": "annotation(target,size,bounds,{offset,avoid,gap})",
+    "join": "Draw leader.draw(ctx,u) before placing text in box.",
+    "check": "Check for collision with the subject at each sample."
+  },
+  {
+    "id": "collage",
+    "intent": [
+      "stack",
+      "montage"
+    ],
+    "module": "collage.mjs",
+    "engine": "Canvas 2D",
+    "deps": "Node 24.22.3+ with Canvas 2D or browser canvas",
+    "cost": "O(layers)",
+    "usage": "collage(ctx,layers,t,{travel,spread})",
+    "join": "Keep the important item last or reserve its silhouette.",
+    "check": "Check the front layer leaves required evidence visible."
+  },
+  {
+    "id": "progress",
+    "intent": [
+      "status",
+      "wait",
+      "tasks"
+    ],
+    "module": "progress.mjs",
+    "engine": "JS",
+    "deps": "Node 24.22.3+ or modern browser",
+    "cost": "O(tasks)",
+    "usage": "progress(tasks,now) returns state and fraction per id",
+    "join": "Bind done to a recorded success cue.",
+    "check": "Never fill an unconfirmed task to completion."
+  },
+  {
+    "id": "extrude",
+    "intent": [
+      "depth",
+      "solid",
+      "mesh"
+    ],
+    "module": "extrude.mjs",
+    "engine": "JS",
+    "deps": "Node 24.22.3+ or modern browser",
+    "cost": "O(vertices²)",
+    "usage": "extrude(outline,depth,{yaw,pitch}) returns faces",
+    "join": "Project vertices with camera and shade normals with lighting.",
+    "check": "Verify caps, winding and side contacts."
+  },
+  {
+    "id": "physics",
+    "intent": [
+      "gravity",
+      "bounce",
+      "collision"
+    ],
+    "module": "physics.mjs",
+    "engine": "JS",
+    "deps": "Node 24.22.3+ or modern browser",
+    "cost": "O(steps × disks²)",
+    "usage": "physics(disks,bounds,{gravity,hz,restitution,duration})(seconds)",
+    "join": "Precompute contacts before sampling the camera.",
+    "check": "Double hz and compare contact timing."
+  },
+  {
+    "id": "pigment",
+    "intent": [
+      "watercolor",
+      "brush",
+      "diffusion"
+    ],
+    "module": "pigment.mjs",
+    "engine": "JS",
+    "deps": "Node 24.22.3+ or modern browser",
+    "cost": "O(pixels × steps + brush area)",
+    "usage": "pigment(w,h,strokes,{steps,diffusion,grain})(t) returns RGBA bytes",
+    "join": "Place the brush at the visible end of its stroke.",
+    "check": "Check contact precedes diffusion and colors mix locally."
+  },
+  {
+    "id": "tracking",
+    "intent": [
+      "track",
+      "footage",
+      "attach"
+    ],
+    "module": "tracking.mjs",
+    "engine": "JS",
+    "deps": "Node 24.22.3+ or modern browser",
+    "cost": "O(search² × radius²)",
+    "usage": "track(reference,frame,anchor,{near,radius,search,maxError,minMargin})",
+    "join": "Use a decoded patch and attach a label only to a reliable match.",
+    "check": "Hide on loss. Verify against a second landmark."
+  },
+  {
+    "id": "reconstruction",
+    "intent": [
+      "align",
+      "reference",
+      "register"
+    ],
+    "module": "reconstruction.mjs",
+    "engine": "JS",
+    "deps": "Node 24.22.3+ or modern browser",
+    "cost": "O(landmarks)",
+    "usage": "reconstruction(moving,fixed) returns matrix, map, errors and rms",
+    "join": "Hold out a test point to check the fit independently.",
+    "check": "Inspect the worst residual and avoid correcting real differences."
+  },
+  {
+    "id": "lighting",
+    "intent": [
+      "shade",
+      "material",
+      "highlight"
+    ],
+    "module": "lighting.mjs",
+    "engine": "JS",
+    "deps": "Node 24.22.3+ or modern browser",
+    "cost": "O(1) per normal",
+    "usage": "lighting(rgb,normal,{light,view,ambient,power,roughness,specular})",
+    "join": "Keep normals and light in the same coordinate space.",
+    "check": "Check highlights follow the surface through rotation."
+  },
+  {
+    "id": "plane",
+    "intent": [
+      "texture",
+      "project",
+      "surface"
+    ],
+    "module": "plane.mjs",
+    "engine": "Canvas 2D",
+    "deps": "Node 24.22.3+ with Canvas 2D or browser canvas",
+    "cost": "O(layer pixels)",
+    "usage": "texturePlane(source,layer)(ctx,project,r,angle) and planeUV(project,u,v)",
+    "join": "Use the same projection for labels and surface.",
+    "check": "Check corners and texture alignment at maximum tilt."
+  },
+  {
+    "id": "radial",
+    "intent": [
+      "rosette",
+      "depth",
+      "contour"
+    ],
+    "module": "radial.mjs",
+    "engine": "JS",
+    "deps": "Node 24.22.3+ or modern browser",
+    "cost": "O(lobes × layers)",
+    "usage": "radial({cx,cy,radius,t,lobes,layers,spin,depth})",
+    "join": "Match a round outline with wave before changing depth.",
+    "check": "Check the outer layer and first frame."
+  },
+  {
+    "id": "rhythm",
+    "intent": [
+      "pace",
+      "tempo",
+      "burst",
+      "hold"
+    ],
+    "module": "rhythm.mjs",
+    "engine": "JS",
+    "deps": "Node 24.22.3+ or modern browser",
+    "cost": "O(beats)",
+    "usage": "rhythm(beats,fps).at(frame) and sequence(ids,seconds,options)",
+    "join": "Share the frame clock. Keep reading holds separate from accents.",
+    "check": "Check the shortest interval and the final settled state."
+  },
+  {
+    "id": "core",
+    "intent": [
+      "timeline",
+      "easing",
+      "transform",
+      "spring",
+      "blur",
+      "constraint"
+    ],
+    "module": "core.mjs",
+    "engine": "Canvas 2D",
+    "deps": "Node 24.22.3+ with Canvas 2D or browser canvas",
+    "cost": "Blur scales with samples × pixels, greedy placement up to O(items⁴)",
+    "usage": "timeline(tracks,events)(frame,previous), ease(t), transform(options,parent), spring(seconds,options), constrain(items,bounds,gap,obstacles), motionBlur(ctx,frame,paint,options)",
+    "join": "Use continuous frame time for every layer. Blur motion before drawing text.",
+    "check": "Check cue boundaries, velocity and parent alignment."
+  },
+  {
+    "id": "compositions",
+    "intent": [
+      "regroup",
+      "handoff",
+      "comparison"
+    ],
+    "module": "compositions.mjs",
+    "engine": "Canvas 2D",
+    "deps": "Node 24.22.3+ with Canvas 2D or browser canvas",
+    "cost": "Sum of selected passes",
+    "usage": "regroup(from,to,id,t,options), handoff(ctx,from,to,t,paint,options), compare(ctx,t,original,result,options)",
+    "join": "Combine only operations the viewer needs to see.",
+    "check": "Remove one stage. Keep it only if the viewer loses a decision or result."
   }
 ]

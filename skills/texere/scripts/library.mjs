@@ -32,11 +32,39 @@ export function lookup(term='',mode='list'){
   if(mode==='style'||mode==='use'){
     const entry=(mode==='style'?styles:items).find(x=>x.id===term)
     if(!entry)throw Error('Unknown '+mode+' '+term)
+    if(mode==='use'){
+      // Surface parameter guidance on demand. Keep it next to the implementation.
+      const source=readFileSync(new URL('../library/'+entry.module,import.meta.url),'utf8')
+      const tuning=source.split(/\r?\n/).filter(line=>/^(\/\/|# )/.test(line))
+        .map(line=>line.slice(2).trim()).join(' ')
+      return {...entry,tuning}
+    }
     return entry
   }
-  if(mode!=='list')throw Error('Expected list, method, style, story, shot or use')
-  return [...styles,...items].map(({id,intent,engine})=>({id,intent,engine:engine||'style'}))
-    .filter(x=>JSON.stringify(x).toLowerCase().includes(term.toLowerCase()))
+  if(mode==='route'){
+    const style=styles.find(s=>s.id===term||s.examples.includes(term))
+    if(!style)throw Error('Unknown method or case '+term)
+    // Consult measured intervals only for a requested case. Keep original subjects out of method queries.
+    const ids=new Set([style.template,...style.related??[]])
+    let timing
+    if(term!==style.id){
+      const row=load('../references/rhythm').find(r=>r.id===term)
+      if(row){
+        ids.add('rhythm')
+        timing={pattern:row.pattern,trial:row.trial,inspect:'node scripts/rhythm.mjs study '+term}
+      }
+    }
+    const options=[...ids].map(id=>{
+      const {intent,check}=items.find(item=>item.id===id)
+      return {id,intent,check}
+    })
+    return {method:style.id,question:style.check,exception:style.exception,options,...timing&&{timing}}
+  }
+  if(mode!=='list')throw Error('Expected list, method, route, style, story, shot or use')
+  // Search all tags. Keep the first unfiltered view small even as the catalog grows.
+  const rows=[...styles,...items].map(({id,intent,engine})=>({id,intent,engine:engine||'style'}))
+  if(!term)return rows.map(({id,engine,intent})=>({id,engine,intent:Array.isArray(intent)?intent[0]:undefined}))
+  return rows.filter(x=>[x.id,x.engine,...[x.intent].flat()].join(' ').toLowerCase().includes(term.toLowerCase()))
 }
 if(process.argv[1]&&resolve(process.argv[1])===fileURLToPath(import.meta.url)){
   const [, ,mode='list',...args]=process.argv

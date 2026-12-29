@@ -1,4 +1,5 @@
 import test from 'node:test'
+import {cases} from '../skills/texere/references/catalog.mjs'
 import assert from 'node:assert/strict'
 import {readFileSync,mkdtempSync,rmSync,existsSync,writeFileSync} from 'node:fs'
 import {tmpdir} from 'node:os'
@@ -258,7 +259,6 @@ test('索引按需載入，所有參考案例皆有風格與可執行入口',()=
       assert.equal('preview' in item,false)
     }
   }
-  const cases=JSON.parse(readFileSync('skills/texere/references/openai.json'))
   assert.deepEqual(ids,new Set(cases.map(c=>c.id)))
   const selected=cases.find(c=>c.id==='5dsbNngehvs')
   for(const sample of selected.samples)assert.equal(Math.round(sample.at*30),sample.index)

@@ -2,6 +2,7 @@ import React, { useState } from 'react'
 import { CopyButton, Icon, Install } from './controls.jsx'
 
 const references = __TEXERE_REFERENCES__
+const bySource = Object.groupBy(references, ref => ref.source)
 const agents = {
   codex: { name: 'Codex', command: '$texere' },
   claude: { name: 'Claude Code', command: '/texere' },
@@ -11,7 +12,7 @@ const labels = {
   zh: {
     start: '安裝與使用',
     install: '在終端機安裝',
-    choose: '選擇 Agent，用 Node.js 20 以上版本執行安裝指令。',
+    choose: '選擇 Agent，用 Node.js 24.22.3 以上版本執行安裝指令。',
     agent: '選擇 Agent',
     task: '選擇任務',
     examples: {
@@ -22,7 +23,7 @@ const labels = {
     message: '編輯給 Agent 的訊息', reset: '還原範例', copy: '複製訊息',
     reference: '參考案例', automatic: '由 Texere 選擇', original: '觀看原片',
     info: n => <>
-      Texere 內建 {n} 個 OpenAI 影片案例。<br/>
+      Texere 內建 {n} 個影片案例，涵蓋 Anthropic 和 OpenAI。<br/>
       指定案例後，Agent 會參考它的構圖與節奏，規劃分鏡或找出缺少的鏡頭。
     </>,
     missing: ref => '對照內建案例《' + ref.title + '》，指出哪些鏡頭需要補拍。',
@@ -31,7 +32,7 @@ const labels = {
   en: {
     start: 'Get started',
     install: 'Install in your terminal',
-    choose: 'Choose your agent and run the install command with Node.js 20 or later.',
+    choose: 'Choose your agent and run the install command with Node.js 24.22.3 or later.',
     agent: 'Choose an agent',
     chat: name => 'Ask ' + name,
     guide: 'Open your project, edit the request below and paste it into your agent’s chat.',
@@ -43,7 +44,7 @@ const labels = {
     },
     message: 'Edit your message', reset: 'Reset example', copy: 'Copy message',
     reference: 'Reference', automatic: 'Let Texere choose', original: 'Watch original',
-    info: n => 'Texere includes notes on ' + n + ' OpenAI films. Choose one to guide how your agent frames and paces the storyboard with your own footage.',
+    info: n => 'Texere includes notes on ' + n + ' films including releases from Anthropic and OpenAI. Choose one to guide how your agent frames and paces the storyboard with your own footage.',
     missing: ref => 'Compare with the built-in study “' + ref.title + '” to identify missing shots.',
     use: ref => 'Use the built-in reference “' + ref.title + '” to adapt framing and pacing to this project’s assets.',
   },
@@ -107,7 +108,10 @@ export function Setup({ language }) {
             <div className="reference-picker">
               <select id="reference" value={referenceId} onChange={e => setReferenceId(e.target.value)}>
                 <option value="">{t.automatic}</option>
-                {references.map(({id, title}) => <option key={id} lang="en" value={id}>{title}</option>)}
+                {Object.entries(bySource).map(([source, films]) =>
+                  <optgroup key={source} label={source}>
+                    {films.map(({id, title}) => <option key={id} lang="en" value={id}>{title}</option>)}
+                  </optgroup>)}
               </select>
               <Icon><path d="m6 9 6 6 6-6"/></Icon>
             </div>

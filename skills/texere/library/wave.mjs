@@ -1,3 +1,6 @@
+// All lengths are pixels. More bars (3..4096) need thinner strokes. Increase amplitude for taller peaks.
+// radius locates the final ring, span controls the starting width and phase rotates the end in radians.
+// Set every=0 to disable accents. Supply real elapsed seconds to animate during a hold at fixed t.
 // A procedural band of bars bends into a rotating rosette.
 // Progress drives the morph. Seconds independently control the travelling wave.
 const mix=(a,b,t)=>t===1?b:a+(b-a)*t

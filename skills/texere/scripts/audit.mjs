@@ -3,8 +3,10 @@ import {readFileSync} from 'node:fs'
 import {fileURLToPath} from 'node:url'
 import {resolve} from 'node:path'
 import {thumbnail,reprises,layout,recurringLayouts} from './signals.mjs'
+import {cases} from '../references/catalog.mjs'
+import rhythms from '../references/rhythm.json' with {type:'json'}
+const timing=new Map(rhythms.map(r=>[r.id,r]))
 
-const cases=JSON.parse(readFileSync(new URL('../references/openai.json',import.meta.url)))
 const fps=6, pixels=96*54
 const text=x=>typeof x==='string'&&x.trim().length>0&&!/^(TODO|TBD|待補|Undecided|待確認)$/i.test(x.trim())
 const interval=(s,end)=>s&&Number.isFinite(s.from)&&Number.isFinite(s.to)&&s.from>=0&&s.from<s.to&&s.to<=end
@@ -13,17 +15,18 @@ const round=x=>Math.round(x*100)/100
 export function findCases(query=''){
   const terms=query.toLowerCase().trim().split(/\s+/)
   return cases.filter(c=>{
-    const fields=[c.id,c.title,c.tag,c.transfer.intent,c.transfer.action,...c.samples.map(s=>s.frame)]
+    const fields=[c.id,c.source,c.channel,c.title,c.tag,c.transfer.intent,c.transfer.action,...c.samples.map(s=>s.frame)]
+    if(timing.has(c.id))fields.push('rhythm',timing.get(c.id).pattern)
     const search=fields.join(' ').toLowerCase()
     return terms.every(word=>search.includes(word))
-  }).map(c=>({id:c.id,title:c.title,tag:c.tag,intent:c.transfer.intent}))
+  }).map(c=>({id:c.id,source:c.source,title:c.title,tag:c.tag,intent:c.transfer.intent}))
 }
 
 export function reference(id){
   const c=cases.find(v=>v.id===id)
   if(!c)throw Error('Unknown reference '+id)
-  return {id,title:c.title,source:c.source,tag:c.tag,url:c.url||'https://www.youtube.com/watch?v='+id,page:c.page,samples:c.samples,seconds:c.seconds,
-    observations:c.visual,comparison:c.space,transfer:c.transfer,audio:c.audio,audioEdit:c.audioEdit}
+  return {id,title:c.title,source:c.source,tag:c.tag,url:c.url||'https://www.youtube.com/watch?v='+id,page:c.page,channel:c.channel,coverage:c.coverage,samples:c.samples,seconds:c.seconds,
+    observations:c.visual,comparison:c.space,transfer:c.transfer,rhythm:timing.get(id),audio:c.audio,audioEdit:c.audioEdit}
 }
 
 // Check internal consistency only. Verify viewing and meaning separately.

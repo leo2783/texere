@@ -34,7 +34,7 @@ The same maker completes planning, production, muted self-review, revision and d
 
 - Framing and hierarchy — [visual language](creative/visual-language.md), [art direction](creative/art-direction.md), [cinematography](direction/cinematography.md).
 - Action and overlap — [motion](direction/motion-design.md), [transitions](direction/transitions.md), [projection](direction/projection.md). Query [templates](library/guide.md) for the selected operation only.
-- Timing and mix — [pacing](direction/pacing.md), [sound](audio/sound-design.md). Follow explicit narration, music and silence requests.
+- Timing and mix — [pacing](direction/pacing.md) for holds, repeated changes and acceleration, [sound](audio/sound-design.md) for the mix. Follow explicit narration, music and silence requests.
 - Delivery issues — [QA](evaluation/qa.md) for the affected medium. Keep detailed diagnostics on disk and reopen only the relevant frame range.
 
 ## Decisions and handoff

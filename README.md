@@ -11,7 +11,7 @@ Texere is an agent skill for making product launch films from a working project,
 
 ## Quick start
 
-With Node.js 20 or later, run the following command and choose your agent.
+With Node.js 24.22.3 or later, run the following command and choose your agent.
 
 ```sh
 npx texere install
@@ -37,6 +37,10 @@ Select Texere in your agent. You can ask for a shot list, a storyboard or a fini
 
 > Review these screenshots and recordings. Which features can I already show clearly? Give me a prioritized list of shots I still need.
 
+**Study a reference**
+
+> Find the Anthropic film about Claude Meetings in the offline catalog. How does it show a brainstorm becoming a plan? Adapt that idea to my footage and tell me what I still need to capture.
+
 **Compare openings**
 
 > Storyboard two openings from the same recording. Start one with the result and the other with the action. Show them side by side and wait for my pick before editing.
@@ -49,7 +53,7 @@ Select Texere in your agent. You can ask for a shot list, a storyboard or a fini
 
 A full production includes the film and two pages you can open in a browser. Preview the storyboard, pacing and music in `plan.html`. In `review.html`, pause on a shot, leave a note and copy the timestamped feedback into chat.
 
-**Save feedback in the project.** For pages generated with 0.1.1, run the following command from the installed `texere` directory. Replace the example path with the folder containing the pages. Open the printed local URL. Submitted notes are saved to `plan.feedback.json` and `review.feedback.json` beside the pages. Opening an HTML file directly keeps notes in the browser. Export them before switching browsers.
+**Save feedback in the project.** For pages generated with 0.1.1 or later, run the following command from the installed `texere` directory. Replace the example path with the folder containing the pages. Open the printed local URL. Submitted notes are saved to `plan.feedback.json` and `review.feedback.json` beside the pages. Opening an HTML file directly keeps notes in the browser. Export them before switching browsers.
 
 ```sh
 node scripts/feedback.mjs /path/to/delivery
@@ -62,5 +66,7 @@ node scripts/frames.mjs /path/to/film.mp4 --step 0.5
 ```
 
 The report keeps each decoded frame and adds blended samples for comparison. The blends cannot recover motion the source never captured.
+
+**Design motion and pacing.** Run `node scripts/library.mjs route regroup` to compare ways to show grouping. Use `node scripts/library.mjs use layout` for parameter notes and playback checks. The library has 37 entries. Run `node scripts/rhythm.mjs study` to find five measured excerpts from the 57 OpenAI and Anthropic studies. Try the same shot with a sustained move, one change per second and a short burst. Keep the version that makes the result easiest to judge.
 
 [Example files](https://github.com/leo2783/texere/blob/main/examples/README.md) · [Contributing](https://github.com/leo2783/texere/blob/main/CONTRIBUTING.md) · [MIT license](https://github.com/leo2783/texere/blob/main/LICENSE)

@@ -1,0 +1,117 @@
+[
+  {
+    "id": "jgPRijtENYI",
+    "rate": [
+      30,
+      1
+    ],
+    "peaks": [
+      522,
+      540,
+      558,
+      576,
+      591,
+      606,
+      621,
+      639,
+      657,
+      684
+    ],
+    "pattern": "Fast changes between outputs",
+    "observed": "The comparison gives way to a sequence of tools, edits, models and views. Most adjacent peaks in this run are 15 or 18 frames apart.",
+    "trial": "Introduce one use clearly before shortening the next shots. Drop any result that needs a new explanation."
+  },
+  {
+    "id": "bJldMYfRvMQ",
+    "rate": [
+      30,
+      1
+    ],
+    "peaks": [
+      629,
+      642,
+      651,
+      664
+    ],
+    "pattern": "Quick variations within a fixed frame",
+    "observed": "The bird changes pose against pink while the square stays recognizable. The three intervals are 13, 9 and 13 frames.",
+    "trial": "Hold the crop fixed and let only the changed feature carry the burst. Pause on the version the viewer must judge."
+  },
+  {
+    "id": "6a1QSJlsYpU",
+    "rate": [
+      25,
+      1
+    ],
+    "peaks": [
+      68,
+      117,
+      158,
+      181,
+      202,
+      232,
+      253,
+      282,
+      307,
+      337
+    ],
+    "pattern": "Long opening into roughly one change per second",
+    "observed": "The first two intervals are 49 and 41 frames. Most later gaps fall from 21 to 30 frames as the curved boundary recurs.",
+    "trial": "Give the first contour time to register. Shorten later examples only while that contour is easy to follow."
+  },
+  {
+    "id": "WJaqoK1PPu0",
+    "rate": [
+      25,
+      1
+    ],
+    "peaks": [
+      58,
+      76,
+      96,
+      129,
+      155,
+      180,
+      209,
+      235,
+      247,
+      260,
+      269,
+      277,
+      284,
+      290,
+      294,
+      298,
+      301,
+      304,
+      307,
+      309,
+      311,
+      313,
+      336
+    ],
+    "pattern": "Accelerating overhead montage",
+    "observed": "Desk changes compress from roughly one second to a few frames. The overhead axis persists through the rapid passage before the end card.",
+    "trial": "Preserve one visual anchor. Treat the shortest images as texture. Move required reading outside the rapid section and review flashes."
+  },
+  {
+    "id": "jVbGX7zJHi8",
+    "rate": [
+      24000,
+      1001
+    ],
+    "peaks": [
+      1853,
+      1864,
+      1873,
+      1884,
+      1892,
+      1903,
+      2048,
+      2088
+    ],
+    "pattern": "Burst into a sustained shot",
+    "observed": "Short images give way to a figure at the shore. The gap from frame 1903 to 2048 lasts about six seconds. Text changes inside that gap.",
+    "trial": "Settle the view before completing the sentence. Verify the reading hold separately from the length of the shot."
+  }
+]

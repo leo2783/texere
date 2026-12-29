@@ -12,7 +12,8 @@
     "direct": "Keep the selection point fixed until recognition. Clear space around the selected silhouette before expanding it. Let adjacent objects vary in depth.",
     "check": "Can the active item be identified on both sides without a label?",
     "exception": "Leave alternatives visible when comparison is the task.",
-    "template": "focus"
+    "template": "focus",
+    "related": ["interact","viewport"]
   },
   {
     "id": "workspace",
@@ -23,13 +24,22 @@
       "vimeo-1160883454",
       "vimeo-1160883395",
       "vimeo-1052827364",
-      "vimeo-1102033544"
+      "vimeo-1102033544",
+      "Gy1jSeSzAhk",
+      "idJQMJwHtyM",
+      "C-5wF6tkQ2Q",
+      "MIzq6LCMTtA"
     ],
     "evidence": "Window edges and task tokens mark the location during close inspection.",
     "direct": "Start with a recognizable edge. Bring the control into reading range, keep its token and widen to the resulting state. Preserve the real interface palette.",
     "check": "Is there an identifiable landmark after every change of scale?",
     "exception": "Stay close for a single control with a self-contained result.",
-    "template": "camera"
+    "template": "viewport",
+    "related": [
+      "panel",
+      "scroll",
+      "typing"
+    ]
   },
   {
     "id": "compare",
@@ -38,13 +48,20 @@
       "jgPRijtENYI",
       "bJldMYfRvMQ",
       "vimeo-1160883473",
-      "vimeo-1015752276"
+      "vimeo-1015752276",
+      "fUFePz0A2bs",
+      "3TJ9vWl0Ewo"
     ],
     "evidence": "A baseline, image set or document location provides a comparison.",
     "direct": "Hold one alignment across the edit. Place the new detail at that point, then expand the result to occupy the frame. Reserve strong contrast for the difference.",
     "check": "Can a muted viewer point to the original and changed detail?",
     "exception": "Keep both versions visible for subtle changes.",
-    "template": "focus"
+    "template": "shared-element",
+    "related": [
+      "annotation",
+      "chart",
+      "pigment"
+    ]
   },
   {
     "id": "structure",
@@ -58,7 +75,11 @@
     "direct": "Choose one unit, change density or alignment to form the silhouette, and protect negative space within it. Use a contrasting field.",
     "check": "Does the shape read at thumbnail size without captions?",
     "exception": "Use a diagram for precise labels instead of many moving marks.",
-    "template": "scatter"
+    "template": "diagram",
+    "related": [
+      "path",
+      "scatter"
+    ]
   },
   {
     "id": "motif",
@@ -66,13 +87,22 @@
     "examples": [
       "DqJv5m-Tr6s",
       "1QNsdr-Qx_I",
-      "Ja10jidCRf8"
+      "Ja10jidCRf8",
+      "8N1-XHNupfg",
+      "6a1QSJlsYpU",
+      "1f13Bl1sYkw",
+      "JDsFHmq9hlA",
+      "WJaqoK1PPu0"
     ],
     "evidence": "Scales and settings vary widely. A repeated subject or visual direction can connect them.",
     "direct": "Carry one contour, motion axis or color across a change of material. Reintroduce the motif with a changed function.",
     "check": "Is there a visible link and new information at the landing?",
     "exception": "Use a clean cut when a match implies false causality.",
-    "template": "camera"
+    "template": "match-cut",
+    "related": [
+      "morph",
+      "typography"
+    ]
   },
   {
     "id": "consequence",
@@ -80,13 +110,20 @@
     "examples": [
       "PTuBIC_1tmc",
       "v7i4x1S1PqQ",
-      "PZxbaIp8PzE"
+      "PZxbaIp8PzE",
+      "EGV79NQS7O0",
+      "r7b_EsFgeyM",
+      "8--srKGAaMQ"
     ],
     "evidence": "Task details appear alongside scenes of activity and consequences.",
     "direct": "Establish need with a physical detail. Match screen and location lighting. Return to the same activity with a verifiable change.",
     "check": "Is the consequence observable outside the UI?",
     "exception": "Use an artifact alone when filming people would add nothing.",
-    "template": "focus"
+    "template": "tracking",
+    "related": [
+      "path",
+      "annotation"
+    ]
   },
   {
     "id": "demo",
@@ -95,12 +132,92 @@
       "HFM3se4lNiw",
       "gzneGhpXwjU",
       "8UWKxJbjriY",
-      "vimeo-1049531514"
+      "vimeo-1049531514",
+      "qMUf-jwSpMo",
+      "56kq0VTkU4k"
     ],
     "evidence": "Speaker, device and real workspace views alternate with examples.",
     "direct": "Keep one reference edge or task across handoffs. Allocate screen area to the evidence. Allow room light and device texture to establish place.",
     "check": "Is the relevant output readable when commentary is muted?",
     "exception": "Drop the framing view in short demos if the task already identifies the place.",
-    "template": "camera"
+    "template": "panel",
+    "related": [
+      "typography"
+    ]
+  },
+  {
+    "id": "handoff",
+    "intent": "Follow one deliverable across tools or people",
+    "examples": [
+      "To5nrYqvR44",
+      "YewAJPawE7I",
+      "m7TJqx8CYG8",
+      "bluAmTHoEow",
+      "XpXImenrSPI",
+      "IoqpBKrNaZI"
+    ],
+    "evidence": "A named project, paired previews or a distinctive layout recurs on a different surface.",
+    "direct": "Choose one identifiable detail in the work. Show the trigger for leaving the first surface, then let the recipient find that detail before showing what they can do next.",
+    "check": "Remove the logos. Can a viewer match the outgoing work to the incoming version and name who acts next?",
+    "exception": "For independent examples, separate the jobs so the cut does not imply a transfer.",
+    "template": "shared-element",
+    "related": [
+      "panel",
+      "viewport"
+    ]
+  },
+  {
+    "id": "regroup",
+    "intent": "Make a change in organization visible",
+    "examples": [
+      "YUYeHMsqbmY",
+      "5qt_aGyAsKk",
+      "dPn3GBI8lII",
+      "UAmKyyZ-b9E"
+    ],
+    "evidence": "Loose notes acquire headings, requests branch into tasks or many examples gather into one area.",
+    "direct": "Establish the unsorted set. Preserve the identities of two items as the grouping changes. Reveal the organizing rule and show what the new arrangement lets someone decide.",
+    "check": "Can viewers place both original items in the new arrangement and explain why they belong there?",
+    "exception": "When only the total matters, show that comparison directly. Avoid implying an unverified one-to-one mapping.",
+    "template": "layout",
+    "related": [
+      "drag",
+      "diagram",
+      "progress",
+      "collage"
+    ]
+  },
+  {
+    "id": "trace",
+    "intent": "Test a reconstruction against its starting point",
+    "examples": [
+      "en0GuyhieQk",
+      "Ov-B6K1EsaI",
+      "uMsZ21ubIMM"
+    ],
+    "evidence": "A preview or drawing establishes a spatial relationship that can be checked in a later render.",
+    "direct": "Pick a testable feature of the original. Expose one intermediate constraint, then return to the same orientation for the result. For working models, show the test and its consequence.",
+    "check": "Which feature can a viewer compare, and what would a failed reconstruction look like?",
+    "exception": "Use a labeled comparison if camera alignment would conceal differences. Visual agreement alone cannot establish numerical accuracy.",
+    "template": "reconstruction",
+    "related": [
+      "extrude",
+      "physics"
+    ]
+  },
+  {
+    "id": "pause",
+    "intent": "Make room for the concluding thought",
+    "examples": [
+      "jVbGX7zJHi8"
+    ],
+    "evidence": "A wide shoreline composition remains recognizable as the closing words appear.",
+    "direct": "After a busy sequence, settle on a wide image with a clear reading area. Let the subject register before adding the line. Hold through a complete read.",
+    "check": "Does the last image carry meaning before the line appears, and can both still be read together?",
+    "exception": "When the final action is the proof, protect that action and omit redundant copy.",
+    "template": "rhythm",
+    "related": [
+      "typography"
+    ]
   }
 ]

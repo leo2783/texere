@@ -1,5 +1,7 @@
 # Motion templates
 
+Choose at the smallest useful level. Use `core` for time, transforms and constraints. Pick an operation to change one state. Use `compositions` when multiple operations must agree on an object's position or ownership. Use `rhythm` to vary the spacing of meaningful changes. Run `node scripts/library.mjs route <method-or-case-id>` to compare alternatives. Read the selected source comments for units, tradeoffs and failure signs. If removing a gesture leaves the same inference, try the simpler version.
+
 For narrative decisions, run `node scripts/library.mjs story` to list symptoms. Pass one id, Chinese term or English term after `story` to retrieve the concept with a camera option and a trial edit. Select by the viewer's missing inference. Keep the camera suggestion only if it makes that inference easier.
 
 Decide the subject, its initial and final states, the operation and the reason for the cut before consulting a template. Search by the needed operation with `node scripts/library.mjs list <term>`. Inspect the matching id with `node scripts/library.mjs use <id>` for its module, cost, dependencies, API, join and checks. Consult [implementation examples](techniques.md) for the selected operation only. Leave unused recipes outside the working context.
