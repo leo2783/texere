@@ -6,8 +6,9 @@
 | --- | --- | --- |
 | 0.1.0 | [Night Crossing](night-crossing/film.mp4) · 22 s | Follow the train through a change in light and setting. |
 | 0.1.1 | [Hear Every Layer](hear-every-layer/film.mp4) · 60 s | Compare the three storyboard panels with the combined motion at 42 seconds. |
+| 0.2.0 | [Follow the Moon](follow-the-moon/film.mp4) · 60 s | Compare the wide shot with the tracking shot after the timestamped note. |
 
-The two films use different briefs and durations. The newer film uses an illustrated synthesizer and an original instrumental score. The sounds are visualized within a single mix.
+Follow the Moon depicts the development preview with an original illustration, simulated controls and an original score. Hear Every Layer uses an illustrated synthesizer and an original instrumental score. The sounds are visualized within a single mix.
 
 ## Watch Night Crossing
 
