@@ -125,7 +125,7 @@ em { color: var(--accent); }
 }
 
 #films { min-width: 0; scroll-margin-top: 2rem; container-type: inline-size; }
-.download-count { display: block; margin-top: 8px; font-size: 8px; line-height: 1.5; }
+.download-count { display: inline-flex; align-items: center; gap: .33em; font-size: 1em; font-variant-numeric: tabular-nums; }
 .film-choices {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));
@@ -219,6 +219,10 @@ video { width: 100%; height: 100%; display: block; }
   header nav a span, header button::before { display: none; }
   .install button { padding-inline: 1em; }
   .install svg { margin-left: .4em; }
+}
+@media (max-width: 30rem) {
+  header nav a[href*="README"], header nav a[href*="quick-start"] { display: none; }
+  header nav { gap: .3em; }
 }
 @media (max-width: 23rem) {
   header button svg { display: none; }

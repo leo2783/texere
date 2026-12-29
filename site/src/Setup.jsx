@@ -15,7 +15,7 @@ const labels = {
     agent: '選擇 Agent',
     task: '選擇任務',
     examples: {
-      film: ['製作宣傳片', '用專案截圖和錄影做一支 20 秒的產品宣傳片。先提案兩種開場。'],
+      film: ['製作宣傳片', '用這張星圖做一支 20 秒的宣傳片。先讓我看全景與跟拍月球兩種開場，再依我的選擇剪輯。'],
       plan: ['規劃分鏡', '用同一段操作錄影設計兩版分鏡。一版先展示結果，另一版從操作開始。把兩版放在同一頁讓我比較。'],
       gaps: ['檢查素材', '檢查這個專案的截圖和錄影，列出還看不出操作結果的功能，按優先順序整理補拍清單。'],
     },
@@ -37,7 +37,7 @@ const labels = {
     guide: 'Open your project, edit the request below and paste it into your agent’s chat.',
     task: 'Choose a task',
     examples: {
-      film: ['Make a film', 'Make a 20-second launch film with the screenshots and recordings in this project. Show me two openings and wait for my choice before editing.'],
+      film: ['Make a film', 'Make a 20-second launch film from this star chart. Show me a wide view and a shot tracking the moon before I choose the opening.'],
       plan: ['Storyboard', 'Storyboard two openings from the same recording. Start one with the result and the other with the action. Put them side by side for comparison.'],
       gaps: ['Check footage', 'Review the screenshots and recordings in this project. Which features lack a visible result? Give me a prioritized list of shots to capture.'],
     },
@@ -66,7 +66,7 @@ function Composer({ agent, language, t, task, setTask, reference, setReferenceId
     <div className="composer">
       <div className="agent-line">
         <Icon><path d="M5 4h14a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H9l-5 3v-3a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2Z"/></Icon>
-        <code>{agent.command || '$texere / /texere'}</code>
+        <code>{agent.command || 'Texere'}</code>
       </div>
       <textarea aria-label={t.message} rows="4" value={draft} placeholder={t.message}
         onChange={e => setDrafts({ ...drafts, [key]: e.target.value })}/>
@@ -101,9 +101,11 @@ export function Setup({ language }) {
         <h3>{t.install}</h3>
         <p>{t.choose}</p>
         <div className="choices" role="group" aria-label={t.agent}>
+          <strong>{zh ? '安裝位置' : 'Install to'}</strong>
           {Object.entries(agents).map(([value, { name }]) =>
             <button key={value} aria-pressed={agent === value} onClick={() => setAgent(value)}>{name}</button>)}
           <button aria-pressed={agent === 'all'} onClick={() => setAgent('all')}>{zh ? '全部' : 'All agents'}</button>
+          <button aria-pressed={agent === 'custom'} onClick={() => setAgent('custom')}>{zh ? '自訂目錄' : 'Custom folder'}</button>
         </div>
         <div className="choices" role="group" aria-label={zh ? '案例庫' : 'Case library'}>
           <strong>{zh ? '案例庫' : 'Cases'}</strong>
@@ -113,7 +115,8 @@ export function Setup({ language }) {
               setReferenceId('')
             }}>{[zh ? '全部' : 'All cases','Anthropic','OpenAI'][i]}</button>)}
         </div>
-        <Install command={'npx texere install --agent ' + agent + (brand === 'all' ? '' : ' --brand ' + brand)}/>
+        <Install command={'npx texere install ' + (agent === 'custom' ? './skills' : '--agent ' + agent) + ' --brand ' + brand}/>
+        {agent === 'custom' && <p>{zh ? '把 ./skills 換成你的 Agent 讀取 Skill 的目錄。' : 'Replace ./skills with the directory your agent reads skills from.'}</p>}
         {references.length > 0 &&
           <div className="reference">
             <label htmlFor="reference">{t.reference}</label>

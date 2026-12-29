@@ -155,6 +155,8 @@ test('Texere Pages site', async t => {
 
   await t.test('filters case packs independently of the agent', async () => {
     await page.goto(base + '?lang=en')
+    await page.getByRole('button',{name:'Custom folder'}).click()
+    assert.equal(await page.locator('.setup .install code').textContent(),'npx texere install ./skills --brand all')
     await page.getByRole('button',{name:'All agents',exact:true}).click()
     for (const [name,count] of [['Anthropic',30],['OpenAI',27]]) {
       await page.getByRole('button',{name,exact:true}).click()
@@ -181,7 +183,7 @@ test('Texere Pages site', async t => {
     for (const [agent, prefix] of [['Codex', '$texere'], ['Claude Code', '/texere']]) {
       await page.getByRole('button', {name: agent, exact: true}).click()
       await page.locator('.setup .install button').click()
-      assert.equal(await copied(), 'npx texere install --agent ' + agent.split(' ')[0].toLowerCase())
+      assert.equal(await copied(), 'npx texere install --agent ' + agent.split(' ')[0].toLowerCase() + ' --brand all')
       await copy.click()
       assert.equal(await copied(), prefix + ' Show the new workflow.\n' + await page.locator('.reference-message').innerText())
     }
@@ -209,11 +211,11 @@ test('Texere Pages site', async t => {
       assert.equal(await page.locator('.example > img').getAttribute('src'), await frame.locator('img').getAttribute('src'))
     }
     await page.locator('.steps button').last().click()
-    await page.waitForFunction(() => document.querySelector('.example video').currentTime > 11)
+    await page.waitForFunction(() => document.querySelector('.example video').currentTime >= 29.59)
     await page.locator('.note input').fill('Pause here')
     await page.locator('.example video').evaluate(video => {video.currentTime = 15})
     await page.locator('.note button').click()
-    assert.match(await page.evaluate(() => window.copied), /11\.40 +Pause here/)
+    assert.match(await page.evaluate(() => window.copied), /Follow the Moon .*29\.60 +Pause here/)
   })
   assert.deepEqual(errors, [])
 })

@@ -4,12 +4,10 @@ English · [繁體中文](https://github.com/leo2783/texere/blob/main/README.zh-
 
 Texere is an agent skill for making product launch films from a working project, screenshots or screen recordings. Go from storyboard to finished film, or start with a list of shots you still need.
 
-**[0.2.0 · Watch Follow the Moon · 1:00](https://leo2783.github.io/texere/?lang=en&film=0.2.0#films)**
-
-| 0.1.0 · Night Crossing | 0.1.1 · Hear Every Layer |
-| --- | --- |
-| [![Train crossing a viaduct](https://raw.githubusercontent.com/leo2783/texere/main/site/src/daylight.webp)](https://leo2783.github.io/texere/?lang=en&film=0.1.0#films) | [![Bouncing spheres, a bass cone and waves of strings](https://raw.githubusercontent.com/leo2783/texere/main/examples/hear-every-layer/poster.jpg)](https://leo2783.github.io/texere/?lang=en&film=0.1.1#films) |
-| [▶ Watch 0:22](https://leo2783.github.io/texere/?lang=en&film=0.1.0#films) · Follow a train from daylight into night. | [▶ Watch 1:00](https://leo2783.github.io/texere/?lang=en&film=0.1.1#films) · See how one synth screenshot becomes a storyboard and three animated sound layers. |
+| 0.2.0 · Follow the Moon | 0.1.1 · Hear Every Layer | 0.1.0 · Night Crossing |
+| --- | --- | --- |
+| [![Jupiter and its orbiting moon](https://raw.githubusercontent.com/leo2783/texere/main/examples/follow-the-moon/poster.jpg)](https://leo2783.github.io/texere/?lang=en&film=0.2.0#films) | [![Bouncing spheres, a bass cone and waves of strings](https://raw.githubusercontent.com/leo2783/texere/main/examples/hear-every-layer/poster.jpg)](https://leo2783.github.io/texere/?lang=en&film=0.1.1#films) | [![Train crossing a viaduct](https://raw.githubusercontent.com/leo2783/texere/main/site/src/daylight.webp)](https://leo2783.github.io/texere/?lang=en&film=0.1.0#films) |
+| [▶ Watch 1:00](https://leo2783.github.io/texere/?lang=en&film=0.2.0#films) · See a timestamped note turn a wide shot into a tracking shot. | [▶ Watch 1:00](https://leo2783.github.io/texere/?lang=en&film=0.1.1#films) · See how one synth screenshot becomes a storyboard and three animated sound layers. | [▶ Watch 0:22](https://leo2783.github.io/texere/?lang=en&film=0.1.0#films) · Follow a train from daylight into night. |
 
 ## Quick start
 
@@ -19,29 +17,24 @@ With Node.js 24.22.3 or later, run the following command and choose your agent.
 npx texere install
 ```
 
-Both libraries install by default. Installation fetches the matching core and selected studies from npm for offline use.
+Use Texere with an agent that supports SKILL.md. Choose the destination and case library independently. The installer fetches the matching core and selected libraries from npm for offline use.
 
-~~~sh
-npx texere install --agent codex --brand anthropic
-npx texere install --agent claude --brand openai
-npx texere install --agent all --brand all
-~~~
+| Destination | Case library | Command |
+| --- | --- | --- |
+| Codex | All 57 | `npx texere install --agent codex --brand all` |
+| Claude Code | Anthropic · 30 | `npx texere install --agent claude --brand anthropic` |
+| All detected presets | OpenAI · 27 | `npx texere install --agent all --brand openai` |
+| Custom folder | All 57 | `npx texere install ./skills --brand all` |
 
-<details>
-<summary>Choose an agent or a custom skills directory</summary>
-
-| Destination | Command |
-| --- | --- |
-| Codex | `npx texere install --agent codex` |
-| Claude Code | `npx texere install --agent claude` |
-| All detected destinations | `npx texere install --agent all` |
-| Custom folder | `npx texere install ./skills` |
-
-</details>
+For another agent, replace `./skills` with its skills directory. `--agent all` targets detected Codex and Claude Code directories. Omitting `--brand` installs both libraries.
 
 ## Example prompts
 
 Select Texere in your agent. You can ask for a shot list, a storyboard or a finished video.
+
+**Follow the Moon · Storyboard and revision**
+
+> Turn this star chart into a 20-second launch film. Compare a wide opening with a shot tracking the moon. Let me mark where to change the framing on the review page.
 
 **Check your footage**
 

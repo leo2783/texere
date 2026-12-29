@@ -4,12 +4,10 @@
 
 Texere 是一套製作產品宣傳片的 Agent Skill。提供專案、截圖或螢幕錄影，就能從分鏡企劃做到成片。素材還沒備齊時，也可以先找出缺少的鏡頭。
 
-**[0.2.0 · 觀看《跟著月亮走》· 1:00](https://leo2783.github.io/texere/?lang=zh&film=0.2.0#films)**
-
-| 0.1.0 · Night Crossing | 0.1.1 · Hear Every Layer |
-| --- | --- |
-| [![列車駛過高架橋](https://raw.githubusercontent.com/leo2783/texere/main/site/src/daylight.webp)](https://leo2783.github.io/texere/?lang=zh&film=0.1.0#films) | [![跳球、低音振膜與弦樂波形](https://raw.githubusercontent.com/leo2783/texere/main/examples/hear-every-layer/poster.jpg)](https://leo2783.github.io/texere/?lang=zh&film=0.1.1#films) |
-| [▶ 播放 0:22](https://leo2783.github.io/texere/?lang=zh&film=0.1.0#films) · 跟著列車從白天駛入夜色。 | [▶ 播放 1:00](https://leo2783.github.io/texere/?lang=zh&film=0.1.1#films) · 從合成器截圖到分鏡，看撥奏、低音和弦樂如何合成一支動態作品。 |
+| 0.2.0 · Follow the Moon | 0.1.1 · Hear Every Layer | 0.1.0 · Night Crossing |
+| --- | --- | --- |
+| [![木星與軌道上的月球](https://raw.githubusercontent.com/leo2783/texere/main/examples/follow-the-moon/poster.jpg)](https://leo2783.github.io/texere/?lang=zh&film=0.2.0#films) | [![跳球、低音振膜與弦樂波形](https://raw.githubusercontent.com/leo2783/texere/main/examples/hear-every-layer/poster.jpg)](https://leo2783.github.io/texere/?lang=zh&film=0.1.1#films) | [![列車駛過高架橋](https://raw.githubusercontent.com/leo2783/texere/main/site/src/daylight.webp)](https://leo2783.github.io/texere/?lang=zh&film=0.1.0#films) |
+| [▶ 播放 1:00](https://leo2783.github.io/texere/?lang=zh&film=0.2.0#films) · 從星圖全景到跟拍月球，看一則時間註記如何改變鏡頭。 | [▶ 播放 1:00](https://leo2783.github.io/texere/?lang=zh&film=0.1.1#films) · 從合成器截圖到分鏡，看撥奏、低音和弦樂如何合成一支動態作品。 | [▶ 播放 0:22](https://leo2783.github.io/texere/?lang=zh&film=0.1.0#films) · 跟著列車從白天駛入夜色。 |
 
 ## 快速開始
 
@@ -19,29 +17,24 @@ Texere 是一套製作產品宣傳片的 Agent Skill。提供專案、截圖或�
 npx texere install
 ```
 
-預設安裝全部案例。安裝時從 npm 下載同版本的核心和所選案例庫，完成後可離線查閱。
+支援讀取 SKILL.md 的 Agent 都可以使用 Texere。安裝位置與案例庫可分開選擇。安裝時從 npm 下載同版本的核心與所選案例庫，安裝後可離線查詢。
 
-~~~sh
-npx texere install --agent codex --brand anthropic
-npx texere install --agent claude --brand openai
-npx texere install --agent all --brand all
-~~~
+| 安裝位置 | 案例庫 | 指令 |
+| --- | --- | --- |
+| Codex | 全部 57 支 | `npx texere install --agent codex --brand all` |
+| Claude Code | Anthropic · 30 | `npx texere install --agent claude --brand anthropic` |
+| 所有偵測到的預設位置 | OpenAI · 27 | `npx texere install --agent all --brand openai` |
+| 自訂目錄 | 全部 57 支 | `npx texere install ./skills --brand all` |
 
-<details>
-<summary>指定 Agent 或自訂安裝目錄</summary>
-
-| 安裝位置 | 指令 |
-| --- | --- |
-| Codex | `npx texere install --agent codex` |
-| Claude Code | `npx texere install --agent claude` |
-| 所有偵測到的位置 | `npx texere install --agent all` |
-| 自訂目錄 | `npx texere install ./skills` |
-
-</details>
+其他 Agent 請把 `./skills` 換成它讀取 Skill 的目錄。`--agent all` 只會選取已偵測到的 Codex 和 Claude Code 目錄。省略 `--brand` 時會安裝兩個案例庫。
 
 ## 使用範例
 
 在 Agent 中選用 Texere。你可以只要補拍清單或分鏡，也可以直接製作成片。
+
+**跟著月亮走 · 分鏡與改剪**
+
+> 用這張星圖做一支 20 秒的宣傳片。先比較全景和跟拍月球兩種開場。選定後，讓我在審片頁標出要切換景別的時間。
 
 **檢查素材**
 

@@ -61,6 +61,10 @@ input::placeholder { opacity: .8; color: inherit; }
   background: var(--accent);
 }
 .setup .install button { text-align: left; }
+@media (max-width: 40rem) {
+  .setup .choices strong { flex-basis: 100%; }
+  .setup .choices:has(strong) { column-gap: .75em; font-size: .9em; }
+}
 .reference { gap: .65em; margin-top: 2.2em; font-size: .9em; }
 .reference label { font-weight: 650; }
 .reference-picker {
