@@ -1,3 +1,6 @@
+// Times are fractions of the shot. Increase arrive for a longer approach, leave press before release.
+// arc=-28 lifts the midpoint 28px. maxRipple=0 removes the ring. selected starts at press, not release.
+// hitTarget pad=8px protects the inside edge. Check the pointer tip against the transformed control.
 // Deterministic pointer travel, press dip, click ripple and interior target check.
 export function interact(from,to,t,{arrive=.46,press=.56,release=.68,arc=-28,maxRipple=38}={}){
   if(!Array.isArray(from)||!Array.isArray(to)||from.length!==2||to.length!==2||

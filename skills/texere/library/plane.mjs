@@ -1,3 +1,6 @@
+// Use two independent world-space axes u/v. Sample planeUV at projected pixel centers.
+// texturePlane caches a square source. Rebuild after edits. r is half-size in world units, angle is radians.
+// Enlarge the square scratch layer if projected corners disappear. Keep the plane ahead of the near clip.
 // Invert a projected rectangle on Z=0, including the perspective divide.
 // Coordinates are normalized to the two supplied basis vectors.
 export function planeUV(project,u,v){

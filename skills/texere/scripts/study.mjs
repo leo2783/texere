@@ -1,8 +1,9 @@
 // Join local scan summaries to case records without loading raw frames.
 import {readFileSync} from 'node:fs'
+import {cases} from '../references/catalog.mjs'
 import {basename} from 'node:path'
 const data=file=>JSON.parse(readFileSync(new URL('../'+file,import.meta.url),'utf8'))
-const cases=data('references/openai.json'),styles=data('library/styles.json')
+const styles=data('library/styles.json')
 const rows=readFileSync(process.argv[2],'utf8').trim().split(/\r?\n/).filter(Boolean).map(line=>JSON.parse(line))
 const output=[]
 for(const source of cases){

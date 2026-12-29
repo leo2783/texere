@@ -4,6 +4,8 @@
 
 Texere 是一套製作產品宣傳片的 Agent Skill。提供專案、截圖或螢幕錄影，就能從分鏡企劃做到成片。素材還沒備齊時，也可以先找出缺少的鏡頭。
 
+**[0.2.0 · 觀看《跟著月亮走》· 1:00](https://leo2783.github.io/texere/?lang=zh&film=0.2.0#films)**
+
 | 0.1.0 · Night Crossing | 0.1.1 · Hear Every Layer |
 | --- | --- |
 | [![列車駛過高架橋](https://raw.githubusercontent.com/leo2783/texere/main/site/src/daylight.webp)](https://leo2783.github.io/texere/?lang=zh&film=0.1.0#films) | [![跳球、低音振膜與弦樂波形](https://raw.githubusercontent.com/leo2783/texere/main/examples/hear-every-layer/poster.jpg)](https://leo2783.github.io/texere/?lang=zh&film=0.1.1#films) |
@@ -11,11 +13,19 @@ Texere 是一套製作產品宣傳片的 Agent Skill。提供專案、截圖或�
 
 ## 快速開始
 
-需要 Node.js 20 以上版本。在終端機執行以下指令，選擇要安裝 Texere 的 Agent。
+需要 Node.js 24.22.3 以上版本。在終端機執行以下指令，選擇要安裝 Texere 的 Agent。
 
 ```sh
 npx texere install
 ```
+
+預設安裝全部案例。安裝時從 npm 下載同版本的核心和所選案例庫，完成後可離線查閱。
+
+~~~sh
+npx texere install --agent codex --brand anthropic
+npx texere install --agent claude --brand openai
+npx texere install --agent all --brand all
+~~~
 
 <details>
 <summary>指定 Agent 或自訂安裝目錄</summary>
@@ -37,6 +47,10 @@ npx texere install
 
 > 看完這些截圖和錄影，哪些功能已經能講清楚？還缺哪幾個鏡頭？請按優先順序列出補拍清單。
 
+**參考影片手法**
+
+> 從離線案例找出 Anthropic 的 Claude Meetings 宣傳片。它怎麼讓人看懂討論結果變成計畫的過程？請用我的素材設計這段分鏡，列出還要補拍的畫面。
+
 **比較開場**
 
 > 用同一段錄影設計兩種開場，一種先看成果，一種從操作開始。把分鏡放在同一頁，等我選好再剪。
@@ -49,7 +63,7 @@ npx texere install
 
 完整製作會交付影片和兩個可在瀏覽器開啟的頁面。`plan.html` 展示分鏡、節奏與配樂安排。`review.html` 可在播放時標記要修改的片段，並把附有時間碼的留言複製回對話。
 
-**將留言存入專案**　使用 0.1.1 產生的頁面時，在已安裝的 `texere` 目錄執行以下指令，將範例路徑換成兩個頁面所在的資料夾。開啟終端顯示的本機網址，送出的留言會寫入同目錄的 `plan.feedback.json` 和 `review.feedback.json`。直接開啟 HTML 時，留言只會留在原瀏覽器，切換前請先匯出。
+**將留言存入專案**　使用 0.1.1 以上版本產生的頁面時，在已安裝的 `texere` 目錄執行以下指令，將範例路徑換成兩個頁面所在的資料夾。開啟終端顯示的本機網址，送出的留言會寫入同目錄的 `plan.feedback.json` 和 `review.feedback.json`。直接開啟 HTML 時，留言只會留在原瀏覽器，切換前請先匯出。
 
 ```sh
 node scripts/feedback.mjs /path/to/delivery
@@ -62,5 +76,7 @@ node scripts/frames.mjs /path/to/film.mp4 --step 0.5
 ```
 
 報告保留每個原始解碼幀，並加入相鄰幀的混合樣本供對照。混合樣本無法還原原片未拍到的動作。
+
+**動效與節奏**　素材庫有 37 個入口。執行 `node scripts/library.mjs route regroup` 比較呈現分組的做法，再用 `node scripts/library.mjs use layout` 查參數調法與播放檢查。執行 `node scripts/rhythm.mjs study` 可查看 57 支 OpenAI 與 Anthropic 案例中已量測節奏的 5 段。用同一個鏡頭試剪持續慢動、每秒一次變化與短時間連續變化，保留最容易看清成果的版本。
 
 [範例檔案](https://github.com/leo2783/texere/blob/main/examples/README.md) · [貢獻指南](https://github.com/leo2783/texere/blob/main/CONTRIBUTING.md) · [MIT 授權](https://github.com/leo2783/texere/blob/main/LICENSE)

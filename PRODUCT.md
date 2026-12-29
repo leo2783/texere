@@ -16,7 +16,7 @@ Texere is an agent skill for making a product launch film from a project, screen
 
 ## Operating Context
 
-Run `npx texere install` with Node.js 20 or later. Choose an agent such as Codex or Claude Code. The agent can deliver a film, a storyboard and a review page with timestamped feedback.
+Run `npx texere install` with Node.js 24.22.3 or later. Choose an agent such as Codex or Claude Code. The agent can deliver a film, a storyboard and a review page with timestamped feedback.
 
 ## Brand Commitments
 

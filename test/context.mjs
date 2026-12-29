@@ -32,11 +32,12 @@ export function measureContext(root=resolve(fileURLToPath(new URL('../skills/tex
     routes.push({request:cols[0],files:list.map(x=>x.file),bytes,estTokens:tokens(bytes),missing})
   }
   const indexBytes=Buffer.byteLength(JSON.stringify(lookup()),'utf8')
-  const rawCasesBytes=statSync(join(root,'references/openai.json')).size
+  const files=['references/openai.json','references/anthropic.json']
+  const rawCasesBytes=files.reduce((sum,file)=>sum+statSync(join(root,file)).size,0)
   return {
     entry:{file:'SKILL.md',bytes:entryBytes,lines:skillText.split(/\r?\n/).length,estTokens:tokens(entryBytes)},
     libraryList:{bytes:indexBytes,estTokens:tokens(indexBytes)},
-    referenceIndex:{file:'references/openai.json',bytes:rawCasesBytes,estTokens:tokens(rawCasesBytes)},
+    referenceIndex:{files,bytes:rawCasesBytes,estTokens:tokens(rawCasesBytes)},
     routes
   }
 }

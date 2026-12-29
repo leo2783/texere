@@ -1,5 +1,6 @@
 import {matte} from '../skills/texere/library/matte.mjs'
 import {wave} from '../skills/texere/library/wave.mjs'
+import {previews} from './motion-scenes.mjs'
 // Maintainer previews. Run from repository root after installing dev dependencies.
 import {createCanvas} from '@napi-rs/canvas'
 import {spawnSync} from 'node:child_process'
@@ -23,6 +24,7 @@ function dot(x,y,r,c){
 }
 const count=2400,mix=scatter(count,9)
 const draw={
+  ...Object.fromEntries(Object.entries(previews).map(([id,paint])=>[id,t=>paint(ctx,t)])),
   matte(t){
     matte(ctx,t,()=>{
       for(let j=0;j<13;j++){

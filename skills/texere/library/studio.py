@@ -1,3 +1,6 @@
+# Center subject in a fresh scene. t=0..1 completes one orbit. Use frame/frameCount for a loop.
+# Radius 5 and height 2.3 are scene units. Increase the 48 mm lens to tighten framing.
+# Raise lamp size to soften highlights, power to brighten them and Cycles samples above 8 for less noise.
 """blender -b --factory-startup -P studio.py -- output.png 0.4"""
 import bpy, math, sys
 from mathutils import Vector

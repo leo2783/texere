@@ -1,0 +1,2287 @@
+[
+  {
+    "id": "To5nrYqvR44",
+    "title": "Meet Claude Slides, Claude Design and Claude Docs",
+    "source": "Anthropic",
+    "channel": "Claude",
+    "page": "https://www.youtube.com/channel/UCV03SRZXJEz-hchIAogeJOg",
+    "seconds": 94.625,
+    "tag": "One brief across formats",
+    "coverage": {
+      "width": 854,
+      "height": 480,
+      "rate": "24/1",
+      "frames": 2271,
+      "overview": 20,
+      "adjacent": [
+        801,
+        802
+      ],
+      "audio": "not reviewed",
+      "intervalSeconds": 1
+    },
+    "visual": "19.92s A dark slide with cyan type in the editor. 29.88s A strip of slide thumbnails under the pointer. 44.79s Two jacket graphics in a pale workspace. 74.67s A table and highlighted text in the launch document.",
+    "adapt": "Carry one recognizable product detail from the layout to its smaller placements, then show the supporting copy.",
+    "space": {
+      "from": 19.917,
+      "to": 44.792,
+      "start": "A dark slide with cyan type in the editor",
+      "end": "Two jacket graphics in a pale workspace",
+      "check": "Which detail belongs to the same launch across formats?"
+    },
+    "transfer": {
+      "intent": "Show a campaign surviving a format change",
+      "action": "Carry one recognizable product detail from the layout to its smaller placements, then show the supporting copy.",
+      "avoid": "Three unrelated examples presented as a single job.",
+      "check": "Which detail belongs to the same launch across formats?"
+    },
+    "samples": [
+      {
+        "at": 19.917,
+        "index": 478,
+        "frame": "A dark slide with cyan type in the editor"
+      },
+      {
+        "at": 29.875,
+        "index": 717,
+        "frame": "A strip of slide thumbnails under the pointer"
+      },
+      {
+        "at": 33.375,
+        "index": 801,
+        "frame": "Toolbar and pointer"
+      },
+      {
+        "at": 33.417,
+        "index": 802,
+        "frame": "Jacket slide fills the frame"
+      },
+      {
+        "at": 44.792,
+        "index": 1075,
+        "frame": "Two jacket graphics in a pale workspace"
+      },
+      {
+        "at": 57,
+        "index": 1368,
+        "frame": "Two portrait layouts of the same blue jacket sit side by side at different aspect ratios"
+      },
+      {
+        "at": 74.667,
+        "index": 1792,
+        "frame": "A table and highlighted text in the launch document"
+      }
+    ]
+  },
+  {
+    "id": "8N1-XHNupfg",
+    "title": "Team thinking, visualized by Claude",
+    "source": "Anthropic",
+    "channel": "Claude",
+    "page": "https://www.youtube.com/channel/UCV03SRZXJEz-hchIAogeJOg",
+    "seconds": 30,
+    "tag": "Racing helmets and abstract patterns",
+    "coverage": {
+      "width": 854,
+      "height": 480,
+      "rate": "25/1",
+      "frames": 750,
+      "overview": 20,
+      "adjacent": [
+        131,
+        132
+      ],
+      "audio": "not reviewed",
+      "intervalSeconds": 1
+    },
+    "visual": "1.56s Helmeted face centered on the eyes. 9.48s Close crop of an orange and blue dotted pattern. 15.76s Crew members in a tight shot. 25.24s Isolated helmet against black.",
+    "adapt": "Repeat a close detail between portraits, then reveal the complete object carrying that texture.",
+    "space": {
+      "from": 9.48,
+      "to": 25.24,
+      "start": "Close crop of an orange and blue dotted pattern",
+      "end": "Isolated helmet against black",
+      "check": "Can viewers link the pattern to the final object?"
+    },
+    "transfer": {
+      "intent": "Give an abstract pattern a physical home",
+      "action": "Repeat a close detail between portraits, then reveal the complete object carrying that texture.",
+      "avoid": "Ending with a partner logo before showing where the design lives.",
+      "check": "Can viewers link the pattern to the final object?"
+    },
+    "samples": [
+      {
+        "at": 1.56,
+        "index": 39,
+        "frame": "Helmeted face centered on the eyes"
+      },
+      {
+        "at": 5,
+        "index": 125,
+        "frame": "Checkerboard openings frame the eyes of the driver"
+      },
+      {
+        "at": 5.24,
+        "index": 131,
+        "frame": "Checker tiles framing both eyes"
+      },
+      {
+        "at": 5.28,
+        "index": 132,
+        "frame": "White tile covering the center of the visor"
+      },
+      {
+        "at": 9.48,
+        "index": 237,
+        "frame": "Close crop of an orange and blue dotted pattern"
+      },
+      {
+        "at": 15.76,
+        "index": 394,
+        "frame": "Crew members in a tight shot"
+      },
+      {
+        "at": 25.24,
+        "index": 631,
+        "frame": "Isolated helmet against black"
+      }
+    ]
+  },
+  {
+    "id": "EGV79NQS7O0",
+    "title": "Claude Duet: Work has a new rhythm",
+    "source": "Anthropic",
+    "channel": "Claude",
+    "page": "https://www.youtube.com/channel/UCV03SRZXJEz-hchIAogeJOg",
+    "seconds": 96.583333,
+    "tag": "An assistant on the move",
+    "coverage": {
+      "width": 854,
+      "height": 480,
+      "rate": "24/1",
+      "frames": 2318,
+      "overview": 20,
+      "adjacent": [
+        1561,
+        1562
+      ],
+      "audio": "not reviewed",
+      "intervalSeconds": 1
+    },
+    "visual": "5.08s Floating notifications crowd a dark room. 15.25s Orange loop behind the product name. 45.75s A curved orange line behind the pedestrian using his phone. 81.29s A bright response panel beside the walker.",
+    "adapt": "Attach a recurring graphic to the walk, then let it yield to an actual response in the open side of the frame.",
+    "space": {
+      "from": 45.75,
+      "to": 81.292,
+      "start": "A curved orange line behind the pedestrian using his phone",
+      "end": "A bright response panel beside the walker",
+      "check": "Can viewers locate the reply without losing the walker?"
+    },
+    "transfer": {
+      "intent": "Keep a service visible while a person moves between locations",
+      "action": "Attach a recurring graphic to the walk, then let it yield to an actual response in the open side of the frame.",
+      "avoid": "A decorative trail covering the face or phone.",
+      "check": "Can viewers locate the reply without losing the walker?"
+    },
+    "samples": [
+      {
+        "at": 5.083,
+        "index": 122,
+        "frame": "Floating notifications crowd a dark room"
+      },
+      {
+        "at": 15.25,
+        "index": 366,
+        "frame": "Orange loop behind the product name"
+      },
+      {
+        "at": 45.75,
+        "index": 1098,
+        "frame": "A curved orange line behind the pedestrian using his phone"
+      },
+      {
+        "at": 52,
+        "index": 1248,
+        "frame": "The orange line loops against the gray wall behind the walker"
+      },
+      {
+        "at": 65.042,
+        "index": 1561,
+        "frame": "Slanted close view of search status"
+      },
+      {
+        "at": 65.083,
+        "index": 1562,
+        "frame": "Fingers above a keyboard"
+      },
+      {
+        "at": 81.292,
+        "index": 1951,
+        "frame": "A bright response panel beside the walker"
+      }
+    ]
+  },
+  {
+    "id": "fUFePz0A2bs",
+    "title": "Introducing Explore",
+    "source": "Anthropic",
+    "channel": "Claude",
+    "page": "https://www.youtube.com/channel/UCV03SRZXJEz-hchIAogeJOg",
+    "seconds": 56.458333,
+    "tag": "Gallery item becomes a thermal map",
+    "coverage": {
+      "width": 854,
+      "height": 480,
+      "rate": "24/1",
+      "frames": 1355,
+      "overview": 20,
+      "adjacent": [
+        1030,
+        1031
+      ],
+      "audio": "not reviewed",
+      "intervalSeconds": 1
+    },
+    "visual": "5.96s Thumbnails surround a centered title. 23.75s Floor plan in the gallery. 32.67s Gray cutaway building with desks. 41.58s The floor plan in blue and orange with callouts.",
+    "adapt": "Establish the building outline before adding the information layer. Keep the same corner in view while introducing the legend.",
+    "space": {
+      "from": 23.75,
+      "to": 41.583,
+      "start": "Floor plan in the gallery",
+      "end": "The floor plan in blue and orange with callouts",
+      "check": "Can the viewer locate a room before and after the overlay?"
+    },
+    "transfer": {
+      "intent": "Make a remix recognizable as a variation",
+      "action": "Establish the building outline before adding the information layer. Keep the same corner in view while introducing the legend.",
+      "avoid": "Changing both viewpoint and data before the viewer knows the plan.",
+      "check": "Can the viewer locate a room before and after the overlay?"
+    },
+    "samples": [
+      {
+        "at": 5.958,
+        "index": 143,
+        "frame": "Thumbnails surround a centered title"
+      },
+      {
+        "at": 23.75,
+        "index": 570,
+        "frame": "Floor plan in the gallery"
+      },
+      {
+        "at": 32.667,
+        "index": 784,
+        "frame": "Gray cutaway building with desks"
+      },
+      {
+        "at": 34,
+        "index": 816,
+        "frame": "Room labels above the cutaway"
+      },
+      {
+        "at": 35,
+        "index": 840,
+        "frame": "Blue overlay on the plan beneath a sun path"
+      },
+      {
+        "at": 41.583,
+        "index": 998,
+        "frame": "The floor plan in blue and orange with callouts"
+      },
+      {
+        "at": 42.917,
+        "index": 1030,
+        "frame": "Annotated heat map"
+      },
+      {
+        "at": 42.958,
+        "index": 1031,
+        "frame": "Close view of the Share control"
+      },
+      {
+        "at": 48,
+        "index": 1152,
+        "frame": "The dark thermal image appears as a thumbnail back in the gallery"
+      }
+    ]
+  },
+  {
+    "id": "YUYeHMsqbmY",
+    "title": "Introducing Claude Meetings",
+    "source": "Anthropic",
+    "channel": "Claude",
+    "page": "https://www.youtube.com/channel/UCV03SRZXJEz-hchIAogeJOg",
+    "seconds": 62.541667,
+    "tag": "Meeting notes sorted into columns",
+    "coverage": {
+      "width": 854,
+      "height": 480,
+      "rate": "24/1",
+      "frames": 1501,
+      "overview": 20,
+      "adjacent": [
+        1136,
+        1137
+      ],
+      "audio": "not reviewed",
+      "intervalSeconds": 1
+    },
+    "visual": "6.58s Conference grid with participant tiles. 23.04s Colored notes across a grid beside the call. 36.17s Notes grouped under three numbered headings. 49.33s Meeting document with a highlighted table.",
+    "adapt": "Keep two distinctive notes readable through the regrouping and land on the resulting assignment.",
+    "space": {
+      "from": 32,
+      "to": 34,
+      "start": "Loose sticky notes without headings",
+      "end": "Three difficulty headings with notes beneath them",
+      "check": "Can someone trace an idea from the call to a group and an action?"
+    },
+    "transfer": {
+      "intent": "Prove that a group brainstorm has become actionable",
+      "action": "Keep two distinctive notes readable through the regrouping and land on the resulting assignment.",
+      "avoid": "Showing a tidy board with no link to the original discussion.",
+      "check": "Can someone trace an idea from the call to a group and an action?"
+    },
+    "samples": [
+      {
+        "at": 6.583,
+        "index": 158,
+        "frame": "Conference grid with participant tiles"
+      },
+      {
+        "at": 23.042,
+        "index": 553,
+        "frame": "Colored notes across a grid beside the call"
+      },
+      {
+        "at": 32,
+        "index": 768,
+        "frame": "Loose sticky notes without headings"
+      },
+      {
+        "at": 34,
+        "index": 816,
+        "frame": "Three difficulty headings with notes beneath them"
+      },
+      {
+        "at": 36.167,
+        "index": 868,
+        "frame": "Notes grouped under three numbered headings"
+      },
+      {
+        "at": 47.333,
+        "index": 1136,
+        "frame": "Dark chat with a request and reply"
+      },
+      {
+        "at": 47.375,
+        "index": 1137,
+        "frame": "Pale meeting notes with a bulleted list"
+      },
+      {
+        "at": 49.333,
+        "index": 1184,
+        "frame": "Meeting document with a highlighted table"
+      },
+      {
+        "at": 51,
+        "index": 1224,
+        "frame": "Horizontal green task bars fill a schedule beside the notes"
+      }
+    ]
+  },
+  {
+    "id": "YewAJPawE7I",
+    "title": "Introducing Claude Whiteboards, Sheets, and Data",
+    "source": "Anthropic",
+    "channel": "Claude",
+    "page": "https://www.youtube.com/channel/UCV03SRZXJEz-hchIAogeJOg",
+    "seconds": 57.75,
+    "tag": "Launch timeline to sales report",
+    "coverage": {
+      "width": 854,
+      "height": 480,
+      "rate": "24/1",
+      "frames": 1386,
+      "overview": 20,
+      "adjacent": [
+        1098,
+        1099
+      ],
+      "audio": "not reviewed",
+      "intervalSeconds": 1
+    },
+    "visual": "9.13s Whiteboard heading and small cursor label. 21.25s Illustrated timeline with colored notes. 30.38s Colored columns in a spreadsheet. 39.5s A pie sales report cover with a small character.",
+    "adapt": "Follow one named event through each deliverable. Let the format signal what decision comes next.",
+    "space": {
+      "from": 21.25,
+      "to": 39.5,
+      "start": "Illustrated timeline with colored notes",
+      "end": "A pie sales report cover with a small character",
+      "check": "Can viewers name the project behind all three views?"
+    },
+    "transfer": {
+      "intent": "Connect planning, forecasting and reporting",
+      "action": "Follow one named event through each deliverable. Let the format signal what decision comes next.",
+      "avoid": "A tour of three blank tools.",
+      "check": "Can viewers name the project behind all three views?"
+    },
+    "samples": [
+      {
+        "at": 9.125,
+        "index": 219,
+        "frame": "Whiteboard heading and small cursor label"
+      },
+      {
+        "at": 21.25,
+        "index": 510,
+        "frame": "Illustrated timeline with colored notes"
+      },
+      {
+        "at": 30.375,
+        "index": 729,
+        "frame": "Colored columns in a spreadsheet"
+      },
+      {
+        "at": 36,
+        "index": 864,
+        "frame": "Line and bar charts share the dashboard under the sales totals"
+      },
+      {
+        "at": 39.5,
+        "index": 948,
+        "frame": "A pie sales report cover with a small character"
+      },
+      {
+        "at": 45.75,
+        "index": 1098,
+        "frame": "Share button and overlapping avatars"
+      },
+      {
+        "at": 45.792,
+        "index": 1099,
+        "frame": "Larger Share button with pointer"
+      }
+    ]
+  },
+  {
+    "id": "Gy1jSeSzAhk",
+    "title": "Your apps have moved into Claude",
+    "source": "Anthropic",
+    "channel": "Claude",
+    "page": "https://www.youtube.com/channel/UCV03SRZXJEz-hchIAogeJOg",
+    "seconds": 60.125,
+    "tag": "Embedded apps in a conversation",
+    "coverage": {
+      "width": 854,
+      "height": 480,
+      "rate": "24/1",
+      "frames": 1443,
+      "overview": 20,
+      "adjacent": [
+        1437,
+        1438
+      ],
+      "audio": "not reviewed",
+      "intervalSeconds": 1
+    },
+    "visual": "6.33s Row of app icons under an orange tile. 18.96s Selected text in a launch plan. 31.63s Photo in an editing pane with controls. 47.42s Marked floor plan beside the conversation.",
+    "adapt": "Keep the conversation edge as a landmark and change the neighboring editor. Demonstrate one edit per host.",
+    "space": {
+      "from": 18.958,
+      "to": 31.625,
+      "start": "Selected text in a launch plan",
+      "end": "Photo in an editing pane with controls",
+      "check": "Can viewers distinguish where the request goes from where the edit appears?"
+    },
+    "transfer": {
+      "intent": "Show the breadth of work possible in one host",
+      "action": "Keep the conversation edge as a landmark and change the neighboring editor. Demonstrate one edit per host.",
+      "avoid": "Using a logo grid as the only evidence of interoperability.",
+      "check": "Can viewers distinguish where the request goes from where the edit appears?"
+    },
+    "samples": [
+      {
+        "at": 6.333,
+        "index": 152,
+        "frame": "Row of app icons under an orange tile"
+      },
+      {
+        "at": 18.958,
+        "index": 455,
+        "frame": "Selected text in a launch plan"
+      },
+      {
+        "at": 29,
+        "index": 696,
+        "frame": "A checkerboard surrounds the figure in the photo editor"
+      },
+      {
+        "at": 31.625,
+        "index": 759,
+        "frame": "Photo in an editing pane with controls"
+      },
+      {
+        "at": 47.417,
+        "index": 1138,
+        "frame": "Marked floor plan beside the conversation"
+      },
+      {
+        "at": 59.875,
+        "index": 1437,
+        "frame": "Centered wordmark"
+      },
+      {
+        "at": 59.917,
+        "index": 1438,
+        "frame": "Black frame"
+      }
+    ]
+  },
+  {
+    "id": "6a1QSJlsYpU",
+    "title": "Introducing Claude Fable 5.2",
+    "source": "Anthropic",
+    "channel": "Claude",
+    "page": "https://www.youtube.com/channel/UCV03SRZXJEz-hchIAogeJOg",
+    "seconds": 18.52,
+    "tag": "Horizon match cuts",
+    "coverage": {
+      "width": 854,
+      "height": 480,
+      "rate": "25/1",
+      "frames": 463,
+      "overview": 20,
+      "adjacent": [
+        252,
+        253
+      ],
+      "audio": "not reviewed",
+      "intervalSeconds": 1
+    },
+    "visual": "0.96s Tiny figure on a blue ridge. 2.92s Two silhouettes on a sand dune. 4.88s Bright rim of a planet against black. 13.6s Model name above the original blue curve.",
+    "adapt": "Match crest height and curvature through a sequence of material changes. Bring the title back to the first horizon.",
+    "space": {
+      "from": 0.96,
+      "to": 2.92,
+      "start": "Tiny figure on a blue ridge",
+      "end": "Two silhouettes on a sand dune",
+      "check": "Does the ridge appear to stay in place when the texture changes?"
+    },
+    "transfer": {
+      "intent": "Connect distant scales in a short launch teaser",
+      "action": "Match crest height and curvature through a sequence of material changes. Bring the title back to the first horizon.",
+      "avoid": "Random landscape cuts that reset the eye.",
+      "check": "Does the ridge appear to stay in place when the texture changes?"
+    },
+    "samples": [
+      {
+        "at": 0.96,
+        "index": 24,
+        "frame": "Tiny figure on a blue ridge"
+      },
+      {
+        "at": 2.92,
+        "index": 73,
+        "frame": "Two silhouettes on a sand dune"
+      },
+      {
+        "at": 4.88,
+        "index": 122,
+        "frame": "Bright rim of a planet against black"
+      },
+      {
+        "at": 10.08,
+        "index": 252,
+        "frame": "Numbered points on an arc"
+      },
+      {
+        "at": 10.12,
+        "index": 253,
+        "frame": "Green caterpillar on a curved edge"
+      },
+      {
+        "at": 13,
+        "index": 325,
+        "frame": "Bright green arc under a dark violet sky"
+      },
+      {
+        "at": 13.6,
+        "index": 340,
+        "frame": "Model name above the original blue curve"
+      }
+    ]
+  },
+  {
+    "id": "en0GuyhieQk",
+    "title": "Introducing Claude Dashboards and Claude Motion",
+    "source": "Anthropic",
+    "channel": "Claude",
+    "page": "https://www.youtube.com/channel/UCV03SRZXJEz-hchIAogeJOg",
+    "seconds": 81.583333,
+    "tag": "Map preview and reconstruction",
+    "coverage": {
+      "width": 854,
+      "height": 480,
+      "rate": "24/1",
+      "frames": 1958,
+      "overview": 20,
+      "adjacent": [
+        1624,
+        1625
+      ],
+      "audio": "not reviewed",
+      "intervalSeconds": 1
+    },
+    "visual": "0s Oblique city with teal circles and a clock. 8.58s Presenter inside a video player. 38.63s Colored dots on a flat river map. 55.79s City view with large rings and connecting paths.",
+    "adapt": "Preview the moving map, recover its source points and return with readable time and destination markers.",
+    "space": {
+      "from": 38.625,
+      "to": 55.792,
+      "start": "Colored dots on a flat river map",
+      "end": "City view with large rings and connecting paths",
+      "check": "Can viewers match a cluster across the flat and spatial versions?"
+    },
+    "transfer": {
+      "intent": "Explain a spatial visualization by revisiting it",
+      "action": "Preview the moving map, recover its source points and return with readable time and destination markers.",
+      "avoid": "Replacing the dataset with an unrelated 3D city.",
+      "check": "Can viewers match a cluster across the flat and spatial versions?"
+    },
+    "samples": [
+      {
+        "at": 0,
+        "index": 0,
+        "frame": "Oblique city with teal circles and a clock"
+      },
+      {
+        "at": 8.583,
+        "index": 206,
+        "frame": "Presenter inside a video player"
+      },
+      {
+        "at": 38.625,
+        "index": 927,
+        "frame": "Colored dots on a flat river map"
+      },
+      {
+        "at": 49,
+        "index": 1176,
+        "frame": "Blue street grid beneath colored point markers"
+      },
+      {
+        "at": 55.792,
+        "index": 1339,
+        "frame": "City view with large rings and connecting paths"
+      },
+      {
+        "at": 67.667,
+        "index": 1624,
+        "frame": "A strip of map inside an orange rectangle"
+      },
+      {
+        "at": 67.708,
+        "index": 1625,
+        "frame": "A shallower solid orange button shape"
+      }
+    ]
+  },
+  {
+    "id": "idJQMJwHtyM",
+    "title": "Claude for Google Workspace",
+    "source": "Anthropic",
+    "channel": "Claude",
+    "page": "https://www.youtube.com/channel/UCV03SRZXJEz-hchIAogeJOg",
+    "seconds": 60,
+    "tag": "One sidebar across three editors",
+    "coverage": {
+      "width": 854,
+      "height": 480,
+      "rate": "24/1",
+      "frames": 1440,
+      "overview": 20,
+      "adjacent": [
+        1220,
+        1221
+      ],
+      "audio": "not reviewed",
+      "intervalSeconds": 1
+    },
+    "visual": "9.46s Extensions menu with a pointer on Claude. 18.92s Reformatted document beside a panel. 31.54s Filled spreadsheet with the panel at right. 50.5s Green title slide beside the same panel position.",
+    "adapt": "Explain entry once. Keep the assistant on one edge and let the changing work surface carry the comparison.",
+    "space": {
+      "from": 18.917,
+      "to": 50.5,
+      "start": "Reformatted document beside a panel",
+      "end": "Green title slide beside the same panel position",
+      "check": "Can someone locate the assistant in the next host without a second introduction?"
+    },
+    "transfer": {
+      "intent": "Locate an integration across host applications",
+      "action": "Explain entry once. Keep the assistant on one edge and let the changing work surface carry the comparison.",
+      "avoid": "Repeating installation steps before every output.",
+      "check": "Can someone locate the assistant in the next host without a second introduction?"
+    },
+    "samples": [
+      {
+        "at": 9.458,
+        "index": 227,
+        "frame": "Extensions menu with a pointer on Claude"
+      },
+      {
+        "at": 18.917,
+        "index": 454,
+        "frame": "Reformatted document beside a panel"
+      },
+      {
+        "at": 31.542,
+        "index": 757,
+        "frame": "Filled spreadsheet with the panel at right"
+      },
+      {
+        "at": 47,
+        "index": 1128,
+        "frame": "Empty title slide beside the populated right panel"
+      },
+      {
+        "at": 50.5,
+        "index": 1212,
+        "frame": "Green title slide beside the same panel position"
+      },
+      {
+        "at": 50.833,
+        "index": 1220,
+        "frame": "Slide window on a pale field"
+      },
+      {
+        "at": 50.875,
+        "index": 1221,
+        "frame": "Same window higher with more blank space below"
+      }
+    ]
+  },
+  {
+    "id": "1f13Bl1sYkw",
+    "title": "Introducing Claude Opus 5.5",
+    "source": "Anthropic",
+    "channel": "Claude",
+    "page": "https://www.youtube.com/channel/UCV03SRZXJEz-hchIAogeJOg",
+    "seconds": 20,
+    "tag": "Type resting on changing arcs",
+    "coverage": {
+      "width": 854,
+      "height": 480,
+      "rate": "25/1",
+      "frames": 500,
+      "overview": 20,
+      "adjacent": [
+        375,
+        376
+      ],
+      "audio": "not reviewed",
+      "intervalSeconds": 1
+    },
+    "visual": "0s Orange atmospheric rim against darkness. 7.36s Painted ceramic border against black. 12.6s A word over a scalloped cross section. 16.8s Small model name against a dark field.",
+    "adapt": "Register the text baseline to the shared curve and switch contrast with the background.",
+    "space": {
+      "from": 7.36,
+      "to": 12.6,
+      "start": "Painted ceramic border against black",
+      "end": "A word over a scalloped cross section",
+      "check": "Is the word legible on both sides of the change?"
+    },
+    "transfer": {
+      "intent": "Let typography bridge a change of material",
+      "action": "Register the text baseline to the shared curve and switch contrast with the background.",
+      "avoid": "Fading lettering through an unreadable midpoint.",
+      "check": "Is the word legible on both sides of the change?"
+    },
+    "samples": [
+      {
+        "at": 0,
+        "index": 0,
+        "frame": "Orange atmospheric rim against darkness"
+      },
+      {
+        "at": 7.36,
+        "index": 184,
+        "frame": "Painted ceramic border against black"
+      },
+      {
+        "at": 12.6,
+        "index": 315,
+        "frame": "A word over a scalloped cross section"
+      },
+      {
+        "at": 15,
+        "index": 375,
+        "frame": "Light lettering above a dark arch"
+      },
+      {
+        "at": 15.04,
+        "index": 376,
+        "frame": "Dark lettering at the same crest above a line drawing"
+      },
+      {
+        "at": 16.8,
+        "index": 420,
+        "frame": "Small model name against a dark field"
+      },
+      {
+        "at": 18,
+        "index": 450,
+        "frame": "Centered wordmark above a low blue glow"
+      }
+    ]
+  },
+  {
+    "id": "Ov-B6K1EsaI",
+    "title": "Claude Opus 5.5 rebuilds Earthrise in 3D, down to the second",
+    "source": "Anthropic",
+    "channel": "Claude",
+    "page": "https://www.youtube.com/channel/UCV03SRZXJEz-hchIAogeJOg",
+    "seconds": 56.4,
+    "tag": "Reconstructing a photograph",
+    "coverage": {
+      "width": 854,
+      "height": 480,
+      "rate": "30/1",
+      "frames": 1692,
+      "overview": 20,
+      "adjacent": [
+        1572,
+        1573
+      ],
+      "audio": "not reviewed",
+      "intervalSeconds": 1
+    },
+    "visual": "2.97s Small Earth beside a nearly vertical lunar edge. 11.87s Separated planes and numbers on a black field. 32.63s Large clock digits over an orbit diagram. 47.47s Render label above Earth and the lunar edge.",
+    "adapt": "Show the target first, isolate a geometric constraint and align the reconstruction to the opening crop.",
+    "space": {
+      "from": 2.967,
+      "to": 47.467,
+      "start": "Small Earth beside a nearly vertical lunar edge",
+      "end": "Render label above Earth and the lunar edge",
+      "check": "Which edge or landmark can be checked against the target?"
+    },
+    "transfer": {
+      "intent": "Make a technical reconstruction testable",
+      "action": "Show the target first, isolate a geometric constraint and align the reconstruction to the opening crop.",
+      "avoid": "Claiming precision from a similar composition alone.",
+      "check": "Which edge or landmark can be checked against the target?"
+    },
+    "samples": [
+      {
+        "at": 2.967,
+        "index": 89,
+        "frame": "Small Earth beside a nearly vertical lunar edge"
+      },
+      {
+        "at": 11.867,
+        "index": 356,
+        "frame": "Separated planes and numbers on a black field"
+      },
+      {
+        "at": 32.633,
+        "index": 979,
+        "frame": "Large clock digits over an orbit diagram"
+      },
+      {
+        "at": 46,
+        "index": 1380,
+        "frame": "Photo label over Earth beside the gray lunar edge"
+      },
+      {
+        "at": 47.467,
+        "index": 1424,
+        "frame": "Render label above Earth and the lunar edge"
+      },
+      {
+        "at": 52.4,
+        "index": 1572,
+        "frame": "Closing image within a mint margin"
+      },
+      {
+        "at": 52.433,
+        "index": 1573,
+        "frame": "Pale field with no image"
+      }
+    ]
+  },
+  {
+    "id": "uMsZ21ubIMM",
+    "title": "Claude Opus 5.5 turns graphite into gravity",
+    "source": "Anthropic",
+    "channel": "Claude",
+    "page": "https://www.youtube.com/channel/UCV03SRZXJEz-hchIAogeJOg",
+    "seconds": 84.433333,
+    "tag": "Sketch to working model",
+    "coverage": {
+      "width": 854,
+      "height": 480,
+      "rate": "30/1",
+      "frames": 2533,
+      "overview": 20,
+      "adjacent": [
+        2440,
+        2441
+      ],
+      "audio": "not reviewed",
+      "intervalSeconds": 1
+    },
+    "visual": "0s Line drawing of a launcher opposite stacked blocks. 26.67s Wooden model on the same sheet of paper. 35.53s Dotted flight arcs above the model. 44.43s Scattered blocks on the right of the table.",
+    "adapt": "Preserve the drawing plane when adding depth. Let a predicted path precede an actual collision.",
+    "space": {
+      "from": 0,
+      "to": 35.533,
+      "start": "Line drawing of a launcher opposite stacked blocks",
+      "end": "Dotted flight arcs above the model",
+      "check": "Can viewers see the target react to the launch?"
+    },
+    "transfer": {
+      "intent": "Show that a drawing has become functional",
+      "action": "Preserve the drawing plane when adding depth. Let a predicted path precede an actual collision.",
+      "avoid": "Ending on a polished model before anything moves.",
+      "check": "Can viewers see the target react to the launch?"
+    },
+    "samples": [
+      {
+        "at": 0,
+        "index": 0,
+        "frame": "Line drawing of a launcher opposite stacked blocks"
+      },
+      {
+        "at": 20,
+        "index": 600,
+        "frame": "The paper is tilted and the launcher casts a shadow beside the slanted block outlines"
+      },
+      {
+        "at": 26.667,
+        "index": 800,
+        "frame": "Wooden model on the same sheet of paper"
+      },
+      {
+        "at": 35.533,
+        "index": 1066,
+        "frame": "Dotted flight arcs above the model"
+      },
+      {
+        "at": 40,
+        "index": 1200,
+        "frame": "Arm down and stack still upright"
+      },
+      {
+        "at": 42,
+        "index": 1260,
+        "frame": "Ball at the stack with upper blocks tilted"
+      },
+      {
+        "at": 44.433,
+        "index": 1333,
+        "frame": "Scattered blocks on the right of the table"
+      },
+      {
+        "at": 81.333,
+        "index": 2440,
+        "frame": "Dim view of model and settings panel"
+      },
+      {
+        "at": 81.367,
+        "index": 2441,
+        "frame": "Same composition washed with light"
+      }
+    ]
+  },
+  {
+    "id": "5qt_aGyAsKk",
+    "title": "Projects are now a conversation with Claude",
+    "source": "Anthropic",
+    "channel": "Claude",
+    "page": "https://www.youtube.com/channel/UCV03SRZXJEz-hchIAogeJOg",
+    "seconds": 82.708333,
+    "tag": "Requests split into sessions",
+    "coverage": {
+      "width": 854,
+      "height": 480,
+      "rate": "24/1",
+      "frames": 1985,
+      "overview": 20,
+      "adjacent": [
+        1477,
+        1478
+      ],
+      "audio": "not reviewed",
+      "intervalSeconds": 1
+    },
+    "visual": "4.33s Message bubbles surround a central status. 30.46s Three outlined task boxes on black. 60.92s Large checklist with two checked rows. 73.96s Pixel figures above a line about sessions.",
+    "adapt": "Split incoming requests into named branches, then return to one item where a person chooses an option.",
+    "space": {
+      "from": 30.458,
+      "to": 60.917,
+      "start": "Three outlined task boxes on black",
+      "end": "Large checklist with two checked rows",
+      "check": "Which decision still belongs to the user?"
+    },
+    "transfer": {
+      "intent": "Explain parallel work and the return to a decision",
+      "action": "Split incoming requests into named branches, then return to one item where a person chooses an option.",
+      "avoid": "Presenting a schematic as measured system activity.",
+      "check": "Which decision still belongs to the user?"
+    },
+    "samples": [
+      {
+        "at": 4.333,
+        "index": 104,
+        "frame": "Message bubbles surround a central status"
+      },
+      {
+        "at": 11,
+        "index": 264,
+        "frame": "Pointer over the highlighted Projects row in the left navigation"
+      },
+      {
+        "at": 30.458,
+        "index": 731,
+        "frame": "Three outlined task boxes on black"
+      },
+      {
+        "at": 60.917,
+        "index": 1462,
+        "frame": "Large checklist with two checked rows"
+      },
+      {
+        "at": 61.542,
+        "index": 1477,
+        "frame": "Three checked rows in focus"
+      },
+      {
+        "at": 61.583,
+        "index": 1478,
+        "frame": "Same checklist vertically blurred"
+      },
+      {
+        "at": 73.958,
+        "index": 1775,
+        "frame": "Pixel figures above a line about sessions"
+      }
+    ]
+  },
+  {
+    "id": "qMUf-jwSpMo",
+    "title": "Claude Cowork and chat are now one Claude",
+    "source": "Anthropic",
+    "channel": "Claude",
+    "page": "https://www.youtube.com/channel/UCV03SRZXJEz-hchIAogeJOg",
+    "seconds": 71.071,
+    "tag": "Presenter and floating controls",
+    "coverage": {
+      "width": 854,
+      "height": 480,
+      "rate": "24000/1001",
+      "frames": 1704,
+      "overview": 20,
+      "adjacent": [
+        468,
+        469
+      ],
+      "audio": "not reviewed",
+      "intervalSeconds": 1
+    },
+    "visual": "3.75s Speaker seated to the right of a white prompt. 7.47s Two mode labels against blurred shelves. 41.12s Four white sketches beside the speaker. 52.34s Output menu beside the same face.",
+    "adapt": "Reserve the empty side of the shot for the control. Cut in for the old choices and return with the new one.",
+    "space": {
+      "from": 3.754,
+      "to": 52.344,
+      "start": "Speaker seated to the right of a white prompt",
+      "end": "Output menu beside the same face",
+      "check": "Can the audience locate the replacement control when the presenter returns?"
+    },
+    "transfer": {
+      "intent": "Explain a changed choice without losing the presenter",
+      "action": "Reserve the empty side of the shot for the control. Cut in for the old choices and return with the new one.",
+      "avoid": "Shrinking a whole desktop into a corner beside a face.",
+      "check": "Can the audience locate the replacement control when the presenter returns?"
+    },
+    "samples": [
+      {
+        "at": 3.754,
+        "index": 90,
+        "frame": "Speaker seated to the right of a white prompt"
+      },
+      {
+        "at": 7.466,
+        "index": 179,
+        "frame": "Two mode labels against blurred shelves"
+      },
+      {
+        "at": 17.017,
+        "index": 408,
+        "frame": "Two separated mode labels centered over the blurred shelves"
+      },
+      {
+        "at": 19.52,
+        "index": 468,
+        "frame": "Large prompt over the blurred room"
+      },
+      {
+        "at": 19.561,
+        "index": 469,
+        "frame": "Wider shot of the seated speaker"
+      },
+      {
+        "at": 41.124,
+        "index": 986,
+        "frame": "Four white sketches beside the speaker"
+      },
+      {
+        "at": 52.344,
+        "index": 1255,
+        "frame": "Output menu beside the same face"
+      }
+    ]
+  },
+  {
+    "id": "3TJ9vWl0Ewo",
+    "title": "Claude codes a watercolor engine",
+    "source": "Anthropic",
+    "channel": "Claude",
+    "page": "https://www.youtube.com/channel/UCV03SRZXJEz-hchIAogeJOg",
+    "seconds": 49.233333,
+    "tag": "Brush contact and pigment spread",
+    "coverage": {
+      "width": 854,
+      "height": 480,
+      "rate": "30/1",
+      "frames": 1477,
+      "overview": 20,
+      "adjacent": [
+        1380,
+        1381
+      ],
+      "audio": "not reviewed",
+      "intervalSeconds": 1
+    },
+    "visual": "0s Brush above textured paper with a palette below. 20.7s Orange strokes beside blue marks. 31.07s Close view of translucent overlapping dots. 41.43s Brush touching a larger orange patch.",
+    "adapt": "Hold the paper still, show the tip touching a wet spot and keep rolling as the edge changes.",
+    "space": {
+      "from": 31.067,
+      "to": 41.433,
+      "start": "Close view of translucent overlapping dots",
+      "end": "Brush touching a larger orange patch",
+      "check": "Can viewers distinguish the stroke from what spreads afterward?"
+    },
+    "transfer": {
+      "intent": "Prove a material response through tool contact",
+      "action": "Hold the paper still, show the tip touching a wet spot and keep rolling as the edge changes.",
+      "avoid": "Cutting to a finished illustration at the moment of contact.",
+      "check": "Can viewers distinguish the stroke from what spreads afterward?"
+    },
+    "samples": [
+      {
+        "at": 0,
+        "index": 0,
+        "frame": "Brush above textured paper with a palette below"
+      },
+      {
+        "at": 14,
+        "index": 420,
+        "frame": "The brush tip reaches the palette below the sheet"
+      },
+      {
+        "at": 20.7,
+        "index": 621,
+        "frame": "Orange strokes beside blue marks"
+      },
+      {
+        "at": 31.067,
+        "index": 932,
+        "frame": "Close view of translucent overlapping dots"
+      },
+      {
+        "at": 37,
+        "index": 1110,
+        "frame": "Orange pool below the other dots"
+      },
+      {
+        "at": 40,
+        "index": 1200,
+        "frame": "Brush on the extended edge of the orange area"
+      },
+      {
+        "at": 41.433,
+        "index": 1243,
+        "frame": "Brush touching a larger orange patch"
+      },
+      {
+        "at": 46,
+        "index": 1380,
+        "frame": "Painted sheet and tool palette"
+      },
+      {
+        "at": 46.033,
+        "index": 1381,
+        "frame": "Pale field with a small orange mark"
+      }
+    ]
+  },
+  {
+    "id": "C-5wF6tkQ2Q",
+    "title": "Claude Cowork is now your Chrome side panel",
+    "source": "Anthropic",
+    "channel": "Claude",
+    "page": "https://www.youtube.com/channel/UCV03SRZXJEz-hchIAogeJOg",
+    "seconds": 41.208333,
+    "tag": "Browser tabs to a consolidated report",
+    "coverage": {
+      "width": 854,
+      "height": 480,
+      "rate": "24/1",
+      "frames": 989,
+      "overview": 20,
+      "adjacent": [
+        121,
+        122
+      ],
+      "audio": "not reviewed",
+      "intervalSeconds": 1
+    },
+    "visual": "4.33s Browser with a monthly statement on mint. 13s Request inside the side panel. 19.5s Invoice next to the conversation. 32.5s Multirow report with colored status entries.",
+    "adapt": "Locate the toolbar trigger, follow one source amount and land on its row in the combined result.",
+    "space": {
+      "from": 4.333,
+      "to": 19.5,
+      "start": "Browser with a monthly statement on mint",
+      "end": "Invoice next to the conversation",
+      "check": "Can the source and destination of one value both be identified?"
+    },
+    "transfer": {
+      "intent": "Show how a browser action spans documents",
+      "action": "Locate the toolbar trigger, follow one source amount and land on its row in the combined result.",
+      "avoid": "Using rapidly changing tabs as proof of a correct total.",
+      "check": "Can the source and destination of one value both be identified?"
+    },
+    "samples": [
+      {
+        "at": 4.333,
+        "index": 104,
+        "frame": "Browser with a monthly statement on mint"
+      },
+      {
+        "at": 5.042,
+        "index": 121,
+        "frame": "Full browser and pointer at upper right"
+      },
+      {
+        "at": 5.083,
+        "index": 122,
+        "frame": "Close view of the pointer at the toolbar icon"
+      },
+      {
+        "at": 13,
+        "index": 312,
+        "frame": "Request inside the side panel"
+      },
+      {
+        "at": 19.5,
+        "index": 468,
+        "frame": "Invoice next to the conversation"
+      },
+      {
+        "at": 32.5,
+        "index": 780,
+        "frame": "Multirow report with colored status entries"
+      },
+      {
+        "at": 33,
+        "index": 792,
+        "frame": "A narrow conversation column beside a wide table of results"
+      }
+    ]
+  },
+  {
+    "id": "jVbGX7zJHi8",
+    "title": "There’s hope in hard questions",
+    "source": "Anthropic",
+    "channel": "Claude",
+    "page": "https://www.youtube.com/channel/UCV03SRZXJEz-hchIAogeJOg",
+    "seconds": 90.09,
+    "tag": "Dark intervals and a shoreline",
+    "coverage": {
+      "width": 854,
+      "height": 480,
+      "rate": "24000/1001",
+      "frames": 2160,
+      "overview": 20,
+      "adjacent": [
+        1663,
+        1664
+      ],
+      "audio": "not reviewed",
+      "intervalSeconds": 1
+    },
+    "visual": "0s A small burning structure in darkness. 42.67s Bright black and white crowd scene. 80.58s Lone figure facing an island across the sea. 85.29s White line over the same shore.",
+    "adapt": "Contrast brief crowded images with an unbroken wide shot, then place the closing thought above the horizon.",
+    "space": {
+      "from": 80.581,
+      "to": 85.294,
+      "start": "Lone figure facing an island across the sea",
+      "end": "White line over the same shore",
+      "check": "Does the final thought remain readable without obscuring the figure?"
+    },
+    "transfer": {
+      "intent": "Give a brand question space to settle",
+      "action": "Contrast brief crowded images with an unbroken wide shot, then place the closing thought above the horizon.",
+      "avoid": "Treating documentary images as evidence of a product outcome.",
+      "check": "Does the final thought remain readable without obscuring the figure?"
+    },
+    "samples": [
+      {
+        "at": 0,
+        "index": 0,
+        "frame": "A small burning structure in darkness"
+      },
+      {
+        "at": 10.01,
+        "index": 240,
+        "frame": "Black frame"
+      },
+      {
+        "at": 31.99,
+        "index": 767,
+        "frame": "Monochrome aisle between rows of equipment"
+      },
+      {
+        "at": 42.668,
+        "index": 1023,
+        "frame": "Bright black and white crowd scene"
+      },
+      {
+        "at": 69.361,
+        "index": 1663,
+        "frame": "Black frame"
+      },
+      {
+        "at": 69.403,
+        "index": 1664,
+        "frame": "Group in diving gear on a deck"
+      },
+      {
+        "at": 80.581,
+        "index": 1932,
+        "frame": "Lone figure facing an island across the sea"
+      },
+      {
+        "at": 83,
+        "index": 1990,
+        "frame": "A centered sentence above the figure on the shore"
+      },
+      {
+        "at": 85.294,
+        "index": 2045,
+        "frame": "White line over the same shore"
+      }
+    ]
+  },
+  {
+    "id": "r7b_EsFgeyM",
+    "title": "Making New York City miniature with Claude",
+    "source": "Anthropic",
+    "channel": "Claude",
+    "page": "https://www.youtube.com/channel/UCV03SRZXJEz-hchIAogeJOg",
+    "seconds": 79.916667,
+    "tag": "Miniatures and the maker",
+    "coverage": {
+      "width": 640,
+      "height": 480,
+      "rate": "24/1",
+      "frames": 1918,
+      "overview": 20,
+      "adjacent": [
+        1317,
+        1318
+      ],
+      "audio": "not reviewed",
+      "intervalSeconds": 1
+    },
+    "visual": "0s A weathered storefront fills the image. 8.42s Tiny mailbox on a work surface. 29.42s Phone with front and side measurements of a mailbox. 63.04s Maker at a wall covered with overlapping graphics.",
+    "adapt": "Open on a convincing detail. Introduce a hand for scale and connect one measured drawing to the object being made.",
+    "space": {
+      "from": 8.417,
+      "to": 29.417,
+      "start": "Tiny mailbox on a work surface",
+      "end": "Phone with front and side measurements of a mailbox",
+      "check": "Can viewers tell which part was planned on screen and which was made by hand?"
+    },
+    "transfer": {
+      "intent": "Reveal scale through craft",
+      "action": "Open on a convincing detail. Introduce a hand for scale and connect one measured drawing to the object being made.",
+      "avoid": "Giving software credit for the craftsperson's physical work.",
+      "check": "Can viewers tell which part was planned on screen and which was made by hand?"
+    },
+    "samples": [
+      {
+        "at": 0,
+        "index": 0,
+        "frame": "A weathered storefront fills the image"
+      },
+      {
+        "at": 8.417,
+        "index": 202,
+        "frame": "Tiny mailbox on a work surface"
+      },
+      {
+        "at": 29.417,
+        "index": 706,
+        "frame": "Phone with front and side measurements of a mailbox"
+      },
+      {
+        "at": 41,
+        "index": 984,
+        "frame": "Small storefront on the workbench in front of the maker"
+      },
+      {
+        "at": 54.875,
+        "index": 1317,
+        "frame": "Maker looking down at a tool"
+      },
+      {
+        "at": 54.917,
+        "index": 1318,
+        "frame": "Bright close view of the tabletop"
+      },
+      {
+        "at": 63.042,
+        "index": 1513,
+        "frame": "Maker at a wall covered with overlapping graphics"
+      }
+    ]
+  },
+  {
+    "id": "8--srKGAaMQ",
+    "title": "Photographing the stars with Claude",
+    "source": "Anthropic",
+    "channel": "Claude",
+    "page": "https://www.youtube.com/channel/UCV03SRZXJEz-hchIAogeJOg",
+    "seconds": 78.958333,
+    "tag": "A planned photograph in the field",
+    "coverage": {
+      "width": 640,
+      "height": 480,
+      "rate": "24/1",
+      "frames": 1895,
+      "overview": 20,
+      "adjacent": [
+        453,
+        454
+      ],
+      "audio": "not reviewed",
+      "intervalSeconds": 1
+    },
+    "visual": "8.29s Night silhouette and a plotted arc. 24.92s Curved guide over a sunlit mountain view. 33.21s Phone in a hand outdoors. 49.83s Vertical band of stars above a rocky valley.",
+    "adapt": "Use a landscape feature as a registration point for a projected path. Clear the overlay for the finished image.",
+    "space": {
+      "from": 24.917,
+      "to": 49.833,
+      "start": "Curved guide over a sunlit mountain view",
+      "end": "Vertical band of stars above a rocky valley",
+      "check": "Can the audience relate the planning view to the final sky?"
+    },
+    "transfer": {
+      "intent": "Connect field planning to the photograph",
+      "action": "Use a landscape feature as a registration point for a projected path. Clear the overlay for the finished image.",
+      "avoid": "Covering the payoff with the same planning diagram.",
+      "check": "Can the audience relate the planning view to the final sky?"
+    },
+    "samples": [
+      {
+        "at": 8.292,
+        "index": 199,
+        "frame": "Night silhouette and a plotted arc"
+      },
+      {
+        "at": 18.875,
+        "index": 453,
+        "frame": "Dark rear interior of a vehicle"
+      },
+      {
+        "at": 18.917,
+        "index": 454,
+        "frame": "Streaked pale surface"
+      },
+      {
+        "at": 24.917,
+        "index": 598,
+        "frame": "Curved guide over a sunlit mountain view"
+      },
+      {
+        "at": 33.208,
+        "index": 797,
+        "frame": "Phone in a hand outdoors"
+      },
+      {
+        "at": 49.833,
+        "index": 1196,
+        "frame": "Vertical band of stars above a rocky valley"
+      },
+      {
+        "at": 76,
+        "index": 1824,
+        "frame": "Image adjustment curve and histogram over a night landscape"
+      }
+    ]
+  },
+  {
+    "id": "m7TJqx8CYG8",
+    "title": "Artifacts in Claude Code: share your work as it happens",
+    "source": "Anthropic",
+    "channel": "Claude",
+    "page": "https://www.youtube.com/channel/UCV03SRZXJEz-hchIAogeJOg",
+    "seconds": 60,
+    "tag": "Desktop artifact to mobile recipient",
+    "coverage": {
+      "width": 854,
+      "height": 480,
+      "rate": "24/1",
+      "frames": 1440,
+      "overview": 20,
+      "adjacent": [
+        705,
+        706
+      ],
+      "audio": "not reviewed",
+      "intervalSeconds": 1
+    },
+    "visual": "3.17s Terminal with an orange pixel figure. 25.25s Two phone previews and a chart in a desktop browser. 28.42s Share menu with a copy link control. 41.04s The same paired phone previews on a narrow screen.",
+    "adapt": "Choose an unmistakable detail inside the report. Follow the link to a notification and reopen that detail at phone scale.",
+    "space": {
+      "from": 25.25,
+      "to": 41.042,
+      "start": "Two phone previews and a chart in a desktop browser",
+      "end": "The same paired phone previews on a narrow screen",
+      "check": "Can the recipient recognize the same report on the phone?"
+    },
+    "transfer": {
+      "intent": "Prove that shared work reaches a second person",
+      "action": "Choose an unmistakable detail inside the report. Follow the link to a notification and reopen that detail at phone scale.",
+      "avoid": "Stopping at a copied confirmation when delivery is the claim.",
+      "check": "Can the recipient recognize the same report on the phone?"
+    },
+    "samples": [
+      {
+        "at": 3.167,
+        "index": 76,
+        "frame": "Terminal with an orange pixel figure"
+      },
+      {
+        "at": 25.25,
+        "index": 606,
+        "frame": "Two phone previews and a chart in a desktop browser"
+      },
+      {
+        "at": 28.417,
+        "index": 682,
+        "frame": "Share menu with a copy link control"
+      },
+      {
+        "at": 29.375,
+        "index": 705,
+        "frame": "Top of browser with report"
+      },
+      {
+        "at": 29.417,
+        "index": 706,
+        "frame": "A small recipient field above the browser edge"
+      },
+      {
+        "at": 33,
+        "index": 792,
+        "frame": "Pointer on the send icon of a dark recipient card"
+      },
+      {
+        "at": 37,
+        "index": 888,
+        "frame": "Notification on a phone lock screen"
+      },
+      {
+        "at": 40,
+        "index": 960,
+        "frame": "Report title on the phone above two previews"
+      },
+      {
+        "at": 41.042,
+        "index": 985,
+        "frame": "The same paired phone previews on a narrow screen"
+      }
+    ]
+  },
+  {
+    "id": "JDsFHmq9hlA",
+    "title": "What we make of this moment, will make this moment.",
+    "source": "Anthropic",
+    "channel": "Anthropic",
+    "page": "https://www.youtube.com/channel/UCrDwWp7EBBv4NwvScIpBDOA",
+    "seconds": 72,
+    "tag": "Questions to a corporate signature",
+    "coverage": {
+      "width": 854,
+      "height": 480,
+      "rate": "25/1",
+      "frames": 1800,
+      "overview": 20,
+      "adjacent": [
+        393,
+        394
+      ],
+      "audio": "not reviewed",
+      "intervalSeconds": 1
+    },
+    "visual": "3.8s Black corporate wordmark on cream. 11.36s Road disappearing toward the horizon. 41.68s Small centered characters on a colored circular structure. 60.6s One dark sentence on the pale field.",
+    "adapt": "Carry a consistent text axis across changing scenes, then remove imagery and give the closing line the whole frame.",
+    "space": {
+      "from": 3.8,
+      "to": 60.6,
+      "start": "Black corporate wordmark on cream",
+      "end": "One dark sentence on the pale field",
+      "check": "Can viewers separate the questions from the final commitment?"
+    },
+    "transfer": {
+      "intent": "Move from many questions to one institutional statement",
+      "action": "Carry a consistent text axis across changing scenes, then remove imagery and give the closing line the whole frame.",
+      "avoid": "Treating a brand aspiration as a verified performance claim.",
+      "check": "Can viewers separate the questions from the final commitment?"
+    },
+    "samples": [
+      {
+        "at": 3.8,
+        "index": 95,
+        "frame": "Black corporate wordmark on cream"
+      },
+      {
+        "at": 11.36,
+        "index": 284,
+        "frame": "Road disappearing toward the horizon"
+      },
+      {
+        "at": 15.72,
+        "index": 393,
+        "frame": "Fingertip on a dotted field"
+      },
+      {
+        "at": 15.76,
+        "index": 394,
+        "frame": "Eye close-up with white words"
+      },
+      {
+        "at": 41.68,
+        "index": 1042,
+        "frame": "Small centered characters on a colored circular structure"
+      },
+      {
+        "at": 60.6,
+        "index": 1515,
+        "frame": "One dark sentence on the pale field"
+      },
+      {
+        "at": 66,
+        "index": 1650,
+        "frame": "Two centered lines on cream before the corporate mark"
+      }
+    ]
+  },
+  {
+    "id": "dPn3GBI8lII",
+    "title": "Introducing Claude Opus 4.6",
+    "source": "Anthropic",
+    "channel": "Anthropic",
+    "page": "https://www.youtube.com/channel/UCrDwWp7EBBv4NwvScIpBDOA",
+    "seconds": 39.416667,
+    "tag": "Examples recede for a version change",
+    "coverage": {
+      "width": 854,
+      "height": 480,
+      "rate": "24/1",
+      "frames": 946,
+      "overview": 20,
+      "adjacent": [
+        98,
+        99
+      ],
+      "audio": "not reviewed",
+      "intervalSeconds": 1
+    },
+    "visual": "0s Oversized cropped headlines. 14.5s A small text card above a rover on Mars. 22.79s Examples overlapping in a small central cluster. 26.96s New version name centered alone.",
+    "adapt": "Accumulate distinct examples, compress them to a common footprint and reserve that area for the version change.",
+    "space": {
+      "from": 22.792,
+      "to": 26.958,
+      "start": "Examples overlapping in a small central cluster",
+      "end": "New version name centered alone",
+      "check": "Is the point where the new version is introduced unambiguous?"
+    },
+    "transfer": {
+      "intent": "Turn a crowded history into a release announcement",
+      "action": "Accumulate distinct examples, compress them to a common footprint and reserve that area for the version change.",
+      "avoid": "Attributing results from the previous release to the next one.",
+      "check": "Is the point where the new version is introduced unambiguous?"
+    },
+    "samples": [
+      {
+        "at": 0,
+        "index": 0,
+        "frame": "Oversized cropped headlines"
+      },
+      {
+        "at": 4.083,
+        "index": 98,
+        "frame": "Cropped black headline on white"
+      },
+      {
+        "at": 4.125,
+        "index": 99,
+        "frame": "Person before a wall with outlined shapes"
+      },
+      {
+        "at": 14.5,
+        "index": 348,
+        "frame": "A small text card above a rover on Mars"
+      },
+      {
+        "at": 22.792,
+        "index": 547,
+        "frame": "Examples overlapping in a small central cluster"
+      },
+      {
+        "at": 24,
+        "index": 576,
+        "frame": "The previous model number stands alone on white"
+      },
+      {
+        "at": 26.958,
+        "index": 647,
+        "frame": "New version name centered alone"
+      }
+    ]
+  },
+  {
+    "id": "bluAmTHoEow",
+    "title": "Your tools are now interactive in Claude",
+    "source": "Anthropic",
+    "channel": "Anthropic",
+    "page": "https://www.youtube.com/channel/UCrDwWp7EBBv4NwvScIpBDOA",
+    "seconds": 53.875,
+    "tag": "Rollout plan across interactive tools",
+    "coverage": {
+      "width": 854,
+      "height": 480,
+      "rate": "24/1",
+      "frames": 1293,
+      "overview": 20,
+      "adjacent": [
+        1013,
+        1014
+      ],
+      "audio": "not reviewed",
+      "intervalSeconds": 1
+    },
+    "visual": "8.5s Pointer at the send control below a rollout prompt. 14.17s Colored branches of a flowchart. 25.5s Line chart with a marked deployment. 34s Rollout tasks in a checklist.",
+    "adapt": "Trace one rollout threshold from the request to a chart, a task and a draft. Leave the draft visibly editable.",
+    "space": {
+      "from": 14.167,
+      "to": 34,
+      "start": "Colored branches of a flowchart",
+      "end": "Rollout tasks in a checklist",
+      "check": "Can the viewer tell which step needs approval?"
+    },
+    "transfer": {
+      "intent": "Tie embedded tools to successive decisions",
+      "action": "Trace one rollout threshold from the request to a chart, a task and a draft. Leave the draft visibly editable.",
+      "avoid": "Equating a generated draft with a sent update.",
+      "check": "Can the viewer tell which step needs approval?"
+    },
+    "samples": [
+      {
+        "at": 8.5,
+        "index": 204,
+        "frame": "Pointer at the send control below a rollout prompt"
+      },
+      {
+        "at": 14.167,
+        "index": 340,
+        "frame": "Colored branches of a flowchart"
+      },
+      {
+        "at": 25.5,
+        "index": 612,
+        "frame": "Line chart with a marked deployment"
+      },
+      {
+        "at": 34,
+        "index": 816,
+        "frame": "Rollout tasks in a checklist"
+      },
+      {
+        "at": 40,
+        "index": 960,
+        "frame": "A blue selection highlights part of the update draft"
+      },
+      {
+        "at": 42.208,
+        "index": 1013,
+        "frame": "Close view of an update draft"
+      },
+      {
+        "at": 42.25,
+        "index": 1014,
+        "frame": "Tighter crop of the draft with rollout percentages"
+      }
+    ]
+  },
+  {
+    "id": "UAmKyyZ-b9E",
+    "title": "Introducing Cowork: Claude Code for the rest of your work",
+    "source": "Anthropic",
+    "channel": "Anthropic",
+    "page": "https://www.youtube.com/channel/UCrDwWp7EBBv4NwvScIpBDOA",
+    "seconds": 68.583333,
+    "tag": "A second request during a task",
+    "coverage": {
+      "width": 854,
+      "height": 480,
+      "rate": "24/1",
+      "frames": 1646,
+      "overview": 20,
+      "adjacent": [
+        1376,
+        1377
+      ],
+      "audio": "not reviewed",
+      "intervalSeconds": 1
+    },
+    "visual": "18.04s Meeting transcript folder under a prompt. 32.46s Compact progress panel. 43.29s Calendar and deck requests above a reply. 54.13s Standup deck between two side columns.",
+    "adapt": "Interrupt the progress view with a new request. Account for both the original and added work at the end.",
+    "space": {
+      "from": 32.458,
+      "to": 54.125,
+      "start": "Compact progress panel",
+      "end": "Standup deck between two side columns",
+      "check": "Can a viewer point to an output for each instruction?"
+    },
+    "transfer": {
+      "intent": "Show that later instructions can extend a job",
+      "action": "Interrupt the progress view with a new request. Account for both the original and added work at the end.",
+      "avoid": "Letting the extra task erase the first promise.",
+      "check": "Can a viewer point to an output for each instruction?"
+    },
+    "samples": [
+      {
+        "at": 18.042,
+        "index": 433,
+        "frame": "Meeting transcript folder under a prompt"
+      },
+      {
+        "at": 32.458,
+        "index": 779,
+        "frame": "Compact progress panel"
+      },
+      {
+        "at": 43.292,
+        "index": 1039,
+        "frame": "Calendar and deck requests above a reply"
+      },
+      {
+        "at": 52,
+        "index": 1248,
+        "frame": "The output list includes meeting summaries, action items and a standup deck"
+      },
+      {
+        "at": 54.125,
+        "index": 1299,
+        "frame": "Standup deck between two side columns"
+      },
+      {
+        "at": 57.333,
+        "index": 1376,
+        "frame": "Presentation with three colored number tiles"
+      },
+      {
+        "at": 57.375,
+        "index": 1377,
+        "frame": "Large empty reply field alongside a sliver of the deck"
+      }
+    ]
+  },
+  {
+    "id": "XpXImenrSPI",
+    "title": "Claude Code in Slack",
+    "source": "Anthropic",
+    "channel": "Anthropic",
+    "page": "https://www.youtube.com/channel/UCrDwWp7EBBv4NwvScIpBDOA",
+    "seconds": 41.033333,
+    "tag": "Slack thread to code and back",
+    "coverage": {
+      "width": 854,
+      "height": 480,
+      "rate": "30/1",
+      "frames": 1231,
+      "overview": 20,
+      "adjacent": [
+        1010,
+        1011
+      ],
+      "audio": "not reviewed",
+      "intervalSeconds": 1
+    },
+    "visual": "6.47s Slack channel beside an empty thread. 17.27s A single status message isolated on beige. 25.9s Two green code excerpts. 32.37s The thread with a response and a small green control.",
+    "adapt": "Start in the request thread, show a specific changed section and return to the exact thread with a review control.",
+    "space": {
+      "from": 25.9,
+      "to": 32.367,
+      "start": "Two green code excerpts",
+      "end": "The thread with a response and a small green control",
+      "check": "Can the requester tell where to review the work?"
+    },
+    "transfer": {
+      "intent": "Close a technical detour in the original conversation",
+      "action": "Start in the request thread, show a specific changed section and return to the exact thread with a review control.",
+      "avoid": "Ending in the implementation view before the requester sees the result.",
+      "check": "Can the requester tell where to review the work?"
+    },
+    "samples": [
+      {
+        "at": 6.467,
+        "index": 194,
+        "frame": "Slack channel beside an empty thread"
+      },
+      {
+        "at": 14,
+        "index": 420,
+        "frame": "A reply with an orange icon appears on the right side of the thread"
+      },
+      {
+        "at": 17.267,
+        "index": 518,
+        "frame": "A single status message isolated on beige"
+      },
+      {
+        "at": 25.9,
+        "index": 777,
+        "frame": "Two green code excerpts"
+      },
+      {
+        "at": 32.367,
+        "index": 971,
+        "frame": "The thread with a response and a small green control"
+      },
+      {
+        "at": 33.667,
+        "index": 1010,
+        "frame": "Slack window with pointer on the green control"
+      },
+      {
+        "at": 33.7,
+        "index": 1011,
+        "frame": "Green Open button fills the center"
+      }
+    ]
+  },
+  {
+    "id": "56kq0VTkU4k",
+    "title": "Introducing Claude Opus 4.5",
+    "source": "Anthropic",
+    "channel": "Anthropic",
+    "page": "https://www.youtube.com/channel/UCrDwWp7EBBv4NwvScIpBDOA",
+    "seconds": 49.382667,
+    "tag": "Two interview angles and captions",
+    "coverage": {
+      "width": 854,
+      "height": 480,
+      "rate": "24000/1001",
+      "frames": 1184,
+      "overview": 20,
+      "adjacent": [
+        1087,
+        1088
+      ],
+      "audio": "not reviewed",
+      "intervalSeconds": 1
+    },
+    "visual": "2.59s Frontal view with a lower third and top caption. 7.8s Side angle with a lower caption against shelves. 18.18s Frontal view with hands at the table. 33.74s Close side view with a bottom caption.",
+    "adapt": "Establish identity in a wide shot and clear the name before moving captions down. Reserve the close angle for a shift of thought.",
+    "space": {
+      "from": 2.586,
+      "to": 7.799,
+      "start": "Frontal view with a lower third and top caption",
+      "end": "Side angle with a lower caption against shelves",
+      "check": "Can viewers read the identity and follow the face across angle changes?"
+    },
+    "transfer": {
+      "intent": "Keep attention on a speaker through a short announcement",
+      "action": "Establish identity in a wide shot and clear the name before moving captions down. Reserve the close angle for a shift of thought.",
+      "avoid": "Covering the speaker identification with subtitles.",
+      "check": "Can viewers read the identity and follow the face across angle changes?"
+    },
+    "samples": [
+      {
+        "at": 2.586,
+        "index": 62,
+        "frame": "Frontal view with a lower third and top caption"
+      },
+      {
+        "at": 7.799,
+        "index": 187,
+        "frame": "Side angle with a lower caption against shelves"
+      },
+      {
+        "at": 18.185,
+        "index": 436,
+        "frame": "Frontal view with hands at the table"
+      },
+      {
+        "at": 33.742,
+        "index": 809,
+        "frame": "Close side view with a bottom caption"
+      },
+      {
+        "at": 44.002,
+        "index": 1055,
+        "frame": "Frontal shot with two caption lines near the table"
+      },
+      {
+        "at": 45.337,
+        "index": 1087,
+        "frame": "Front view of speaker at the table"
+      },
+      {
+        "at": 45.379,
+        "index": 1088,
+        "frame": "Solid orange field"
+      }
+    ]
+  },
+  {
+    "id": "IoqpBKrNaZI",
+    "title": "Agent Skills: Specialized capabilities you can customize",
+    "source": "Anthropic",
+    "channel": "Anthropic",
+    "page": "https://www.youtube.com/channel/UCrDwWp7EBBv4NwvScIpBDOA",
+    "seconds": 69.536133,
+    "tag": "Brand rules applied across outputs",
+    "coverage": {
+      "width": 854,
+      "height": 480,
+      "rate": "30000/1001",
+      "frames": 2084,
+      "overview": 20,
+      "adjacent": [
+        1833,
+        1834
+      ],
+      "audio": "not reviewed",
+      "intervalSeconds": 1
+    },
+    "visual": "7.31s Archive icon beside the settings panel. 21.95s Highlighted line about checking brand guidelines. 36.57s Dark teal deck with a gold title. 62.2s A collection of small skill cards.",
+    "adapt": "Name the supplied rule once, point to its use in a deck and compare how it survives a new format.",
+    "space": {
+      "from": 21.955,
+      "to": 59.993,
+      "start": "Highlighted line about checking brand guidelines",
+      "end": "Three poster options aligned side by side",
+      "check": "Which visible detail can be checked against the supplied guideline?"
+    },
+    "transfer": {
+      "intent": "Demonstrate reuse of an uploaded constraint",
+      "action": "Name the supplied rule once, point to its use in a deck and compare how it survives a new format.",
+      "avoid": "Assuming similar colors establish compliance with every rule.",
+      "check": "Which visible detail can be checked against the supplied guideline?"
+    },
+    "samples": [
+      {
+        "at": 7.307,
+        "index": 219,
+        "frame": "Archive icon beside the settings panel"
+      },
+      {
+        "at": 21.955,
+        "index": 658,
+        "frame": "Highlighted line about checking brand guidelines"
+      },
+      {
+        "at": 36.57,
+        "index": 1096,
+        "frame": "Dark teal deck with a gold title"
+      },
+      {
+        "at": 37.004,
+        "index": 1109,
+        "frame": "Light slide with red accents in the same deck editor"
+      },
+      {
+        "at": 58.992,
+        "index": 1768,
+        "frame": "Poster in front of the desktop"
+      },
+      {
+        "at": 59.993,
+        "index": 1798,
+        "frame": "Three poster options aligned side by side"
+      },
+      {
+        "at": 61.161,
+        "index": 1833,
+        "frame": "Three different poster designs side by side"
+      },
+      {
+        "at": 61.194,
+        "index": 1834,
+        "frame": "Plain beige field"
+      },
+      {
+        "at": 62.195,
+        "index": 1864,
+        "frame": "A collection of small skill cards"
+      }
+    ]
+  },
+  {
+    "id": "MIzq6LCMTtA",
+    "title": "Introducing Claude for Education",
+    "source": "Anthropic",
+    "channel": "Anthropic",
+    "page": "https://www.youtube.com/channel/UCrDwWp7EBBv4NwvScIpBDOA",
+    "seconds": 34,
+    "tag": "Study project expands with its content",
+    "coverage": {
+      "width": 640,
+      "height": 360,
+      "rate": "30/1",
+      "frames": 1020,
+      "overview": 20,
+      "adjacent": [
+        893,
+        894
+      ],
+      "audio": "not reviewed",
+      "intervalSeconds": 1
+    },
+    "visual": "0s Small project tile centered on beige. 12.5s Three reference files inside a setup panel. 19.67s Cursor on the study guide option. 30.4s Conversation and study guide in adjacent panes.",
+    "adapt": "Begin with one entry tile, widen for the sources and open a reading pane only when the result arrives.",
+    "space": {
+      "from": 12.5,
+      "to": 30.4,
+      "start": "Three reference files inside a setup panel",
+      "end": "Conversation and study guide in adjacent panes",
+      "check": "Can viewers locate the source files and then read the result?"
+    },
+    "transfer": {
+      "intent": "Give a growing task the space it needs",
+      "action": "Begin with one entry tile, widen for the sources and open a reading pane only when the result arrives.",
+      "avoid": "Starting with a full empty editor and tiny controls.",
+      "check": "Can viewers locate the source files and then read the result?"
+    },
+    "samples": [
+      {
+        "at": 0,
+        "index": 0,
+        "frame": "Small project tile centered on beige"
+      },
+      {
+        "at": 12.5,
+        "index": 375,
+        "frame": "Three reference files inside a setup panel"
+      },
+      {
+        "at": 19.667,
+        "index": 590,
+        "frame": "Cursor on the study guide option"
+      },
+      {
+        "at": 29.767,
+        "index": 893,
+        "frame": "Two panes with text extending toward the bottom"
+      },
+      {
+        "at": 29.8,
+        "index": 894,
+        "frame": "Same panes shifted slightly upward"
+      },
+      {
+        "at": 30.4,
+        "index": 912,
+        "frame": "Conversation and study guide in adjacent panes"
+      },
+      {
+        "at": 33,
+        "index": 990,
+        "frame": "The small project tile returns to the middle of the beige field"
+      }
+    ]
+  },
+  {
+    "id": "WJaqoK1PPu0",
+    "title": "Introducing the Claude iOS app",
+    "source": "Anthropic",
+    "channel": "Anthropic",
+    "page": "https://www.youtube.com/channel/UCrDwWp7EBBv4NwvScIpBDOA",
+    "seconds": 15.04,
+    "tag": "Overhead desks across professions",
+    "coverage": {
+      "width": 640,
+      "height": 360,
+      "rate": "25/1",
+      "frames": 376,
+      "overview": 20,
+      "adjacent": [
+        335,
+        336
+      ],
+      "audio": "not reviewed",
+      "intervalSeconds": 1
+    },
+    "visual": "0s Phone held above a drawing. 3.16s Overhead desk with a green lamp and papers. 7.12s Overhead lab bench with phone and microscope. 13.44s Wordmark with store badge.",
+    "adapt": "Keep a consistent overhead angle, leave the device easy to find and vary one occupational prop at a time.",
+    "space": {
+      "from": 3.16,
+      "to": 7.12,
+      "start": "Overhead desk with a green lamp and papers",
+      "end": "Overhead lab bench with phone and microscope",
+      "check": "Can viewers recognize the product before the store badge appears?"
+    },
+    "transfer": {
+      "intent": "Show range in a short mobile launch",
+      "action": "Keep a consistent overhead angle, leave the device easy to find and vary one occupational prop at a time.",
+      "avoid": "Letting the sequence turn into a guessing game about props.",
+      "check": "Can viewers recognize the product before the store badge appears?"
+    },
+    "samples": [
+      {
+        "at": 0,
+        "index": 0,
+        "frame": "Phone held above a drawing"
+      },
+      {
+        "at": 3.16,
+        "index": 79,
+        "frame": "Overhead desk with a green lamp and papers"
+      },
+      {
+        "at": 7.12,
+        "index": 178,
+        "frame": "Overhead lab bench with phone and microscope"
+      },
+      {
+        "at": 8,
+        "index": 200,
+        "frame": "The overhead view now frames drums and cymbals around a phone"
+      },
+      {
+        "at": 13.4,
+        "index": 335,
+        "frame": "Overhead drawing table and phone"
+      },
+      {
+        "at": 13.44,
+        "index": 336,
+        "frame": "Wordmark with store badge"
+      }
+    ]
+  }
+]

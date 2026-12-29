@@ -1,3 +1,6 @@
+// Pixel center cx/cy, positive focal length f in pixels. Increase f to tighten framing, then recheck edges.
+// Angles are radians. near=1 clips depths in scene units. Use lookAt for a moving subject.
+// Increase orbit radius to show more context. Avoid elevation near ±π/2 and never draw a null projection.
 export function camera({cx,cy,f,x=0,y=0,z=0,yaw=0,pitch=0,near=1}){
   if(![cx,cy,f,x,y,z,yaw,pitch,near].every(Number.isFinite)||near<=0||f<=0)throw Error('Invalid camera')
   const c=Math.cos(yaw),s=Math.sin(yaw),a=Math.cos(pitch),b=Math.sin(pitch)

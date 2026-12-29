@@ -5,7 +5,10 @@ on:
     paths:
       - "site/**"
       - "skills/texere/references/openai.json"
+      - "skills/texere/references/anthropic.json"
+      - "skills/texere/references/catalog.mjs"
       - "skills/texere/assets/logo.svg"
+      - "examples/follow-the-moon/**"
       - "examples/night-crossing/**"
       - "examples/hear-every-layer/**"
       - ".github/workflows/pages.yml"
@@ -25,7 +28,7 @@ jobs:
       - uses: actions/checkout@v7
       - uses: actions/setup-node@v7
         with:
-          node-version: 24
+          node-version: 24.22.3
           cache: npm
           cache-dependency-path: site/package-lock.json
       - run: npm ci --prefix site

@@ -1,3 +1,6 @@
+// Use equally sized full-frame inputs. seek(t) moves the wipe left to right over t=0..1.
+// In the shader .035 sets horizontal displacement in UV units, .12 sets band width. Lower displacement
+// for small details. Switch to matte for bordered UI. Dispose the shader, keep input textures caller-owned.
 // Pass the project's THREE namespace and two sRGB image textures.
 export function glass(THREE,from,to){
   const uniforms={a:{value:from},b:{value:to},phase:{value:0}}

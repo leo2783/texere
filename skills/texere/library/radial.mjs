@@ -1,3 +1,5 @@
+// Center and radius are pixels. Increase lobes (3..64) for finer ridges or layers (2..128) for denser lines.
+// spin is radians. Set depth=0 to keep the projection frontal, 1 for full tilt. Check the outermost path.
 import {orbit} from './camera.mjs'
 const turn=2*Math.PI
 const ease=x=>{x=Math.max(0,Math.min(1,x));return x*x*(3-2*x)}

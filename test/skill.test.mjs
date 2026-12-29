@@ -1,4 +1,5 @@
 import test from 'node:test'
+import {cases} from '../skills/texere/references/catalog.mjs'
 import assert from 'node:assert/strict'
 import {mkdtempSync,readFileSync,writeFileSync,rmSync} from 'node:fs'
 import {join} from 'node:path'
@@ -115,11 +116,13 @@ test('安裝副本生成可離線使用的企劃並保護既有檔案',t=>{
       assert.ok(data.toString().toLowerCase().includes(config.match(/brand_color: "(#[a-f0-9]{6})"/i)[1].toLowerCase()))
     }
   }
-  const cases=JSON.parse(readFileSync(join(path,'references/openai.json')))
+  const cases=['openai','anthropic'].flatMap(name=>JSON.parse(readFileSync(join(path,'references',name+'.json'))))
   const lookup=spawnSync(process.execPath,[join(path,'scripts/audit.mjs'),'--reference',cases[0].id],{encoding:'utf8'})
   assert.equal(lookup.status,0,lookup.stderr)
   assert.deepEqual(JSON.parse(lookup.stdout).transfer,cases[0].transfer)
-  assert.ok(cases.length>=26)
+  assert.ok(cases.length>=57)
+  const found=spawnSync(process.execPath,[join(path,'scripts/audit.mjs'),'--find','Anthropic','Meetings'],{encoding:'utf8'})
+  assert.ok(JSON.parse(found.stdout).some(c=>c.id==='YUYeHMsqbmY'))
   assert.equal(new Set(cases.map(x=>x.id)).size,cases.length)
   assert.equal(cases.filter(x=>x.audio).length,2)
   const html=join(root,'a.html'),json=join(root,'data.json')
@@ -127,6 +130,7 @@ test('安裝副本生成可離線使用的企劃並保護既有檔案',t=>{
   assert.equal(run(join(path,'scripts/board.mjs'),html,json),0)
   const s=readFileSync(html,'utf8')
   assert.equal(s.match(/<script>/g).length,1)
+  for(const c of cases)assert.ok(s.includes(c.id),c.id)
   new Function(s.split('<script>')[1].split('</script>')[0])
   assert.equal(run('bin/texere.mjs','board',html),1)
 })
@@ -195,7 +199,6 @@ test('區分缺音試片、刻意無聲與錯誤片長',t=>{
   assert.equal(qc('2','--silent').status,2)
 })
 test('同色案例提供可檢查的起訖，聽感與剪輯分開',()=>{
-  const cases=JSON.parse(readFileSync('skills/texere/references/openai.json'))
   const examples=cases.filter(c=>c.space)
   assert.ok(examples.length>=3)
   for(const {space:s,seconds} of examples){

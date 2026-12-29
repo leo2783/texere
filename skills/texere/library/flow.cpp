@@ -1,3 +1,6 @@
+// Arguments: width height particles frames. Use 640 360 50000 60 for two seconds at 30 fps.
+// More particles increase density and cost. Increase frames with fps to preserve duration.
+// Change the 8 and 5 in the angle expression together for spin. The .72 factor flattens the orbit.
 // Deterministic RGBA vortex overlay. Redirect binary stdout or pipe to FFmpeg.
 #include <cmath>
 #include <algorithm>

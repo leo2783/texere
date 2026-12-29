@@ -2,7 +2,9 @@ import test from 'node:test'
 import assert from 'node:assert/strict'
 import { chromium } from 'playwright-core'
 import { preview } from 'vite'
-import index from '../../skills/texere/references/openai.json' with { type: 'json' }
+import openai from '../../skills/texere/references/openai.json' with { type: 'json' }
+import anthropic from '../../skills/texere/references/anthropic.json' with { type: 'json' }
+const index = [...openai, ...anthropic]
 
 const viewports = [
   [320, 568], [360, 800], [375, 667], [390, 844], [412, 915], [430, 932],
@@ -70,13 +72,13 @@ test('Texere Pages site', async t => {
     }
   })
 
-  await t.test('compares both releases and restores the selected film from the URL', async () => {
+  await t.test('compares all releases and restores the selected film from the URL', async () => {
     await page.setViewportSize({ width: 390, height: 844 })
     await page.goto(base + '?lang=en&film=0.1.0#films')
     const player = page.locator('#films video')
     const selected = page.locator('.film-choices [aria-pressed=true]')
-    for (const [version, title, seconds] of [['0.1.0','Night Crossing',22], ['0.1.1','Hear Every Layer',60]]) {
-      if (seconds === 60) await page.getByRole('button',{name:/0\.1\.1/}).tap()
+    for (const [version, title, seconds] of [['0.1.0','Night Crossing',22], ['0.1.1','Hear Every Layer',60], ['0.2.0','Follow the Moon',60]]) {
+      if (version !== '0.1.0') await page.getByRole('button',{name:version}).tap()
       assert.match(await selected.innerText(),new RegExp(title))
       assert.equal(await player.getAttribute('aria-label'),title)
       assert.equal(new URL(page.url()).searchParams.get('film'),version)
@@ -88,15 +90,16 @@ test('Texere Pages site', async t => {
       },seconds)
     }
     await page.reload()
-    assert.match(await selected.innerText(),/Hear Every Layer/)
+    assert.match(await selected.innerText(),/Follow the Moon/)
     await page.getByRole('button',{name:'中文'}).tap()
     await page.getByRole('group',{name:'比較版本示範影片'}).waitFor()
-    assert.equal(new URL(page.url()).searchParams.get('film'),'0.1.1')
+    assert.equal(new URL(page.url()).searchParams.get('film'),'0.2.0')
   })
 
   await t.test('plays inline and preserves the playhead and language', async () => {
     await page.goto(base + '?lang=en')
     await page.setViewportSize({ width: 390, height: 844 })
+    assert.equal(await page.locator('#films video').getAttribute('aria-label'),'Follow the Moon')
     await page.locator('.play').tap()
     await page.waitForFunction(() => document.querySelector('video').currentTime > 0)
     const video = page.locator('video')
@@ -129,6 +132,7 @@ test('Texere Pages site', async t => {
       await page.goto(base + '?lang=' + lang)
       const picker = page.locator('#reference')
       await picker.waitFor()
+      assert.equal(await picker.locator('optgroup[label="Anthropic"] option').count(), anthropic.length)
       const choices = await picker.locator('option').evaluateAll(nodes => nodes.slice(1).map(n => [n.value, n.text]))
       assert.deepEqual(new Map(choices), new Map(index.map(ref => [ref.id, ref.title])))
       assert.ok((await page.locator('.reference p').innerText()).includes(String(index.length)))
@@ -139,6 +143,18 @@ test('Texere Pages site', async t => {
           ref.url || 'https://www.youtube.com/watch?v=' + ref.id)
       }
     }
+  })
+
+  await t.test('filters case packs independently of the agent', async () => {
+    await page.goto(base + '?lang=en')
+    await page.getByRole('button',{name:'All agents',exact:true}).click()
+    for (const [name,count] of [['Anthropic',30],['OpenAI',27]]) {
+      await page.getByRole('button',{name,exact:true}).click()
+      assert.equal(await page.locator('#reference option').count(),count+1)
+      assert.equal(await page.locator('.setup .install code').textContent(),'npx texere install --agent all --brand '+name.toLowerCase())
+    }
+    await page.getByRole('button',{name:'All cases'}).click()
+    assert.equal(await page.locator('#reference option').count(),index.length+1)
   })
 
   await t.test('drafts are editable and copied with the selected agent and reference', async () => {

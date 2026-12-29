@@ -1,6 +1,6 @@
 # Working files and commands
 
-Use Node.js 20+. Commands below start in the skill directory. Use absolute project paths and fresh output paths. Create only the files the task needs.
+Use Node.js 24.22.3+. Commands below start in the skill directory. Use absolute project paths and fresh output paths. Create only the files the task needs.
 
 Use [templates](../library/guide.md) for selective loading, [frame inspection](../evaluation/qa.md) for motion evidence. For structured tool-launch inspection see [story format](story.md). To merge a batch of scan summaries, give each report the case ID followed by a dot and a suffix, omitting the Vimeo prefix. Append the one-line stdout summaries to a project file, then run `node scripts/study.mjs summaries.jsonl > studies.json`. A null scan marks missing measurements. Keep local files out of the installed library.
 

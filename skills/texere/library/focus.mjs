@@ -1,3 +1,5 @@
+// selected is the source index. Pass positions in pixels, scale=1 and [cx,cy] at the desired landing.
+// Lengthen the move for distant items. When alternatives must stay readable use layout instead of dimming.
 export function focus(items,selected,t,[cx,cy]){
   if(!Number.isInteger(selected)||!items[selected])throw Error('Missing selection')
   const u=Math.max(0,Math.min(t,1)),p=u*u*(3-2*u)

@@ -1,6 +1,7 @@
 import test from 'node:test'
+import {cases} from '../skills/texere/references/catalog.mjs'
 import assert from 'node:assert/strict'
-import {readFileSync,rmSync,mkdtempSync,writeFileSync} from 'node:fs'
+import {rmSync,mkdtempSync,writeFileSync} from 'node:fs'
 import {spawnSync} from 'node:child_process'
 import {tmpdir} from 'node:os'
 import {join} from 'node:path'
@@ -13,7 +14,6 @@ const plan=()=>({reference:id,study:{id,mode:'viewed',from:7,to:10,observed:'並
 const codes=p=>inspectPlan(p,6).map(i=>i.code)
 
 test('所有案例都有轉用意圖、動作、反例及驗收問題',()=>{
-  const cases=JSON.parse(readFileSync('skills/texere/references/openai.json'))
   for(const c of cases){
     const r=reference(c.id)
     for(const key of ['intent','action','avoid','check'])assert.ok(r.transfer[key]?.trim(),c.id+' '+key)
@@ -32,6 +32,34 @@ test('所有案例都有轉用意圖、動作、反例及驗收問題',()=>{
     }
   }
   assert.throws(()=>reference('unknown'))
+})
+test('Anthropic 案例可由來源和畫面搜尋，時間碼對應實際影格',()=>{
+  const films=findCases('Anthropic')
+  assert.equal(films.length,30)
+  assert.equal(new Set(cases.map(c=>c.id)).size,cases.length)
+  assert.ok(findCases('anthropic horizon').some(c=>c.id==='6a1QSJlsYpU'))
+  assert.deepEqual(findCases('Anthropic meetings').map(c=>c.id),['YUYeHMsqbmY'])
+  for(const {id,source} of films){
+    assert.equal(source,'Anthropic')
+    const {coverage,seconds,samples,comparison,channel,audio}=reference(id)
+    assert.ok(['Claude','Anthropic'].includes(channel))
+    const [num,den]=coverage.rate.split('/').map(Number)
+    assert.ok(Math.abs(seconds-coverage.frames*den/num)<.001,id)
+    assert.equal(coverage.audio,'not reviewed')
+    assert.equal(audio,undefined)
+    assert.equal(coverage.adjacent[1]-coverage.adjacent[0],1)
+    for(const i of coverage.adjacent)assert.ok(samples.some(s=>s.index===i),id)
+    for(const s of samples){
+      assert.ok(Number.isInteger(s.index)&&s.index>=0&&s.index<coverage.frames,id)
+      assert.equal(s.at,Number((s.index*den/num).toFixed(3)),id)
+    }
+    assert.equal(samples.find(s=>s.at===comparison.from)?.frame,comparison.start,id)
+    assert.equal(samples.find(s=>s.at===comparison.to)?.frame,comparison.end,id)
+  }
+  const p=plan()
+  p.reference='YUYeHMsqbmY'
+  p.study={mode:'index',target:p.study.target}
+  assert.deepEqual(codes(p),[])
 })
 test('離線可區分同名產品的主片、功能示範及講者版',()=>{
   const ids=q=>findCases(q).map(c=>c.id)

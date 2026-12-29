@@ -1,3 +1,6 @@
+// width/height are logical pixels. origin is normalized. count 3..120 controls columns, slats or sides.
+// angle is radians. Larger softness (0,1] overlaps entrances more. Keep seed fixed during scrubbing.
+// Use dots for distributed reveals, slats for direction, aperture for one center. Check shared edges.
 // Two live scenes with an animated, deterministic incoming mask.
 const smooth=x=>x*x*(3-2*x)
 export function matte(ctx,t,from,to,{width=ctx.canvas.width,height=ctx.canvas.height,

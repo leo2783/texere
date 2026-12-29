@@ -14,10 +14,14 @@ import poster from './daylight.webp'
 import layers from '../../examples/hear-every-layer/film.mp4'
 import layersPoster from '../../examples/hear-every-layer/poster.jpg'
 
+import moon from '../../examples/follow-the-moon/film.mp4'
+import moonPoster from '../../examples/follow-the-moon/poster.jpg'
+
 const repo = 'https://github.com/leo2783/texere'
 const films = [
   { version: '0.1.0', title: 'Night Crossing', duration: '0:22', src: film, poster, folder: 'night-crossing' },
   { version: '0.1.1', title: 'Hear Every Layer', duration: '1:00', src: layers, poster: layersPoster, folder: 'hear-every-layer' },
+  { version: '0.2.0', title: 'Follow the Moon', duration: '1:00', src: moon, poster: moonPoster, folder: 'follow-the-moon' },
 ]
 
 const labels = {
@@ -33,7 +37,7 @@ const labels = {
     flow: '交付內容', install: '安裝與使用',
     lang: 'zh-Hant', title: '產品宣傳片製作 Skill', docs: '使用說明', guide: '/blob/main/README.zh-TW.md#快速開始',
     heading: <>用 Agent 製作<br/><em>產品宣傳片</em></>,
-    description: 'Texere 是 Agent 的製作影片 Skill。提供專案、截圖或錄影，就能規劃分鏡、剪輯和審片',
+    description: '把專案、截圖或錄影交給 Codex 或 Claude Code。Texere 引導 Agent 規劃分鏡、剪輯影片，並依照時間註記修改。',
     copy: '複製安裝指令', copied: '已複製', select: '請手動複製',
     compare: '比較版本示範影片', play: title => '播放《' + title + '》', error: '在 GitHub 開啟影片',
   },

@@ -2,7 +2,7 @@
 
 ## Set up a checkout
 
-Use Node.js 20 or newer and npm. Install Chrome for browser tests and put
+Use Node.js 24.22.3 or newer and npm. Install Chrome for browser tests and put
 FFmpeg and FFprobe on PATH for media checks. Frame analysis tests also need
 Python 3.10+ with NumPy and opencv-python-headless. Set `TEXERE_PYTHON` to
 select a Python interpreter. For full motion coverage set `BLENDER` and `CXX`
@@ -14,6 +14,12 @@ npm ci
 npm test
 ```
 
+Run `npm run motion:preview` with the tools above to rebuild the offline
+gallery in `dist/motion-lab/index.html`. It includes a six-second timing
+comparison, a still for the Blender studio and clips for the other modules.
+Use `node test/motion-gallery.mjs --reuse` for gallery-only edits after a
+full build. Keep previews and tests out of the installed skill.
+
 Check `git status --short --branch` before starting. Branch from an up-to-date
 base and name the branch for its purpose, for example `feature/clip-comparison`
 or `fix/review-seeking`. Keep a change, its tests and documentation on the
@@ -24,7 +30,7 @@ same branch. Open a pull request against the intended base.
 | Area | Location | Check |
 | --- | --- | --- |
 | Skill workflow | [SKILL.md](skills/texere/SKILL.md) and linked modules | Keep routing concise and verify every relative link |
-| Reference studies | [Reference index](skills/texere/references/openai.json) | Preserve source IDs, timestamps and distinctions between observation and editing advice |
+| Reference studies | [Research workflow](skills/texere/references/research.md) and [catalog](skills/texere/references/catalog.mjs) | Preserve source IDs, timestamps and distinctions between observation and editing advice |
 | Offline pages | [Templates](skills/texere/assets) and [scripts](skills/texere/scripts) | Try first load, selection, export, reload and timed feedback at desktop and mobile widths |
 | Installation | [CLI](bin/texere.mjs) and [package manifest](package.json) | Install the packed artifact into a fresh directory and verify existing destinations are protected |
 | Examples | [Examples](examples/README.md) | Keep working inputs and intentional outputs together. Exclude scratch renders and private data |
@@ -48,18 +54,17 @@ to the complete export. For packaging changes run
 
 ```sh
 npm run pack:local
-npx --yes --package=./dist/texere-0.1.1.tgz texere install .test-install
-npm publish ./dist/texere-0.1.1.tgz --dry-run
+npx --yes --package=./dist/texere-0.2.0.tgz texere install .test-install
+npm publish ./dist/texere-0.2.0.tgz --dry-run
 ```
 
-Use the filename produced by your build and a fresh test directory. Check
-that the archive contains the CLI, Skill, both READMEs and license. Keep
+Use the filename produced by your build and a fresh test directory. Verify the CLI, core and two case archives. Publish the three scoped packages before the CLI. Keep
 examples, tests and local previews outside the package. Public release is a
 separate maintainer action.
 
 ## Preview the website
 
-After the root setup, use Node.js 24 and Chrome to run the site checks.
+After the root setup, use Node.js 24.22.3 and Chrome to run the site checks.
 
 ```sh
 npm ci --prefix site

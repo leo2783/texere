@@ -11,7 +11,7 @@ const labels = {
   zh: {
     start: '安裝與使用',
     install: '在終端機安裝',
-    choose: '選擇 Agent，用 Node.js 20 以上版本執行安裝指令。',
+    choose: '選擇 Agent，用 Node.js 24.22.3 以上版本執行安裝指令。',
     agent: '選擇 Agent',
     task: '選擇任務',
     examples: {
@@ -22,7 +22,7 @@ const labels = {
     message: '編輯給 Agent 的訊息', reset: '還原範例', copy: '複製訊息',
     reference: '參考案例', automatic: '由 Texere 選擇', original: '觀看原片',
     info: n => <>
-      Texere 內建 {n} 個 OpenAI 影片案例。<br/>
+      已選擇 {n} 個影片案例。<br/>
       指定案例後，Agent 會參考它的構圖與節奏，規劃分鏡或找出缺少的鏡頭。
     </>,
     missing: ref => '對照內建案例《' + ref.title + '》，指出哪些鏡頭需要補拍。',
@@ -31,7 +31,7 @@ const labels = {
   en: {
     start: 'Get started',
     install: 'Install in your terminal',
-    choose: 'Choose your agent and run the install command with Node.js 20 or later.',
+    choose: 'Choose your agent and run the install command with Node.js 24.22.3 or later.',
     agent: 'Choose an agent',
     chat: name => 'Ask ' + name,
     guide: 'Open your project, edit the request below and paste it into your agent’s chat.',
@@ -43,7 +43,7 @@ const labels = {
     },
     message: 'Edit your message', reset: 'Reset example', copy: 'Copy message',
     reference: 'Reference', automatic: 'Let Texere choose', original: 'Watch original',
-    info: n => 'Texere includes notes on ' + n + ' OpenAI films. Choose one to guide how your agent frames and paces the storyboard with your own footage.',
+    info: n => 'Your selection includes ' + n + ' films. Choose one to guide how your agent frames and paces the storyboard with your own footage.',
     missing: ref => 'Compare with the built-in study “' + ref.title + '” to identify missing shots.',
     use: ref => 'Use the built-in reference “' + ref.title + '” to adapt framing and pacing to this project’s assets.',
   },
@@ -56,7 +56,7 @@ function Composer({ agent, language, t, task, setTask, reference, setReferenceId
   const draft = drafts[key] ?? original
   const applyReference = task === 'gaps' ? t.missing : t.use
   const extra = reference ? applyReference(reference) : ''
-  const message = [agent.command + ' ' + draft.trim(), extra].filter(Boolean).join('\n')
+  const message = [[agent.command,draft.trim()].filter(Boolean).join(' '), extra].filter(Boolean).join('\n')
 
   return <div className="chat">
     <div className="choices" role="group" aria-label={t.task}>
@@ -66,7 +66,7 @@ function Composer({ agent, language, t, task, setTask, reference, setReferenceId
     <div className="composer">
       <div className="agent-line">
         <Icon><path d="M5 4h14a2 2 0 0 1 2 2v10a2 2 0 0 1-2 2H9l-5 3v-3a2 2 0 0 1-2-2V6a2 2 0 0 1 2-2Z"/></Icon>
-        <code>{agent.command}</code>
+        <code>{agent.command || '$texere / /texere'}</code>
       </div>
       <textarea aria-label={t.message} rows="4" value={draft} placeholder={t.message}
         onChange={e => setDrafts({ ...drafts, [key]: e.target.value })}/>
@@ -85,6 +85,10 @@ function Composer({ agent, language, t, task, setTask, reference, setReferenceId
 
 export function Setup({ language }) {
   const [agent, setAgent] = useState('codex')
+  const [brand,setBrand] = useState('all')
+  const zh = language === 'zh'
+  const visible = references.filter(r => brand === 'all' || (r.source === 'Anthropic' ? 'anthropic' : 'openai') === brand)
+  const bySource = Object.groupBy(visible, ref => ref.source)
   const t = labels[language]
   const [task, setTask] = useState('film')
   const [referenceId, setReferenceId] = useState('')
@@ -99,24 +103,36 @@ export function Setup({ language }) {
         <div className="choices" role="group" aria-label={t.agent}>
           {Object.entries(agents).map(([value, { name }]) =>
             <button key={value} aria-pressed={agent === value} onClick={() => setAgent(value)}>{name}</button>)}
+          <button aria-pressed={agent === 'all'} onClick={() => setAgent('all')}>{zh ? '全部' : 'All agents'}</button>
         </div>
-        <Install command={'npx texere install --agent ' + agent}/>
+        <div className="choices" role="group" aria-label={zh ? '案例庫' : 'Case library'}>
+          <strong>{zh ? '案例庫' : 'Cases'}</strong>
+          {['all','anthropic','openai'].map((value,i) =>
+            <button key={value} aria-pressed={brand === value} onClick={() => {
+              setBrand(value)
+              setReferenceId('')
+            }}>{[zh ? '全部' : 'All cases','Anthropic','OpenAI'][i]}</button>)}
+        </div>
+        <Install command={'npx texere install --agent ' + agent + (brand === 'all' ? '' : ' --brand ' + brand)}/>
         {references.length > 0 &&
           <div className="reference">
             <label htmlFor="reference">{t.reference}</label>
             <div className="reference-picker">
               <select id="reference" value={referenceId} onChange={e => setReferenceId(e.target.value)}>
                 <option value="">{t.automatic}</option>
-                {references.map(({id, title}) => <option key={id} lang="en" value={id}>{title}</option>)}
+                {Object.entries(bySource).map(([source, films]) =>
+                  <optgroup key={source} label={source}>
+                    {films.map(({id, title}) => <option key={id} lang="en" value={id}>{title}</option>)}
+                  </optgroup>)}
               </select>
               <Icon><path d="m6 9 6 6 6-6"/></Icon>
             </div>
             {reference && <a href={reference.url} target="_blank" rel="noreferrer">{t.original}
               <Icon><path d="M5 19 19 5M7 5h12v12"/></Icon></a>}
-            <p>{t.info(references.length)}</p>
+            <p>{t.info(visible.length)}</p>
           </div>}
       </div>
-      <Composer language={language} t={t} agent={agents[agent]} task={task} setTask={setTask}
+      <Composer language={language} t={t} agent={agents[agent] ?? {command:''}} task={task} setTask={setTask}
         reference={reference} setReferenceId={setReferenceId}/>
     </div>
   </section>
