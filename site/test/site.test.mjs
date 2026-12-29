@@ -15,7 +15,7 @@ import anthropic from '../../skills/texere/references/anthropic.json' with { typ
 const index = [...openai, ...anthropic]
 
 const viewports = [
-  [320, 568], [360, 800], [375, 667], [390, 844], [412, 915], [430, 932],
+  [320, 568], [360, 800], [375, 667], [390, 844], [393, 852], [412, 915], [430, 932],
   [640, 800], [641, 800], [768, 1024], [820, 1180], [844, 390], [864, 1100],
   [865, 1100], [915, 412], [1024, 768], [1080, 1920], [1120, 760], [1121, 760],
   [1280, 720], [1366, 768], [1440, 900], [1920, 1080], [2560, 1440], [3840, 2160],
@@ -49,6 +49,13 @@ test('Texere Pages site', async t => {
           const issues = []
           const root = document.documentElement
           if (root.scrollWidth > root.clientWidth) issues.push('page overflow')
+          if (innerWidth <= 640 && document.documentElement.lang === 'zh-Hant') {
+            for (const phrase of document.querySelectorAll('.intro p span')) {
+              if (phrase.clientHeight > parseFloat(getComputedStyle(phrase).lineHeight) + 1) issues.push('split phrase '+phrase.textContent)
+            }
+            const title=document.querySelector('h1')
+            if(title.clientHeight > 2*parseFloat(getComputedStyle(title).lineHeight)+1) issues.push('heading wraps')
+          }
           const select = document.querySelector('#reference')
           const arrow = document.querySelector('.reference-picker svg').getBoundingClientRect()
           const field = select.getBoundingClientRect()
@@ -143,7 +150,7 @@ test('Texere Pages site', async t => {
       assert.equal(await picker.locator('optgroup[label="Anthropic"] option').count(), anthropic.length)
       const choices = await picker.locator('option').evaluateAll(nodes => nodes.slice(1).map(n => [n.value, n.text]))
       assert.deepEqual(new Map(choices), new Map(index.map(ref => [ref.id, ref.title])))
-      assert.ok((await page.locator('.reference p').innerText()).includes(String(index.length)))
+      assert.ok((await page.locator('.install-summary').innerText()).includes(String(index.length)))
       for (const ref of index) {
         await picker.selectOption(ref.id)
         assert.ok((await page.locator('.reference-message').innerText()).includes(ref.title))
@@ -155,15 +162,15 @@ test('Texere Pages site', async t => {
 
   await t.test('filters case packs independently of the agent', async () => {
     await page.goto(base + '?lang=en')
-    await page.getByRole('button',{name:'Custom folder'}).click()
+    await page.getByRole('button',{name:'Other agent'}).click()
     assert.equal(await page.locator('.setup .install code').textContent(),'npx texere install ./skills --brand all')
-    await page.getByRole('button',{name:'All agents',exact:true}).click()
+    await page.getByRole('button',{name:'Both agents',exact:true}).click()
     for (const [name,count] of [['Anthropic',30],['OpenAI',27]]) {
       await page.getByRole('button',{name,exact:true}).click()
       assert.equal(await page.locator('#reference option').count(),count+1)
       assert.equal(await page.locator('.setup .install code').textContent(),'npx texere install --agent all --brand '+name.toLowerCase())
     }
-    await page.getByRole('button',{name:'All cases'}).click()
+    await page.getByRole('button',{name:'Both brands'}).click()
     assert.equal(await page.locator('#reference option').count(),index.length+1)
   })
 

@@ -1,4 +1,4 @@
-import React, { useEffect, useRef, useState } from 'react'
+import React, { useEffect, useLayoutEffect, useRef, useState } from 'react'
 import { createRoot } from 'react-dom/client'
 import '@fontsource/literata/latin-600.css'
 import '@fontsource/literata/latin-600-italic.css'
@@ -15,6 +15,7 @@ import layers from '../../examples/hear-every-layer/film.mp4'
 import layersPoster from '../../examples/hear-every-layer/poster.jpg'
 
 import moon from '../../examples/follow-the-moon/film.mp4'
+import moonMobile from '../../examples/follow-the-moon/mobile.mp4'
 import moonPoster from '../../examples/follow-the-moon/poster.jpg'
 
 const repo = 'https://github.com/leo2783/texere'
@@ -22,7 +23,7 @@ const downloads = Number(import.meta.env.VITE_TEXERE_DOWNLOADS)
 const films = [
   { version: '0.1.0', title: 'Night Crossing', duration: '0:22', src: film, poster, folder: 'night-crossing' },
   { version: '0.1.1', title: 'Hear Every Layer', duration: '1:00', src: layers, poster: layersPoster, folder: 'hear-every-layer' },
-  { version: '0.2.0', title: 'Follow the Moon', duration: '1:00', src: moon, poster: moonPoster, folder: 'follow-the-moon' },
+  { version: '0.2.0', title: 'Follow the Moon', duration: '1:00', src: moon, mobile: moonMobile, poster: moonPoster, folder: 'follow-the-moon' },
 ]
 
 const labels = {
@@ -30,7 +31,7 @@ const labels = {
     flow: 'Deliverables', install: 'Get started',
     lang: 'en', title: 'Agent skill for product launch films', docs: 'Docs', guide: '#quick-start',
     heading: <>An agent skill for<br/><em>launch films.</em></>,
-    description: 'Give your agent a project, screenshots or recordings. With Texere, you can compare storyboards, make a launch film and mark the moments you want to change.',
+    description: 'Turn screenshots or recordings into a launch film. Compare storyboards and mark edits on the video.',
     copy: 'Copy install command', copied: 'Copied', select: 'Copy the selected text',
     compare: 'Compare films by version', play: title => 'Play ' + title, error: 'Open the film on GitHub',
   },
@@ -38,7 +39,7 @@ const labels = {
     flow: '範例', install: '安裝與使用',
     lang: 'zh-Hant', title: '產品宣傳片製作 Skill', docs: '使用說明', guide: '/blob/main/README.zh-TW.md#快速開始',
     heading: <>用 Agent 製作<br/><em>產品宣傳片</em></>,
-    description: '把專案、截圖或錄影交給你的 Agent。透過 Texere，你可以比較分鏡、製作宣傳片，並在影片上標記想修改的地方。',
+    description: ['把專案、截圖或錄影交給 Agent。', '用 Texere 比較分鏡、製作宣傳片，', '再直接標記想修改的片段。'],
     copy: '複製安裝指令', copied: '已複製', select: '請手動複製',
     compare: '比較版本示範影片', play: title => '播放《' + title + '》', error: '在 GitHub 開啟影片',
   },
@@ -84,22 +85,35 @@ function Header({ language, changeLanguage, text }) {
 function Screening({ text, clip }) {
   const player = useRef(null)
   const [started, setStarted] = useState(false)
+  const [pending, setPending] = useState(false)
   const [failed, setFailed] = useState(false)
 
   function play() {
     const video = player.current
-    setStarted(true)
-    video.play().catch(error => {
-      if (error.name !== 'AbortError') setStarted(false)
-    })
+    setPending(true)
+    function begin() {
+      if (video !== player.current) return
+      video.play().then(() => setStarted(true)).catch(() => {
+        // Let a blocked play request be retried immediately from the next gesture.
+        video.dataset.direct = 'true'
+      }).finally(() => setPending(false))
+    }
+    // Give Chromium a paint for the pressed state before cold media startup.
+    // Keep synchronous play on browsers that require the original gesture.
+    if (navigator.userActivation?.isActive && navigator.userAgentData?.brands?.some(b => b.brand === 'Chromium') && !video.dataset.direct) {
+      requestAnimationFrame(() => setTimeout(begin, 0))
+    } else begin()
   }
 
   return <section className="player" aria-label={clip.title}>
-    <video ref={player} src={clip.src} poster={clip.poster} aria-label={clip.title}
+    <video ref={player} poster={clip.poster} aria-label={clip.title}
       playsInline preload="metadata" controls={started}
-      onError={() => setFailed(true)} />
+      onError={() => setFailed(true)}>
+      {clip.mobile && <source media="(max-width: 640px)" src={clip.mobile} type="video/mp4"/>}
+      <source src={clip.src} type="video/mp4"/>
+    </video>
     {failed ? <a className="error" href={repo + '/blob/main/examples/' + clip.folder + '/film.mp4'}>{text.error}</a> :
-      !started && <button className="play" onClick={play} aria-label={text.play(clip.title)}>
+      !started && <button className="play" disabled={pending} aria-busy={pending} onClick={play} aria-label={text.play(clip.title)}>
         <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6 4a1 1 0 0 1 1.5-.87l14 8a1 1 0 0 1 0 1.74l-14 8A1 1 0 0 1 6 20Z"/></svg>
       </button>}
     {!started && !failed && <span className="duration">{clip.duration}</span>}
@@ -113,6 +127,7 @@ function FilmComparison({ text }) {
   })
 
   function choose(item) {
+    if (selected === item) return
     const url = new URL(location.href)
     url.searchParams.set('film', item.version)
     history.replaceState(null, '', url)
@@ -138,10 +153,10 @@ function App() {
     const target = document.getElementById(location.hash.slice(1))
     target?.scrollIntoView()
   }, [])
-  useEffect(() => {
+  useLayoutEffect(() => {
     document.documentElement.lang = text.lang
     document.title = 'Texere — ' + text.title
-    document.querySelector('meta[name=description]').content = text.title + ' · ' + text.description
+    document.querySelector('meta[name=description]').content = text.title + ' · ' + (Array.isArray(text.description) ? text.description.join('') : text.description)
   }, [text])
 
   function changeLanguage(next) {
@@ -159,12 +174,11 @@ function App() {
       <div className="desk">
         <div className="intro">
           <h1>{text.heading}</h1>
-          <p>{text.description}</p>
+          <p>{Array.isArray(text.description) ? text.description.map(line => <span key={line}>{line}</span>) : text.description}</p>
           <div className="actions">
             <Install/>
             <a href="#install">{text.install}</a>
           </div>
-
         </div>
         <FilmComparison text={text}/>
       </div>

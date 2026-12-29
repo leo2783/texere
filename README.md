@@ -17,13 +17,13 @@ With Node.js 24.22.3 or later, run the following command and choose your agent.
 npx texere install
 ```
 
-Use Texere with an agent that supports SKILL.md. Choose the destination and case library independently. The installer fetches the matching core and selected libraries from npm for offline use.
+Use Texere with an agent that supports SKILL.md. Mix and match freely. Codex can use Anthropic film studies and Claude Code can use OpenAI film studies. The installer fetches the matching core and selected libraries from npm for offline use.
 
-| Destination | Case library | Command |
+| Agent or folder | Reference films | Command |
 | --- | --- | --- |
-| Codex | All 57 | `npx texere install --agent codex --brand all` |
-| Claude Code | Anthropic · 30 | `npx texere install --agent claude --brand anthropic` |
-| All detected presets | OpenAI · 27 | `npx texere install --agent all --brand openai` |
+| Codex | Anthropic · 30 | `npx texere install --agent codex --brand anthropic` |
+| Claude Code | OpenAI · 27 | `npx texere install --agent claude --brand openai` |
+| All detected presets | All 57 | `npx texere install --agent all --brand all` |
 | Custom folder | All 57 | `npx texere install ./skills --brand all` |
 
 For another agent, replace `./skills` with its skills directory. `--agent all` targets detected Codex and Claude Code directories. Omitting `--brand` installs both libraries.

@@ -17,13 +17,13 @@ Texere 是一套製作產品宣傳片的 Agent Skill。提供專案、截圖或�
 npx texere install
 ```
 
-支援讀取 SKILL.md 的 Agent 都可以使用 Texere。安裝位置與案例庫可分開選擇。安裝時從 npm 下載同版本的核心與所選案例庫，安裝後可離線查詢。
+支援讀取 SKILL.md 的 Agent 都可以使用 Texere。Agent 和影片品牌可以自由搭配，例如在 Codex 參考 Anthropic 的影片，或在 Claude Code 參考 OpenAI 的影片。安裝時從 npm 下載同版本的核心與所選案例庫，安裝後可離線查詢。
 
-| 安裝位置 | 案例庫 | 指令 |
+| 使用 Texere 的 Agent | 參考影片 | 指令 |
 | --- | --- | --- |
-| Codex | 全部 57 支 | `npx texere install --agent codex --brand all` |
-| Claude Code | Anthropic · 30 | `npx texere install --agent claude --brand anthropic` |
-| 所有偵測到的預設位置 | OpenAI · 27 | `npx texere install --agent all --brand openai` |
+| Codex | Anthropic · 30 | `npx texere install --agent codex --brand anthropic` |
+| Claude Code | OpenAI · 27 | `npx texere install --agent claude --brand openai` |
+| 所有偵測到的預設位置 | 全部 57 支 | `npx texere install --agent all --brand all` |
 | 自訂目錄 | 全部 57 支 | `npx texere install ./skills --brand all` |
 
 其他 Agent 請把 `./skills` 換成它讀取 Skill 的目錄。`--agent all` 只會選取已偵測到的 Codex 和 Claude Code 目錄。省略 `--brand` 時會安裝兩個案例庫。

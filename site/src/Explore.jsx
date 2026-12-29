@@ -1,6 +1,7 @@
 import React, { useRef, useState } from 'react'
 import { CopyButton } from './controls.jsx'
 import { Setup } from './Setup.jsx'
+import mobileFilm from '../../examples/follow-the-moon/mobile.mp4'
 import film from '../../examples/follow-the-moon/film.mp4'
 import chart from '../../examples/follow-the-moon/chart.jpg'
 import plan from '../../examples/follow-the-moon/plan.jpg'
@@ -95,9 +96,12 @@ function Workflow({ language, t }) {
         </div>}
         {step === 1 && <Storyboard language={language} t={t}/>}
         {step === 2 && <>
-          <video ref={review} src={film} playsInline controls poster={wide} preload="metadata"
+          <video ref={review} playsInline controls poster={wide} preload="metadata"
             aria-label="Follow the Moon" onLoadedMetadata={e => { e.currentTarget.currentTime = stamp }}
-            onTimeUpdate={e => { if (!note) setStamp(e.currentTarget.currentTime) }}/>
+            onTimeUpdate={e => { if (!note) setStamp(e.currentTarget.currentTime) }}>
+            <source media="(max-width: 640px)" src={mobileFilm} type="video/mp4"/>
+            <source src={film} type="video/mp4"/>
+          </video>
           <div className="note">
             <time>{time}</time>
             <input value={note} aria-label={t.note} placeholder={t.example}

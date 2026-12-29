@@ -2,6 +2,15 @@ import React, { useState } from 'react'
 import { CopyButton, Icon, Install } from './controls.jsx'
 
 const references = __TEXERE_REFERENCES__
+// The catalog is static. Reuse the same option elements while editing a draft or changing language.
+const collections = Object.fromEntries(['all','anthropic','openai'].map(brand => {
+  const visible = references.filter(r => brand === 'all' || (r.source === 'Anthropic' ? 'anthropic' : 'openai') === brand)
+  const options = Object.entries(Object.groupBy(visible, ref => ref.source)).map(([source, films]) =>
+    <optgroup key={source} label={source}>
+      {films.map(({id, title}) => <option key={id} lang="en" value={id}>{title}</option>)}
+    </optgroup>)
+  return [brand, {visible, options}]
+}))
 const agents = {
   codex: { name: 'Codex', command: '$texere' },
   claude: { name: 'Claude Code', command: '/texere' },
@@ -11,7 +20,7 @@ const labels = {
   zh: {
     start: '安裝與使用',
     install: '在終端機安裝',
-    choose: '選擇 Agent，用 Node.js 24.22.3 以上版本執行安裝指令。',
+    choose: <>Agent 和影片品牌可自由搭配。<br/>請使用 <span style={{whiteSpace:'nowrap'}}>Node.js 24.22.3</span> 以上版本。</>,
     agent: '選擇 Agent',
     task: '選擇任務',
     examples: {
@@ -21,17 +30,14 @@ const labels = {
     },
     message: '編輯給 Agent 的訊息', reset: '還原範例', copy: '複製訊息',
     reference: '參考案例', automatic: '由 Texere 選擇', original: '觀看原片',
-    info: n => <>
-      已選擇 {n} 個影片案例。<br/>
-      指定案例後，Agent 會參考它的構圖與節奏，規劃分鏡或找出缺少的鏡頭。
-    </>,
+    info: () => '選一支影片，讓 Agent 參考它的構圖與節奏來規劃分鏡或列出補拍清單。',
     missing: ref => '對照內建案例《' + ref.title + '》，指出哪些鏡頭需要補拍。',
     use: ref => '請參考內建案例《' + ref.title + '》的構圖與節奏，依本專案素材調整。',
   },
   en: {
     start: 'Get started',
     install: 'Install in your terminal',
-    choose: 'Choose your agent and run the install command with Node.js 24.22.3 or later.',
+    choose: 'Both film collections work with any supported agent. Use Node.js 24.22.3 or later.',
     agent: 'Choose an agent',
     chat: name => 'Ask ' + name,
     guide: 'Open your project, edit the request below and paste it into your agent’s chat.',
@@ -43,7 +49,7 @@ const labels = {
     },
     message: 'Edit your message', reset: 'Reset example', copy: 'Copy message',
     reference: 'Reference', automatic: 'Let Texere choose', original: 'Watch original',
-    info: n => 'Your selection includes ' + n + ' films. Choose one to guide how your agent frames and paces the storyboard with your own footage.',
+    info: () => 'Choose one to guide how your agent frames and paces the storyboard with your own footage.',
     missing: ref => 'Compare with the built-in study “' + ref.title + '” to identify missing shots.',
     use: ref => 'Use the built-in reference “' + ref.title + '” to adapt framing and pacing to this project’s assets.',
   },
@@ -87,11 +93,12 @@ export function Setup({ language }) {
   const [agent, setAgent] = useState('codex')
   const [brand,setBrand] = useState('all')
   const zh = language === 'zh'
-  const visible = references.filter(r => brand === 'all' || (r.source === 'Anthropic' ? 'anthropic' : 'openai') === brand)
-  const bySource = Object.groupBy(visible, ref => ref.source)
+  const { visible, options } = collections[brand]
   const t = labels[language]
   const [task, setTask] = useState('film')
   const [referenceId, setReferenceId] = useState('')
+  const target = agents[agent]?.name ?? (agent === 'all' ? (zh ? '偵測到的 Agent' : 'detected agents') : './skills')
+  const collection = {all:'Anthropic + OpenAI',anthropic:'Anthropic',openai:'OpenAI'}[brand]
   const reference = references.find(ref => ref.id === referenceId)
 
   return <section id="install" className="block">
@@ -101,20 +108,23 @@ export function Setup({ language }) {
         <h3>{t.install}</h3>
         <p>{t.choose}</p>
         <div className="choices" role="group" aria-label={t.agent}>
-          <strong>{zh ? '安裝位置' : 'Install to'}</strong>
+          <strong>{zh ? '在哪個 Agent 使用 Texere？' : 'Where will you use Texere?'}</strong>
           {Object.entries(agents).map(([value, { name }]) =>
             <button key={value} aria-pressed={agent === value} onClick={() => setAgent(value)}>{name}</button>)}
-          <button aria-pressed={agent === 'all'} onClick={() => setAgent('all')}>{zh ? '全部' : 'All agents'}</button>
-          <button aria-pressed={agent === 'custom'} onClick={() => setAgent('custom')}>{zh ? '自訂目錄' : 'Custom folder'}</button>
+          <button aria-pressed={agent === 'all'} onClick={() => setAgent('all')}>{zh ? '兩者都裝' : 'Both agents'}</button>
+          <button aria-pressed={agent === 'custom'} onClick={() => setAgent('custom')}>{zh ? '其他 Agent' : 'Other agent'}</button>
         </div>
         <div className="choices" role="group" aria-label={zh ? '案例庫' : 'Case library'}>
-          <strong>{zh ? '案例庫' : 'Cases'}</strong>
+          <strong>{zh ? '要參考哪些品牌的影片？' : 'Which films do you want to study?'}</strong>
           {['all','anthropic','openai'].map((value,i) =>
             <button key={value} aria-pressed={brand === value} onClick={() => {
               setBrand(value)
               setReferenceId('')
-            }}>{[zh ? '全部' : 'All cases','Anthropic','OpenAI'][i]}</button>)}
+            }}>{[zh ? '兩個品牌' : 'Both brands','Anthropic','OpenAI'][i]}</button>)}
         </div>
+        <p className="install-summary" aria-live="polite">{zh
+          ? '安裝至 ' + target + '，附 ' + collection + ' 影片案例，共 ' + visible.length + ' 支。'
+          : 'Install for ' + target + ' with ' + visible.length + ' ' + collection + ' film studies.'}</p>
         <Install command={'npx texere install ' + (agent === 'custom' ? './skills' : '--agent ' + agent) + ' --brand ' + brand}/>
         {agent === 'custom' && <p>{zh ? '把 ./skills 換成你的 Agent 讀取 Skill 的目錄。' : 'Replace ./skills with the directory your agent reads skills from.'}</p>}
         {references.length > 0 &&
@@ -123,16 +133,13 @@ export function Setup({ language }) {
             <div className="reference-picker">
               <select id="reference" value={referenceId} onChange={e => setReferenceId(e.target.value)}>
                 <option value="">{t.automatic}</option>
-                {Object.entries(bySource).map(([source, films]) =>
-                  <optgroup key={source} label={source}>
-                    {films.map(({id, title}) => <option key={id} lang="en" value={id}>{title}</option>)}
-                  </optgroup>)}
+                {options}
               </select>
               <Icon><path d="m6 9 6 6 6-6"/></Icon>
             </div>
             {reference && <a href={reference.url} target="_blank" rel="noreferrer">{t.original}
               <Icon><path d="M5 19 19 5M7 5h12v12"/></Icon></a>}
-            <p>{t.info(visible.length)}</p>
+            <p>{t.info()}</p>
           </div>}
       </div>
       <Composer language={language} t={t} agent={agents[agent] ?? {command:''}} task={task} setTask={setTask}
