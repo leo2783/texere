@@ -2,12 +2,20 @@ import test from 'node:test'
 import assert from 'node:assert/strict'
 import { chromium } from 'playwright-core'
 import { preview } from 'vite'
+import {totalDownloads} from '../downloads.mjs'
+
+test('includes all four packages without counting film downloads or draft releases',()=>{
+  const assets = ['texere-0.2.0.tgz','texere-labs-core-0.2.0.tgz','texere-labs-openai-0.2.0.tgz',
+    'texere-labs-anthropic-0.2.0.tgz','film.mp4','SHA256SUMS'].map(name=>({name,download_count:2}))
+  assert.equal(totalDownloads([1,2,3,4],[{assets},{draft:true,assets}]),18)
+  assert.throws(()=>totalDownloads([undefined],[]))
+})
 import openai from '../../skills/texere/references/openai.json' with { type: 'json' }
 import anthropic from '../../skills/texere/references/anthropic.json' with { type: 'json' }
 const index = [...openai, ...anthropic]
 
 const viewports = [
-  [320, 568], [360, 800], [375, 667], [390, 844], [412, 915], [430, 932],
+  [320, 568], [360, 800], [375, 667], [390, 844], [393, 852], [412, 915], [430, 932],
   [640, 800], [641, 800], [768, 1024], [820, 1180], [844, 390], [864, 1100],
   [865, 1100], [915, 412], [1024, 768], [1080, 1920], [1120, 760], [1121, 760],
   [1280, 720], [1366, 768], [1440, 900], [1920, 1080], [2560, 1440], [3840, 2160],
@@ -41,6 +49,13 @@ test('Texere Pages site', async t => {
           const issues = []
           const root = document.documentElement
           if (root.scrollWidth > root.clientWidth) issues.push('page overflow')
+          if (innerWidth <= 640 && document.documentElement.lang === 'zh-Hant') {
+            for (const phrase of document.querySelectorAll('.intro p span')) {
+              if (phrase.clientHeight > parseFloat(getComputedStyle(phrase).lineHeight) + 1) issues.push('split phrase '+phrase.textContent)
+            }
+            const title=document.querySelector('h1')
+            if(title.clientHeight > 2*parseFloat(getComputedStyle(title).lineHeight)+1) issues.push('heading wraps')
+          }
           const select = document.querySelector('#reference')
           const arrow = document.querySelector('.reference-picker svg').getBoundingClientRect()
           const field = select.getBoundingClientRect()
@@ -69,6 +84,19 @@ test('Texere Pages site', async t => {
         })
         assert.deepEqual(issues, [], lang + ' ' + width + 'x' + height + ' ' + issues)
       }
+    }
+  })
+
+  await t.test('first playback works on desktop and mobile without the fallback link', async () => {
+    for (const width of [1440, 393]) {
+      await page.setViewportSize({width, height:852})
+      await page.goto(base + '?lang=zh')
+      await page.waitForFunction(()=>document.querySelector('#films video')?.readyState >= 1)
+      assert.equal(await page.locator('#films .error').count(),0)
+      assert.equal(await page.locator('#films video').evaluate(v=>v.currentSrc.includes('/mobile-')),width===393)
+      await page.locator('#films .play').tap({timeout:3000})
+      await page.waitForFunction(()=>document.querySelector('#films video').currentTime > .15)
+      await page.locator('#films video').evaluate(v=>v.pause())
     }
   })
 
@@ -135,7 +163,7 @@ test('Texere Pages site', async t => {
       assert.equal(await picker.locator('optgroup[label="Anthropic"] option').count(), anthropic.length)
       const choices = await picker.locator('option').evaluateAll(nodes => nodes.slice(1).map(n => [n.value, n.text]))
       assert.deepEqual(new Map(choices), new Map(index.map(ref => [ref.id, ref.title])))
-      assert.ok((await page.locator('.reference p').innerText()).includes(String(index.length)))
+      assert.ok((await page.locator('.install-summary').innerText()).includes(String(index.length)))
       for (const ref of index) {
         await picker.selectOption(ref.id)
         assert.ok((await page.locator('.reference-message').innerText()).includes(ref.title))
@@ -147,13 +175,15 @@ test('Texere Pages site', async t => {
 
   await t.test('filters case packs independently of the agent', async () => {
     await page.goto(base + '?lang=en')
-    await page.getByRole('button',{name:'All agents',exact:true}).click()
+    await page.getByRole('button',{name:'Other agent'}).click()
+    assert.equal(await page.locator('.setup .install code').textContent(),'npx texere install ./skills --brand all')
+    await page.getByRole('button',{name:'Both agents',exact:true}).click()
     for (const [name,count] of [['Anthropic',30],['OpenAI',27]]) {
       await page.getByRole('button',{name,exact:true}).click()
       assert.equal(await page.locator('#reference option').count(),count+1)
       assert.equal(await page.locator('.setup .install code').textContent(),'npx texere install --agent all --brand '+name.toLowerCase())
     }
-    await page.getByRole('button',{name:'All cases'}).click()
+    await page.getByRole('button',{name:'Both brands'}).click()
     assert.equal(await page.locator('#reference option').count(),index.length+1)
   })
 
@@ -173,7 +203,7 @@ test('Texere Pages site', async t => {
     for (const [agent, prefix] of [['Codex', '$texere'], ['Claude Code', '/texere']]) {
       await page.getByRole('button', {name: agent, exact: true}).click()
       await page.locator('.setup .install button').click()
-      assert.equal(await copied(), 'npx texere install --agent ' + agent.split(' ')[0].toLowerCase())
+      assert.equal(await copied(), 'npx texere install --agent ' + agent.split(' ')[0].toLowerCase() + ' --brand all')
       await copy.click()
       assert.equal(await copied(), prefix + ' Show the new workflow.\n' + await page.locator('.reference-message').innerText())
     }
@@ -201,11 +231,11 @@ test('Texere Pages site', async t => {
       assert.equal(await page.locator('.example > img').getAttribute('src'), await frame.locator('img').getAttribute('src'))
     }
     await page.locator('.steps button').last().click()
-    await page.waitForFunction(() => document.querySelector('.example video').currentTime > 11)
+    await page.waitForFunction(() => document.querySelector('.example video').currentTime >= 29.59)
     await page.locator('.note input').fill('Pause here')
     await page.locator('.example video').evaluate(video => {video.currentTime = 15})
     await page.locator('.note button').click()
-    assert.match(await page.evaluate(() => window.copied), /11\.40 +Pause here/)
+    assert.match(await page.evaluate(() => window.copied), /Follow the Moon .*29\.60 +Pause here/)
   })
   assert.deepEqual(errors, [])
 })
