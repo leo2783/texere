@@ -58,8 +58,7 @@ npx --yes --package=./dist/texere-0.2.0.tgz texere install .test-install
 npm publish ./dist/texere-0.2.0.tgz --dry-run
 ```
 
-Use the filename produced by your build and a fresh test directory. Check
-that the archive contains the CLI, Skill, both READMEs and license. Keep
+Use the filename produced by your build and a fresh test directory. Verify the CLI, core and two case archives. Publish the three scoped packages before the CLI. Keep
 examples, tests and local previews outside the package. Public release is a
 separate maintainer action.
 

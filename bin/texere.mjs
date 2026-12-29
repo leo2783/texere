@@ -1,12 +1,12 @@
 #!/usr/bin/env node
 import {cpSync,mkdirSync,statSync,lstatSync,readFileSync} from 'node:fs'
 import {createInterface} from 'node:readline/promises'
-import {fileURLToPath} from 'node:url'
+import {pathToFileURL} from 'node:url'
 import {join,resolve} from 'node:path'
 import {homedir} from 'node:os'
-import {board,pages} from '../skills/texere/scripts/board.mjs'
+import {selection,withSkill} from './bundle.mjs'
 const [cmd,a,b,c] = process.argv.slice(2)
-const usage='texere install [skills-directory | --agent codex|claude|all]'
+const usage='texere install [skills-directory | --agent codex|claude|all] [--brand all|anthropic|openai]'
 
 async function installTargets(args){
   const roots=new Map([
@@ -33,28 +33,33 @@ async function installTargets(args){
   return {targets:new Set(selected.map(([,root])=>join(root,'skills'))),all:agent==='all'}
 }
 
-function install(base){
-  const dest=join(base,'texere')
-  mkdirSync(base,{recursive:true})
-  mkdirSync(dest)
-  const source=fileURLToPath(new URL('../skills/texere/',import.meta.url))
-  cpSync(source,dest,{recursive:true,filter:path=>
-    path!==join(source,'library','previews')&&!path.endsWith('__pycache__')})
-  cpSync(new URL('../LICENSE',import.meta.url),join(dest,'LICENSE'))
-  console.log('Installed in',dest)
-}
-
 try {
   if(cmd==='install' && a==='--help') console.log(usage)
   else if(cmd==='install'){
-    const {targets,all}=await installTargets(process.argv.slice(3))
+    const args=process.argv.slice(3)
+    const brands=selection(args)
+    const {targets,all}=await installTargets(args)
+    const pending=[]
     for(const base of targets){
       const dest=join(base,'texere')
-      if(all && lstatSync(dest,{throwIfNoEntry:false})) console.log('Skipped existing',dest)
-      else install(base)
+      if(!lstatSync(dest,{throwIfNoEntry:false}))pending.push(dest)
+      else if(all)console.log('Skipped existing',dest)
+      else throw Error('Destination already exists. Choose a new path.')
     }
-  }else if(cmd==='board') board(a,b)
-  else if(cmd==='pages') pages(a,b,c)
+    if(pending.length)await withSkill(brands,source=>{
+      for(const dest of pending){
+        mkdirSync(join(dest,'..'),{recursive:true})
+        mkdirSync(dest)
+        cpSync(source,dest,{recursive:true})
+        console.log('Installed',brands.join(' + '),'in',dest)
+      }
+    })
+  }else if(cmd==='board'||cmd==='pages'){
+    await withSkill(['openai','anthropic'],async source=>{
+      const api=await import(pathToFileURL(join(source,'scripts/board.mjs')))
+      return api[cmd](a,b,c)
+    })
+  }
   else if(cmd==='--version') console.log(JSON.parse(readFileSync(new URL('../package.json',import.meta.url),'utf8')).version)
   else {
     console.log('texere board [output.html] [project.json]\ntexere pages new-directory plan.json review.json\n'+usage)

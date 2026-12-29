@@ -19,6 +19,14 @@ With Node.js 24.22.3 or later, run the following command and choose your agent.
 npx texere install
 ```
 
+Both libraries install by default. Installation fetches the matching core and selected studies from npm for offline use.
+
+~~~sh
+npx texere install --agent codex --brand anthropic
+npx texere install --agent claude --brand openai
+npx texere install --agent all --brand all
+~~~
+
 <details>
 <summary>Choose an agent or a custom skills directory</summary>
 

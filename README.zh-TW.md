@@ -19,6 +19,14 @@ Texere 是一套製作產品宣傳片的 Agent Skill。提供專案、截圖或�
 npx texere install
 ```
 
+預設安裝全部案例。安裝時從 npm 下載同版本的核心和所選案例庫，完成後可離線查閱。
+
+~~~sh
+npx texere install --agent codex --brand anthropic
+npx texere install --agent claude --brand openai
+npx texere install --agent all --brand all
+~~~
+
 <details>
 <summary>指定 Agent 或自訂安裝目錄</summary>
 

@@ -28,9 +28,7 @@
   },
   "files": [
     "bin/texere.mjs",
-    "skills/texere",
-    "!skills/texere/library/previews/**",
-    "!skills/texere/**/__pycache__/**",
+    "bin/bundle.mjs",
     "README.zh-TW.md"
   ],
   "scripts": {
@@ -42,7 +40,7 @@
     "film": "node examples/night-crossing/render.mjs",
     "prepack": "npm test",
     "verify:film": "node skills/texere/scripts/delivery.mjs",
-    "pack:local": "node -e \"require('node:fs').mkdirSync('dist',{recursive:true})\" && npm pack --pack-destination dist"
+    "pack:local": "npm test && node test/packages.mjs && npm pack --ignore-scripts --pack-destination dist && node test/release-check.mjs"
   },
   "devDependencies": {
     "@napi-rs/canvas": "^1.2.1",
