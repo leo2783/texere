@@ -145,6 +145,18 @@ test('Texere Pages site', async t => {
     }
   })
 
+  await t.test('filters case packs independently of the agent', async () => {
+    await page.goto(base + '?lang=en')
+    await page.getByRole('button',{name:'All agents',exact:true}).click()
+    for (const [name,count] of [['Anthropic',30],['OpenAI',27]]) {
+      await page.getByRole('button',{name,exact:true}).click()
+      assert.equal(await page.locator('#reference option').count(),count+1)
+      assert.equal(await page.locator('.setup .install code').textContent(),'npx texere install --agent all --brand '+name.toLowerCase())
+    }
+    await page.getByRole('button',{name:'All cases'}).click()
+    assert.equal(await page.locator('#reference option').count(),index.length+1)
+  })
+
   await t.test('drafts are editable and copied with the selected agent and reference', async () => {
     await page.goto(base + '?lang=en#install')
     await page.waitForFunction(() => Math.abs(document.querySelector('#install')?.getBoundingClientRect().top) < 20)
