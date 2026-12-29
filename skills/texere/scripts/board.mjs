@@ -2,6 +2,7 @@ import {mkdirSync,readFileSync,writeFileSync} from 'node:fs'
 import {resolve,dirname,basename,extname} from 'node:path'
 import {fileURLToPath} from 'node:url'
 import {createHash} from 'node:crypto'
+import {cases} from '../references/catalog.mjs'
 import {gaps} from './gaps.mjs'
 const read=p=>readFileSync(new URL('../'+p,import.meta.url),'utf8')
 function translate(p,key){
@@ -94,7 +95,7 @@ export function board(file='texere-board.html',input,paired=false){
     console.log(resolve(file))
     return
   }
-  const data={musicSources:JSON.parse(read('references/music-sources.json')),cases:JSON.parse(read('references/openai.json')),preset}
+  const data={musicSources:JSON.parse(read('references/music-sources.json')),cases,preset}
   const html=template('index',preset).replace('<!--PAIR-->',()=>paired?'<a target="_blank" rel="noopener" href="review.html">'+label(preset,"Review film")+'</a>':'').replace('/*DATA*/',()=>JSON.stringify(data).replaceAll('<','\\u003c'))
     .replace('/*APP*/',()=>template('app',preset))
   writeFileSync(file,html,{flag:'wx'})

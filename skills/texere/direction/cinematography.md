@@ -21,7 +21,7 @@ If process, result and response stay within fixed margins, try a full-field reve
 
 ## Same-color scenes
 
-Identify what the second event must reveal. Compare a timed space pair from the [index](../references/openai.json). Specify trigger, starting position, overlap order, destination and visible result. Inspect both sides of hard cuts.
+Identify what the second event must reveal. Compare a timed space pair from the [reference catalog](../references/research.md). Specify trigger, starting position, overlap order, destination and visible result. Inspect both sides of hard cuts.
 
 | Task | Stage | Verify |
 | --- | --- | --- |

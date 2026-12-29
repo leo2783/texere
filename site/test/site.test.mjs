@@ -2,7 +2,9 @@ import test from 'node:test'
 import assert from 'node:assert/strict'
 import { chromium } from 'playwright-core'
 import { preview } from 'vite'
-import index from '../../skills/texere/references/openai.json' with { type: 'json' }
+import openai from '../../skills/texere/references/openai.json' with { type: 'json' }
+import anthropic from '../../skills/texere/references/anthropic.json' with { type: 'json' }
+const index = [...openai, ...anthropic]
 
 const viewports = [
   [320, 568], [360, 800], [375, 667], [390, 844], [412, 915], [430, 932],
@@ -129,6 +131,7 @@ test('Texere Pages site', async t => {
       await page.goto(base + '?lang=' + lang)
       const picker = page.locator('#reference')
       await picker.waitFor()
+      assert.equal(await picker.locator('optgroup[label="Anthropic"] option').count(), anthropic.length)
       const choices = await picker.locator('option').evaluateAll(nodes => nodes.slice(1).map(n => [n.value, n.text]))
       assert.deepEqual(new Map(choices), new Map(index.map(ref => [ref.id, ref.title])))
       assert.ok((await page.locator('.reference p').innerText()).includes(String(index.length)))

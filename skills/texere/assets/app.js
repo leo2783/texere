@@ -79,7 +79,7 @@ function library(){
   $('library').replaceChildren()
   const terms=$('search').value.trim().toLowerCase().split(/\s+/)
   DATA.cases.filter(x=>{
-    const search=[x.id,x.title,x.visual,x.adapt,x.tag,x.space?.end,x.audioEdit,x.transfer.intent,x.transfer.action,...x.samples.map(s=>s.frame)].join(' ').toLowerCase()
+    const search=[x.id,x.source,x.channel,x.title,x.visual,x.adapt,x.tag,x.space?.end,x.audioEdit,x.transfer.intent,x.transfer.action,...x.samples.map(s=>s.frame)].join(' ').toLowerCase()
     return terms.every(term=>search.includes(term))
   }).forEach(x=>{
     const el=document.createElement('article')
