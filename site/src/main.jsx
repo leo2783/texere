@@ -39,7 +39,7 @@ const labels = {
     flow: '範例', install: '安裝與使用',
     lang: 'zh-Hant', title: '產品宣傳片製作 Skill', docs: '使用說明', guide: '/blob/main/README.zh-TW.md#快速開始',
     heading: <>用 Agent 製作<br/><em>產品宣傳片</em></>,
-    description: ['把專案、截圖或錄影交給 Agent。', '用 Texere 比較分鏡、製作宣傳片，', '再直接標記想修改的片段。'],
+    description: ['把專案、截圖或錄影交給 Agent', '用 Texere 比較分鏡、製作宣傳片，', '再直接標記想修改的片段'],
     copy: '複製安裝指令', copied: '已複製', select: '請手動複製',
     compare: '比較版本示範影片', play: title => '播放《' + title + '》', error: '在 GitHub 開啟影片',
   },

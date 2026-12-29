@@ -20,7 +20,7 @@ const labels = {
   zh: {
     start: '安裝與使用',
     install: '在終端機安裝',
-    choose: <>Agent 和影片品牌可自由搭配。<br/>請使用 <span style={{whiteSpace:'nowrap'}}>Node.js 24.22.3</span> 以上版本。</>,
+    choose: <>Agent 和影片品牌可自由搭配<br/>支援 <span style={{whiteSpace:'nowrap'}}>Node.js 24.22.3</span> 以上版本</>,
     agent: '選擇 Agent',
     task: '選擇任務',
     examples: {
