@@ -87,6 +87,19 @@ test('Texere Pages site', async t => {
     }
   })
 
+  await t.test('first playback works on desktop and mobile without the fallback link', async () => {
+    for (const width of [1440, 393]) {
+      await page.setViewportSize({width, height:852})
+      await page.goto(base + '?lang=zh')
+      await page.waitForFunction(()=>document.querySelector('#films video')?.readyState >= 1)
+      assert.equal(await page.locator('#films .error').count(),0)
+      assert.equal(await page.locator('#films video').evaluate(v=>v.currentSrc.includes('/mobile-')),width===393)
+      await page.locator('#films .play').tap({timeout:3000})
+      await page.waitForFunction(()=>document.querySelector('#films video').currentTime > .15)
+      await page.locator('#films video').evaluate(v=>v.pause())
+    }
+  })
+
   await t.test('compares all releases and restores the selected film from the URL', async () => {
     await page.setViewportSize({ width: 390, height: 844 })
     await page.goto(base + '?lang=en&film=0.1.0#films')

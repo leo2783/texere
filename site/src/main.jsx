@@ -84,6 +84,8 @@ function Header({ language, changeLanguage, text }) {
 
 function Screening({ text, clip }) {
   const player = useRef(null)
+  // Select once per film. A resize must not reset playback or flag a skipped source as broken.
+  const [src] = useState(() => clip.mobile && matchMedia('(max-width: 640px)').matches ? clip.mobile : clip.src)
   const [started, setStarted] = useState(false)
   const [pending, setPending] = useState(false)
   const [failed, setFailed] = useState(false)
@@ -106,12 +108,9 @@ function Screening({ text, clip }) {
   }
 
   return <section className="player" aria-label={clip.title}>
-    <video ref={player} poster={clip.poster} aria-label={clip.title}
+    <video ref={player} src={src} poster={clip.poster} aria-label={clip.title}
       playsInline preload="metadata" controls={started}
-      onError={() => setFailed(true)}>
-      {clip.mobile && <source media="(max-width: 640px)" src={clip.mobile} type="video/mp4"/>}
-      <source src={clip.src} type="video/mp4"/>
-    </video>
+      onError={() => setFailed(true)} />
     {failed ? <a className="error" href={repo + '/blob/main/examples/' + clip.folder + '/film.mp4'}>{text.error}</a> :
       !started && <button className="play" disabled={pending} aria-busy={pending} onClick={play} aria-label={text.play(clip.title)}>
         <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M6 4a1 1 0 0 1 1.5-.87l14 8a1 1 0 0 1 0 1.74l-14 8A1 1 0 0 1 6 20Z"/></svg>
