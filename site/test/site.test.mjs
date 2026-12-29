@@ -2,6 +2,14 @@ import test from 'node:test'
 import assert from 'node:assert/strict'
 import { chromium } from 'playwright-core'
 import { preview } from 'vite'
+import {totalDownloads} from '../downloads.mjs'
+
+test('includes all four packages without counting film downloads or draft releases',()=>{
+  const assets = ['texere-0.2.0.tgz','texere-labs-core-0.2.0.tgz','texere-labs-openai-0.2.0.tgz',
+    'texere-labs-anthropic-0.2.0.tgz','film.mp4','SHA256SUMS'].map(name=>({name,download_count:2}))
+  assert.equal(totalDownloads([1,2,3,4],[{assets},{draft:true,assets}]),18)
+  assert.throws(()=>totalDownloads([undefined],[]))
+})
 import openai from '../../skills/texere/references/openai.json' with { type: 'json' }
 import anthropic from '../../skills/texere/references/anthropic.json' with { type: 'json' }
 const index = [...openai, ...anthropic]

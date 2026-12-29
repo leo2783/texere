@@ -18,6 +18,7 @@ import moon from '../../examples/follow-the-moon/film.mp4'
 import moonPoster from '../../examples/follow-the-moon/poster.jpg'
 
 const repo = 'https://github.com/leo2783/texere'
+const downloads = Number(import.meta.env.VITE_TEXERE_DOWNLOADS)
 const films = [
   { version: '0.1.0', title: 'Night Crossing', duration: '0:22', src: film, poster, folder: 'night-crossing' },
   { version: '0.1.1', title: 'Hear Every Layer', duration: '1:00', src: layers, poster: layersPoster, folder: 'hear-every-layer' },
@@ -158,6 +159,10 @@ function App() {
             <Install/>
             <a href="#install">{text.install}</a>
           </div>
+          {Number.isSafeInteger(downloads) && downloads >= 0 &&
+            <small className="download-count" title="npm + GitHub Releases">{language === 'zh'
+              ? '套件總下載次數 ' + downloads.toLocaleString('zh-TW') + '（含核心與案例庫）'
+              : downloads.toLocaleString('en-US') + ' package downloads including core and case libraries'} · npm + GitHub</small>}
         </div>
         <FilmComparison text={text}/>
       </div>

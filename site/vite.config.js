@@ -8,7 +8,7 @@ export default defineConfig({
   build: { license: { fileName: 'licenses.md' } },
   server: {
     fs: {
-      allow: ['.', '../examples/night-crossing', '../examples/hear-every-layer', '../skills/texere/assets'].map(
+      allow: ['.', '../examples/night-crossing', '../examples/hear-every-layer', '../examples/follow-the-moon', '../skills/texere/assets'].map(
         path => fileURLToPath(new URL(path, import.meta.url))
       ),
     },

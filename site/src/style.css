@@ -125,6 +125,7 @@ em { color: var(--accent); }
 }
 
 #films { min-width: 0; scroll-margin-top: 2rem; container-type: inline-size; }
+.download-count { display: block; margin-top: 8px; font-size: 8px; line-height: 1.5; }
 .film-choices {
   display: grid;
   grid-template-columns: repeat(3, minmax(0, 1fr));

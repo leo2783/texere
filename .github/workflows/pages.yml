@@ -13,6 +13,8 @@ on:
       - "examples/hear-every-layer/**"
       - ".github/workflows/pages.yml"
   workflow_dispatch:
+  schedule:
+    - cron: '23 9 * * *'
 
 permissions:
   contents: read
@@ -32,6 +34,11 @@ jobs:
           cache: npm
           cache-dependency-path: site/package-lock.json
       - run: npm ci --prefix site
+      - name: Sum npm and GitHub package downloads
+        run: node site/downloads.mjs
+        env:
+          GH_TOKEN: ${{ github.token }}
+        continue-on-error: true
       - run: npm run build --prefix site
       - uses: actions/upload-pages-artifact@v5
         with:
