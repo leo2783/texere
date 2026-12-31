@@ -95,6 +95,7 @@ em { color: var(--accent); }
 }
 :lang(zh-Hant) .intro p { max-width: none; }
 :lang(zh-Hant) .intro p span { display: inline-block; max-width: 100%; }
+.release-note { color: #b6380a; font-weight: 700; margin-bottom: 1rem; font-size: .92rem; }
 .install {
   position: relative;
   width: fit-content;
@@ -111,8 +112,8 @@ em { color: var(--accent); }
   transition: background .18s;
 }
 .install button span { color: #ff8854; }
-.install code { user-select: all; }
-.install bdi { white-space: nowrap; }
+.install code { user-select: all; text-align: left; min-width: 0; }
+.install bdi { overflow-wrap: anywhere; }
 .install code, .install button span, time {
   font: 500 1em/1.3 ui-monospace, 'SFMono-Regular', Consolas, 'Liberation Mono', monospace;
 }

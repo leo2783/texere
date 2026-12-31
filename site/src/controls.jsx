@@ -40,7 +40,9 @@ export function CopyButton({ value, label, children }) {
   </div>
 }
 
-export function Install({ command = 'npx texere install' }) {
+export function Install({ options = '', brand = 'all' }) {
+  const name = brand === 'all' ? 'skill' : brand + '-skill'
+  const command = 'npx @texere-labs/' + name + ' install' + (options ? ' ' + options : '')
   const text = useContext(Labels)
   return <div className="install">
     <CopyButton label={text.copy} value={command}>

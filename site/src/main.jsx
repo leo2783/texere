@@ -172,6 +172,7 @@ function App() {
     <main>
       <div className="desk">
         <div className="intro">
+          <div className="release-note">Texere v0.2.1</div>
           <h1>{text.heading}</h1>
           <p>{Array.isArray(text.description) ? text.description.map(line => <span key={line}>{line}</span>) : text.description}</p>
           <div className="actions">

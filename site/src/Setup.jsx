@@ -125,7 +125,7 @@ export function Setup({ language }) {
         <p className="install-summary" aria-live="polite">{zh
           ? '安裝至 ' + target + '，附 ' + collection + ' 影片案例，共 ' + visible.length + ' 支。'
           : 'Install for ' + target + ' with ' + visible.length + ' ' + collection + ' film studies.'}</p>
-        <Install command={'npx texere install ' + (agent === 'custom' ? './skills' : '--agent ' + agent) + ' --brand ' + brand}/>
+        <Install brand={brand} options={agent === 'custom' ? './skills' : '--agent ' + agent}/>
         {agent === 'custom' && <p>{zh ? '把 ./skills 換成你的 Agent 讀取 Skill 的目錄。' : 'Replace ./skills with the directory your agent reads skills from.'}</p>}
         {references.length > 0 &&
           <div className="reference">
