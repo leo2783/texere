@@ -61,7 +61,7 @@ Run all applicable axes below before final sign-off and record passed, needs wor
 | Art | Compare frames and transitions at equal size for legibility, overlap, casts, hierarchy and identity | [Art direction](../creative/art-direction.md) |
 | Sound | Listen through the final file. Check sync, speech, music, ambience, seams, tail, loudness and peaks | [Sound](../audio/sound-design.md) |
 | Decoration | Remove individual elements. Preserve identity, function, focus, disclosures and genuine controls | [Art](../creative/art-direction.md) |
-| Web | Open both pages, follow links, approve, request changes and copy timed notes. Check persistence, first-use clarity and absence of internal reports in source | [HTML](../presentation/html.md) |
+| Web | Open each delivered page. Test links and available actions including proposal approval or timed review notes as applicable. Check persistence, first-use clarity and absence of internal reports in source | [HTML](../presentation/html.md) |
 | Files | Decode, specs, duration, black frames, silence, subtitles, language and reproduction | [Render](../production/render.md) |
 
 Disclose missing originals, missing audio or frame-only coverage. Rerun affected segments, adjacent joins and full playback. Report significant results, accessible files and remaining limits.

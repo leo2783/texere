@@ -220,7 +220,7 @@ test('多方案離線切換、播放、採用、發送回覆及回載一致',asy
   const root=mkdtempSync(join(tmpdir(),'cv-choice-'))
   t.after(()=>rmSync(root,{recursive:true,force:true}))
   const json=join(root,'p.json'),html=join(root,'plan.html')
-  const proposal={name:'紙雕',audience:'設計師',goal:'選運鏡',direction:'特寫',assets:'樣張',sound:'風聲',ratio:'16:9',length:'3 秒',beats:[{at:0,visual:'輪廓'}]}
+  const proposal={name:'紙雕',audience:'設計師',goal:'選運鏡',direction:'特寫',assets:'樣張',sound:'風聲',ratio:'16:9',length:'3 秒',limits:'保留原紙色',beats:[{at:0,visual:'輪廓'}]}
   const choose=(label,visual)=>({label,direction:label+'開場',beats:[{at:0,visual}],clip:'sample.mp4'})
   const one=choose('遠景','全貌'),two=choose('近景','紙纖維')
   const save=options=>writeFileSync(json,JSON.stringify({...proposal,options}))
@@ -259,8 +259,10 @@ test('多方案離線切換、播放、採用、發送回覆及回載一致',asy
   const [d]=await Promise.all([p.waitForEvent('download'),p.locator('#save').click()])
   const [brief]=await Promise.all([p.waitForEvent('download'),p.locator('#handoff').click()])
   const compact=JSON.parse(readFileSync(await brief.path()))
-  assert.equal(compact.direction,'近景開場')
-  assert.doesNotMatch(JSON.stringify(compact),/遠景|base64|beats|options|紙纖維/)
+  assert.deepEqual(compact,{
+    name:proposal.name,audience:proposal.audience,goal:proposal.goal,direction:two.direction,
+    sound:proposal.sound,ratio:proposal.ratio,length:proposal.length,limits:proposal.limits
+  })
   const saved=JSON.parse(readFileSync(await d.path()))
   assert.equal(saved.selected,'近景')
   writeFileSync(json,JSON.stringify(saved))
@@ -319,4 +321,61 @@ test('正式安裝不得帶入維護者的素材白名單或上下文預算工�
     assert.doesNotMatch(path,/(^|[\\/])(test|clean-input\.mjs|context\.mjs|direction-research\.md)($|[\\/])/)
     if(/\.(md|mjs|html)$/.test(path))assert.doesNotMatch(readFileSync(join(skill,path),'utf8'),/clean-input\.mjs|scripts\/context\.mjs|historical fixtures|stageInput\(/)
   }
+})
+
+import {deliverPages,preflight,route} from '../skills/texere/scripts/preflight.mjs'
+test('production routing preserves the original request and gates the cut',t=>{
+  const folder=mkdtempSync(join(tmpdir(),'texere-route-'))
+  t.after(()=>rmSync(folder,{recursive:true,force:true}))
+  const file=join(folder,'brief.json'),plan=join(folder,'plan.json'),page=join(folder,'plan.html')
+  const brief={requestProposal:false,planningOnly:false,decisions:{goal:'specified',audience:'specified',visualStyle:'specified',story:'delegated',assets:'specified',sound:'delegated',delivery:'specified'}}
+  const check=()=>{writeFileSync(file,JSON.stringify(brief));return preflight(file)}
+  const cli=(status,...args)=>{
+    const result=spawnSync(process.execPath,['skills/texere/scripts/preflight.mjs',file,...args],{encoding:'utf8'})
+    assert.equal(result.status,status,result.stderr||result.stdout)
+    return JSON.parse(result.stdout)
+  }
+  const blocked=action=>{
+    assert.throws(()=>deliverPages(join(folder,'film.mp4'),join(folder,'audit.json')),new RegExp('Production blocked: '+action))
+    assert.equal(existsSync(join(folder,'review.html')),false)
+  }
+  assert.throws(check,/plan.json/)
+  assert.deepEqual(cli(0,'--route'),{mode:'direct',open:[]})
+  const data={name:'紙雕',audience:'設計師',goal:'選運鏡',direction:'特寫',assets:'樣張',sound:'風聲',ratio:'16:9',length:'3 秒',beats:[{at:0,visual:'輪廓'}]}
+  writeFileSync(plan,JSON.stringify({...data,beats:[]}))
+  assert.throws(check,/timeline/)
+  writeFileSync(plan,JSON.stringify(data))
+  assert.deepEqual(check(),{mode:'direct',action:'produce',pending:[]})
+  assert.equal(cli(0,'--no-open').action,'produce')
+  assert.equal(existsSync(page),false)
+  brief.requestProposal=true
+  assert.equal(check().mode,'proposal')
+  assert.ok(existsSync(page))
+  assert.deepEqual(check(),{mode:'proposal',action:'produce',pending:[]})
+  brief.requestProposal=false
+  brief.planningOnly=true
+  assert.equal(check().action,'deliver-proposal')
+  assert.equal(cli(2,'--no-open').action,'deliver-proposal')
+  blocked('deliver-proposal')
+  brief.planningOnly=false
+  brief.decisions.sound='unresolved'
+  assert.deepEqual(check(),{mode:'proposal',action:'await-decision',pending:['sound']})
+  assert.deepEqual(cli(0,'--route'),{mode:'proposal',open:['sound']})
+  for(const sound of [' ','TBD','待確認']){
+    brief.resolutions={sound}
+    assert.deepEqual(check().pending,['sound'])
+  }
+  assert.equal(cli(2,'--no-open').action,'await-decision')
+  blocked('await-decision')
+  brief.decisions.assets='unresolved'
+  brief.resolutions={sound:'使用者選擇風聲'}
+  assert.deepEqual(check(),{mode:'proposal',action:'await-decision',pending:['assets']})
+  brief.resolutions.assets='使用提供的樣張'
+  assert.deepEqual(check(),{mode:'proposal',action:'produce',pending:[]})
+  assert.deepEqual(JSON.parse(readFileSync(file,'utf8')),brief)
+  writeFileSync(page,'<html></html>')
+  assert.throws(check,/populated/)
+  delete brief.decisions.sound
+  assert.throws(()=>route(brief),/sound/)
+  assert.throws(()=>route({}),/planningOnly/)
 })

@@ -10,15 +10,22 @@ const timing=read(source+'/references/rhythm.json')
 mkdirSync('dist',{recursive:true})
 const root=mkdtempSync('dist/packages-')
 const {version,license,repository,engines,homepage}=manifest
-for(const name of ['core','openai','anthropic']){
+for(const name of ['core','openai','anthropic','skill','openai-skill','anthropic-skill']){
   const dir=join(root,name)
   mkdirSync(dir)
-  const description=name==='core'?'Shared Texere agent skill, motion library and production tools.':
+  const installer=name.endsWith('skill')
+  const brand=name.split('-')[0]
+  const entry=['core','skill'].includes(name)?'skill':brand+'-skill'
+  const description=installer?'Install the Texere agent skill with '+(name==='skill'?'both':brand==='openai'?'OpenAI':'Anthropic')+' film collections.':name==='core'?'Shared Texere agent skill, motion library and production tools.':
     'Offline '+(name==='openai'?'OpenAI':'Anthropic')+' reference studies for Texere.'
-  write(join(dir,'package.json'),{name:'@texere-labs/'+name,version,license,repository,engines,homepage,description,publishConfig:{access:'public'}})
-  writeFileSync(join(dir,'README.md'),'# @texere-labs/'+name+'\n\n'+description+'\n\nInstall with `npx texere@'+version+' install --brand '+(name==='core'?'all':name)+'`.\n')
+  write(join(dir,'package.json'),{name:'@texere-labs/'+name,version,license,repository,engines,homepage,description,
+    ...(installer?{bin:{[name]:'bin/texere.mjs'},texereBrand:name==='skill'?undefined:brand}:{}),
+    publishConfig:{access:'public'}})
+  writeFileSync(join(dir,'README.md'),'# @texere-labs/'+name+'\n\n'+description+'\n\nInstall with `npx @texere-labs/'+entry+' install`.\n')
   cpSync('LICENSE',join(dir,'LICENSE'))
-  if(name==='core'){
+  if(installer){
+    for(const file of ['texere.mjs','bundle.mjs'])cpSync(join('bin',file),join(dir,'bin',file))
+  }else if(name==='core'){
     const skill=join(dir,'skill')
     cpSync(source,skill,{recursive:true,filter:f=>!/(?:^|[\\/])(?:previews|__pycache__)$/.test(f)})
     for(const file of ['openai','anthropic','rhythm'])write(join(skill,'references',file+'.json'),[])

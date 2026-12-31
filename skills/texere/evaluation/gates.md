@@ -2,6 +2,8 @@
 
 ## Before production
 
+Run [preflight](../references/contracts.md) against the original brief and current plan before the first cut and after scope changes. Stop on error, planning-only delivery or pending decisions.
+
 Check audience, single promise, evidence, technique, assets, sound and delivery. Compare a known state before and after the key action. Save the trigger and values. Repeat with a different input. Distinguish supplied, prefilled, computed and agent-selected content. Never claim an existing result was generated.
 
 Watch the first complete change without the brief. Identify the product, the input and a visible consequence. If a different product could use the same footage with a title swap, restore the missing operation before refining the opening.

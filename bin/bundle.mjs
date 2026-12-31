@@ -10,7 +10,9 @@ const write=(file,data)=>writeFileSync(file,JSON.stringify(data,null,2)+'\n')
 const local=fileURLToPath(new URL('../skills/texere',import.meta.url))
 export function selection(args){
   const i=args.indexOf('--brand')
-  const brand=i<0?'all':args.splice(i,2)[1]
+  const preset=manifest.texereBrand
+  const brand=i<0?(preset??'all'):args.splice(i,2)[1]
+  if(preset && brand!==preset)throw Error('This package installs '+preset+' only. Use @texere-labs/skill for other collections.')
   if(!['all','anthropic','openai'].includes(brand))throw Error('Expected --brand all|anthropic|openai')
   return brand==='all'?['openai','anthropic']:[brand]
 }

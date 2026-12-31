@@ -5,7 +5,7 @@ import {pathToFileURL} from 'node:url'
 // Count package downloads across both channels, including dependencies.
 export function totalDownloads(npm, releases) {
   const counts = releases.filter(r => !r.draft).flatMap(r => r.assets)
-    .filter(a => /^texere-(?:labs-(?:core|anthropic|openai)-)?\d+\.\d+\.\d+\.tgz$/.test(a.name))
+    .filter(a => /^texere-(?:labs-(?:core|anthropic|openai|skill|anthropic-skill|openai-skill)-)?\d+\.\d+\.\d+\.tgz$/.test(a.name))
     .map(a => a.download_count)
   return [...npm,...counts].reduce((sum,n) => {
     if (!Number.isSafeInteger(n) || n < 0) throw Error('Missing download count')
@@ -19,8 +19,8 @@ if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) 
   const date = t => new Date(t).toISOString().slice(0,10)
   const yesterday = Math.floor(Date.now()/day)*day-day
   const npm = []
-  for(const name of ['texere','@texere-labs/core','@texere-labs/anthropic','@texere-labs/openai']) {
-    const first=name==='texere'?'2026-12-26':'2026-12-29'
+  for(const name of ['texere','@texere-labs/core','@texere-labs/anthropic','@texere-labs/openai','@texere-labs/skill','@texere-labs/openai-skill','@texere-labs/anthropic-skill']) {
+    const first=name.endsWith('skill')?'2026-12-31':name==='texere'?'2026-12-26':'2026-12-29'
     for(let start=Date.parse(first);start<=yesterday;start+=365*day){
       const end=Math.min(start+364*day,yesterday)
       const url='https://api.npmjs.org/downloads/point/'+date(start)+':'+date(end)+'/'+encodeURIComponent(name)

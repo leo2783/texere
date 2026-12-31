@@ -23,7 +23,7 @@ jobs:
           version=$(node -p "require('./package.json').version")
           test "$GITHUB_REF_NAME" = "v$version"
           mkdir -p dist
-          for name in texere @texere-labs/core @texere-labs/anthropic @texere-labs/openai; do
+          for name in texere @texere-labs/core @texere-labs/anthropic @texere-labs/openai @texere-labs/skill @texere-labs/openai-skill @texere-labs/anthropic-skill; do
             npm pack "$name@$version" --ignore-scripts --pack-destination dist
           done
           node test/release-check.mjs --live

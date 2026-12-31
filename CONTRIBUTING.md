@@ -7,12 +7,22 @@ FFmpeg and FFprobe on PATH for media checks. Frame analysis tests also need
 Python 3.10+ with NumPy and opencv-python-headless. Set `TEXERE_PYTHON` to
 select a Python interpreter. For full motion coverage set `BLENDER` and `CXX`
 to the Blender and C++17 compiler executables if `blender` and `g++` are
-not on PATH. Tests render temporary previews from source. From the repository root run
+not on PATH. From the repository root run
 
 ```sh
 npm ci
 npm test
 ```
+
+| Command | Coverage |
+| --- | --- |
+| `npm test` | Everyday checks including routing, offline pages, motion math, browser interaction and short media fixtures |
+| `npm run test:render` | Temporary template renders from source, frame decoding, Blender studio output and native C++ particles |
+| `npm run test:full` | Both groups in one run, also used by `prepack` and `npm run pack:local` |
+
+Run the render checks after changing a template or preview renderer. Check
+the skipped count before reporting coverage. Missing Blender or a C++17
+compiler can skip a render check.
 
 Run `npm run motion:preview` with the tools above to rebuild the offline
 gallery in `dist/motion-lab/index.html`. It includes a six-second timing
@@ -48,17 +58,28 @@ Link to reference films and document the parts you actually inspected.
 ## Verify the change
 
 Add regression coverage under `test/` for changed behavior. Run `npm test`
-and report skipped checks or missing tools. For film changes follow the
+and report skipped checks or missing tools.
+
+When editing creative guidance, review two briefs using the same product
+and assets. Leave the subject open in one and assign a subject in the other.
+For the open brief, check that the maker compares different viewer decisions
+and consequences before choosing a motif or score. For the assigned brief,
+check that the maker keeps the subject and explores ways to show its value.
+Look for arbitrary shot quotas or a reference example imposed on both.
+Automated tests check routing and the exported brief. Assess these creative
+choices from the proposals themselves.
+
+For film changes follow the
 [rebuild instructions](examples/README.md), inspect transitions and listen
 to the complete export. For packaging changes run
 
 ```sh
 npm run pack:local
-npx --yes --package=./dist/texere-0.2.0.tgz texere install .test-install
-npm publish ./dist/texere-0.2.0.tgz --dry-run
+npx --yes --package=./dist/texere-0.2.1.tgz texere install .test-install
+npm publish ./dist/texere-0.2.1.tgz --dry-run
 ```
 
-Use the filename produced by your build and a fresh test directory. Verify the CLI, core and two case archives. Publish the three scoped packages before the CLI. Keep
+Use the filename produced by your build and a fresh test directory. Verify all seven archives. Publish core and both case libraries before the three skill installers and the legacy CLI. Keep
 examples, tests and local previews outside the package. Public release is a
 separate maintainer action.
 

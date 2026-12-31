@@ -22,7 +22,7 @@ function versioned(html,kind){
   const id=createHash('sha256').update(html).digest('hex').slice(0,16)
   return html.replace('/*SCOPE*/null',JSON.stringify(kind+'-'+id))
 }
-function proposal(p,input,paired){
+export function validatePlan(p,input){
   const valid=x=>typeof x==='string'&&!!x.trim()&&!/^(Undecided|待確認|待補|TODO|TBD)$/i.test(x.trim())
   for(const k of ['name','audience','goal','direction','assets','sound','ratio','length'])
     if(!valid(p[k]))throw Error('Have the agent complete plan field '+k)
@@ -58,15 +58,21 @@ function proposal(p,input,paired){
     })
     if(p.selected!==undefined&&!labels.has(p.selected))throw Error('Unknown selection')
   }
+  return {beats,options}
+}
+function proposal(p,input,paired){
+  const {beats,options}=validatePlan(p,input)
   const data=JSON.stringify({...p,beats,options}).replaceAll('<','\\u003c')
   return versioned(template('plan',p).replace('<!--PAIR-->',()=>paired?'<a href="review.html" target="_blank" rel="noopener">'+label(p,"Review film")+'</a>':'').replace('/*PLAN*/',()=>data),'plan')
 }
 export function board(file='texere-board.html',input,paired=false){
   const preset=input?JSON.parse(readFileSync(input,'utf8')):{}
+  writeFileSync(file,renderBoard(file,input,preset,paired),{flag:'wx'})
+  console.log(resolve(file))
+}
+export function renderBoard(file,input,preset,paired=false){
   if(basename(file).toLowerCase()==='plan.html'||preset.beats&&!preset.review){
-    writeFileSync(file,proposal(preset,input,paired),{flag:'wx'})
-    console.log(resolve(file))
-    return
+    return proposal(preset,input,paired)
   }
   if(preset.review){
     const {review}=preset
@@ -74,9 +80,7 @@ export function board(file='texere-board.html',input,paired=false){
     if(!review.question||!review.reason||!Array.isArray(review.cuts))throw Error('Missing question or rationale, or invalid cuts format')
     if(!review.cuts.length){
       const data=JSON.stringify({name:preset.name,...review,issues:gaps(review)}).replaceAll('<','\\u003c')
-      writeFileSync(file,template('proposal',preset).replace('/*DATA*/',()=>data),{flag:'wx'})
-      console.log(resolve(file))
-      return
+      return template('proposal',preset).replace('/*DATA*/',()=>data)
     }
     const media=review.cuts.map(c=>{
       if(!c.name||!c.why||!c.file?.toLowerCase().endsWith('.mp4')||!Array.isArray(c.scenes)||c.scenes[0]?.at!==0||
@@ -91,15 +95,12 @@ export function board(file='texere-board.html',input,paired=false){
     const data=JSON.stringify({name:preset.name,cuts}).replaceAll('<','\\u003c')
     const html=template('review',preset).replace('<!--PAIR-->',()=>paired?'<a target="_blank" rel="noopener" href="plan.html">'+label(preset,"Film plan")+'</a>':'').replace('/*REVIEW*/',()=>data)
       .replace('<!--MEDIA-->',()=>media.map(v=>'<video playsinline preload="metadata" src="data:video/mp4;base64,'+v+'"></video>').join(''))
-    writeFileSync(file,versioned(html,'review'),{flag:'wx'})
-    console.log(resolve(file))
-    return
+    return versioned(html,'review')
   }
   const data={musicSources:JSON.parse(read('references/music-sources.json')),cases,preset}
   const html=template('index',preset).replace('<!--PAIR-->',()=>paired?'<a target="_blank" rel="noopener" href="review.html">'+label(preset,"Review film")+'</a>':'').replace('/*DATA*/',()=>JSON.stringify(data).replaceAll('<','\\u003c'))
     .replace('/*APP*/',()=>template('app',preset))
-  writeFileSync(file,html,{flag:'wx'})
-  console.log(resolve(file))
+  return html
 }
 export function pages(folder,plan,review){
   if(!folder||!plan||!review)throw Error('Provide a new directory, plan JSON and review JSON')

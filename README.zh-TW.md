@@ -1,6 +1,6 @@
 # <img src="https://raw.githubusercontent.com/leo2783/texere/main/skills/texere/assets/logo.svg" width="44" height="44" alt=""> Texere
 
-[English](https://github.com/leo2783/texere/blob/main/README.md) · 繁體中文 · [網站](https://leo2783.github.io/texere/?lang=zh) · [npm](https://www.npmjs.com/package/texere) · [Releases](https://github.com/leo2783/texere/releases)
+[English](./README.md) · 繁體中文 · [網站](https://leo2783.github.io/texere/?lang=zh) · [npm](https://www.npmjs.com/package/@texere-labs/skill) · [Releases](https://github.com/leo2783/texere/releases)
 
 Texere 是一套製作產品宣傳片的 Agent Skill。提供專案、截圖或螢幕錄影，就能從分鏡企劃做到成片。素材還沒備齊時，也可以先找出缺少的鏡頭。
 
@@ -11,22 +11,28 @@ Texere 是一套製作產品宣傳片的 Agent Skill。提供專案、截圖或�
 
 ## 快速開始
 
-需要 Node.js 24.22.3 以上版本。在終端機執行以下指令，選擇要安裝 Texere 的 Agent。
+使用 Node.js 24.22.3 以上版本，在終端機執行以下指令，再選擇要安裝 Texere 的 Agent。
 
 ```sh
-npx texere install
+npx @texere-labs/skill install
 ```
 
-支援讀取 SKILL.md 的 Agent 都可以使用 Texere。Agent 和影片品牌可以自由搭配，例如在 Codex 參考 Anthropic 的影片，或在 Claude Code 參考 OpenAI 的影片。安裝時從 npm 下載同版本的核心與所選案例庫，安裝後可離線查詢。
+### 進階安裝選項
 
-| 使用 Texere 的 Agent | 參考影片 | 指令 |
-| --- | --- | --- |
-| Codex | Anthropic · 30 | `npx texere install --agent codex --brand anthropic` |
-| Claude Code | OpenAI · 27 | `npx texere install --agent claude --brand openai` |
-| 所有偵測到的預設位置 | 全部 57 支 | `npx texere install --agent all --brand all` |
-| 自訂目錄 | 全部 57 支 | `npx texere install ./skills --brand all` |
+預設安裝 OpenAI 和 Anthropic 共 57 支影片案例。`--brand` 選擇案例庫，`--agent` 指定安裝位置，兩者可自由搭配。
 
-其他 Agent 請把 `./skills` 換成它讀取 Skill 的目錄。`--agent all` 只會選取已偵測到的 Codex 和 Claude Code 目錄。省略 `--brand` 時會安裝兩個案例庫。
+| 參數 | 可用值 |
+| --- | --- |
+| `--agent` | `codex`、`claude`、`all`（所有偵測到的 Agent） |
+| `--brand` | `openai`（27 支）、`anthropic`（30 支）、`all`（預設） |
+
+例如，為 Codex 只安裝 OpenAI 案例庫。
+
+```sh
+npx @texere-labs/skill install --agent codex --brand openai
+```
+
+安裝到自訂目錄時，以目錄路徑取代 `--agent`，例如 `npx @texere-labs/skill install ./skills`。
 
 ## 使用範例
 
@@ -54,9 +60,9 @@ npx texere install
 
 ## 成片與審片
 
-完整製作會交付影片和兩個可在瀏覽器開啟的頁面。`plan.html` 展示分鏡、節奏與配樂安排。`review.html` 可在播放時標記要修改的片段，並把附有時間碼的留言複製回對話。
+需求已明確或已授權 AI 決定時，可直接製作。若你要求提案，或仍有重大選擇待確認，Texere 會先用 `plan.html` 展示分鏡、節奏與配樂安排。需要提案時會自動開啟提案頁。交付影片時會自動開啟 `review.html`，你可以在播放時標記要修改的片段，並把附有時間碼的留言複製回對話。
 
-**將留言存入專案**　使用 0.1.1 以上版本產生的頁面時，在已安裝的 `texere` 目錄執行以下指令，將範例路徑換成兩個頁面所在的資料夾。開啟終端顯示的本機網址，送出的留言會寫入同目錄的 `plan.feedback.json` 和 `review.feedback.json`。直接開啟 HTML 時，留言只會留在原瀏覽器，切換前請先匯出。
+**將留言存入專案**　使用 0.1.1 以上版本產生的頁面時，在已安裝的 `texere` 目錄執行以下指令，將範例路徑換成產生的頁面所在的資料夾。開啟終端顯示的本機網址，送出的留言會寫入同目錄的 `plan.feedback.json` 或 `review.feedback.json`。直接開啟 HTML 時，留言只會留在原瀏覽器，切換前請先匯出。
 
 ```sh
 node scripts/feedback.mjs /path/to/delivery

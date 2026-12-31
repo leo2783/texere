@@ -1,6 +1,6 @@
 # <img src="https://raw.githubusercontent.com/leo2783/texere/main/skills/texere/assets/logo.svg" width="44" height="44" alt=""> Texere
 
-English · [繁體中文](https://github.com/leo2783/texere/blob/main/README.zh-TW.md) · [Website](https://leo2783.github.io/texere/?lang=en) · [npm](https://www.npmjs.com/package/texere) · [Releases](https://github.com/leo2783/texere/releases)
+English · [繁體中文](./README.zh-TW.md) · [Website](https://leo2783.github.io/texere/?lang=en) · [npm](https://www.npmjs.com/package/@texere-labs/skill) · [Releases](https://github.com/leo2783/texere/releases)
 
 Texere is an agent skill for making product launch films from a working project, screenshots or screen recordings. Go from storyboard to finished film, or start with a list of shots you still need.
 
@@ -11,22 +11,28 @@ Texere is an agent skill for making product launch films from a working project,
 
 ## Quick start
 
-With Node.js 24.22.3 or later, run the following command and choose your agent.
+With Node.js 24.22.3 or later, run this command in your terminal and choose your agent.
 
 ```sh
-npx texere install
+npx @texere-labs/skill install
 ```
 
-Use Texere with an agent that supports SKILL.md. Mix and match freely. Codex can use Anthropic film studies and Claude Code can use OpenAI film studies. The installer fetches the matching core and selected libraries from npm for offline use.
+### Advanced installation options
 
-| Agent or folder | Reference films | Command |
-| --- | --- | --- |
-| Codex | Anthropic · 30 | `npx texere install --agent codex --brand anthropic` |
-| Claude Code | OpenAI · 27 | `npx texere install --agent claude --brand openai` |
-| All detected presets | All 57 | `npx texere install --agent all --brand all` |
-| Custom folder | All 57 | `npx texere install ./skills --brand all` |
+By default, Texere installs all 57 OpenAI and Anthropic film studies. Choose the collection with `--brand` and the destination with `--agent`. Any combination works.
 
-For another agent, replace `./skills` with its skills directory. `--agent all` targets detected Codex and Claude Code directories. Omitting `--brand` installs both libraries.
+| Option | Values |
+| --- | --- |
+| `--agent` | `codex`, `claude`, `all` (all detected agents) |
+| `--brand` | `openai` (27 films), `anthropic` (30 films), `all` (default) |
+
+For example, install only the OpenAI collection for Codex.
+
+```sh
+npx @texere-labs/skill install --agent codex --brand openai
+```
+
+For a custom destination, replace `--agent` with a directory path, as in `npx @texere-labs/skill install ./skills`.
 
 ## Example prompts
 
@@ -54,9 +60,9 @@ Select Texere in your agent. You can ask for a shot list, a storyboard or a fini
 
 ## Deliverables
 
-A full production includes the film and two pages you can open in a browser. Preview the storyboard, pacing and music in `plan.html`. In `review.html`, pause on a shot, leave a note and copy the timestamped feedback into chat.
+When the brief settles the major choices or delegates them to Texere, production can start directly. Request a proposal or leave a major choice open to preview the storyboard, pacing and music in `plan.html`. Preflight opens the proposal automatically when needed. Delivery opens `review.html` for every film. Pause on a shot, leave a note and copy the timestamped feedback into chat.
 
-**Save feedback in the project.** For pages generated with 0.1.1 or later, run the following command from the installed `texere` directory. Replace the example path with the folder containing the pages. Open the printed local URL. Submitted notes are saved to `plan.feedback.json` and `review.feedback.json` beside the pages. Opening an HTML file directly keeps notes in the browser. Export them before switching browsers.
+**Save feedback in the project.** For pages generated with 0.1.1 or later, run the following command from the installed `texere` directory. Replace the example path with the folder containing the generated page or pages. Open the printed local URL. Submitted notes are saved to the corresponding `plan.feedback.json` or `review.feedback.json` beside the pages. Opening an HTML file directly keeps notes in the browser. Export them before switching browsers.
 
 ```sh
 node scripts/feedback.mjs /path/to/delivery

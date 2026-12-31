@@ -4,10 +4,10 @@ import { chromium } from 'playwright-core'
 import { preview } from 'vite'
 import {totalDownloads} from '../downloads.mjs'
 
-test('includes all four packages without counting film downloads or draft releases',()=>{
+test('includes all seven packages without counting film downloads or draft releases',()=>{
   const assets = ['texere-0.2.0.tgz','texere-labs-core-0.2.0.tgz','texere-labs-openai-0.2.0.tgz',
-    'texere-labs-anthropic-0.2.0.tgz','film.mp4','SHA256SUMS'].map(name=>({name,download_count:2}))
-  assert.equal(totalDownloads([1,2,3,4],[{assets},{draft:true,assets}]),18)
+    'texere-labs-anthropic-0.2.0.tgz','texere-labs-skill-0.2.1.tgz','texere-labs-openai-skill-0.2.1.tgz','texere-labs-anthropic-skill-0.2.1.tgz','film.mp4','SHA256SUMS'].map(name=>({name,download_count:2}))
+  assert.equal(totalDownloads([1,2,3,4],[{assets},{draft:true,assets}]),24)
   assert.throws(()=>totalDownloads([undefined],[]))
 })
 import openai from '../../skills/texere/references/openai.json' with { type: 'json' }
@@ -148,12 +148,12 @@ test('Texere Pages site', async t => {
       navigator.clipboard.writeText = async value => { window.copied = value }
     })
     await page.locator('.intro .install button').tap()
-    assert.equal(await page.evaluate(() => window.copied), 'npx texere install')
+    assert.equal(await page.evaluate(() => window.copied), 'npx @texere-labs/skill install')
     await page.evaluate(() => {
       navigator.clipboard.writeText = async () => { throw new Error('denied') }
     })
     await page.locator('.intro .install button').tap()
-    assert.equal(await page.evaluate(() => getSelection().toString()), 'npx texere install')
+    assert.equal(await page.evaluate(() => getSelection().toString()), 'npx @texere-labs/skill install')
   })
   await t.test('reference choices come from skill metadata in either language', async () => {
     for (const lang of ['zh', 'en']) {
@@ -176,12 +176,12 @@ test('Texere Pages site', async t => {
   await t.test('filters case packs independently of the agent', async () => {
     await page.goto(base + '?lang=en')
     await page.getByRole('button',{name:'Other agent'}).click()
-    assert.equal(await page.locator('.setup .install code').textContent(),'npx texere install ./skills --brand all')
+    assert.equal(await page.locator('.setup .install code').textContent(),'npx @texere-labs/skill install ./skills')
     await page.getByRole('button',{name:'Both agents',exact:true}).click()
     for (const [name,count] of [['Anthropic',30],['OpenAI',27]]) {
       await page.getByRole('button',{name,exact:true}).click()
       assert.equal(await page.locator('#reference option').count(),count+1)
-      assert.equal(await page.locator('.setup .install code').textContent(),'npx texere install --agent all --brand '+name.toLowerCase())
+      assert.equal(await page.locator('.setup .install code').textContent(),'npx @texere-labs/'+name.toLowerCase()+'-skill install --agent all')
     }
     await page.getByRole('button',{name:'Both brands'}).click()
     assert.equal(await page.locator('#reference option').count(),index.length+1)
@@ -203,7 +203,7 @@ test('Texere Pages site', async t => {
     for (const [agent, prefix] of [['Codex', '$texere'], ['Claude Code', '/texere']]) {
       await page.getByRole('button', {name: agent, exact: true}).click()
       await page.locator('.setup .install button').click()
-      assert.equal(await copied(), 'npx texere install --agent ' + agent.split(' ')[0].toLowerCase() + ' --brand all')
+      assert.equal(await copied(), 'npx @texere-labs/skill install --agent ' + agent.split(' ')[0].toLowerCase())
       await copy.click()
       assert.equal(await copied(), prefix + ' Show the new workflow.\n' + await page.locator('.reference-message').innerText())
     }

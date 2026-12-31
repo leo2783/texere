@@ -55,7 +55,7 @@ try {
       }
     })
   }else if(cmd==='board'||cmd==='pages'){
-    await withSkill(['openai','anthropic'],async source=>{
+    await withSkill(selection([]),async source=>{
       const api=await import(pathToFileURL(join(source,'scripts/board.mjs')))
       return api[cmd](a,b,c)
     })
