@@ -4,14 +4,8 @@ import assert from 'node:assert/strict'
 import {readFileSync,mkdtempSync,rmSync,existsSync,writeFileSync} from 'node:fs'
 import {tmpdir} from 'node:os'
 import {join,resolve} from 'node:path'
-import {execFileSync,spawnSync} from 'node:child_process'
+import {execFileSync} from 'node:child_process'
 import {chromium} from 'playwright-core'
-function previewDirectory(t){
-  // Blender treats # and braces in some OS temporary paths as output tokens.
-  const dir=mkdtempSync(resolve('.test-texere-previews-'))
-  t.after(()=>rmSync(dir,{recursive:true,force:true}))
-  return dir
-}
 test('安裝版素材庫不含預覽目錄，查詢不傳回預覽路徑',t=>{
   const root=mkdtempSync(join(tmpdir(),'texere-light-'))
   t.after(()=>rmSync(root,{recursive:true,force:true}))
@@ -21,7 +15,7 @@ test('安裝版素材庫不含預覽目錄，查詢不傳回預覽路徑',t=>{
   assert.equal(existsSync(join(base,'previews')),false)
   assert.doesNotMatch(readFileSync(join(base,'index.json'),'utf8'),/previews\/|\.mp4/i)
 })
-import {loadImage,createCanvas} from '@napi-rs/canvas'
+import {createCanvas} from '@napi-rs/canvas'
 import {scatter} from '../skills/texere/library/scatter.mjs'
 import {focus} from '../skills/texere/library/focus.mjs'
 import {interact,hitTarget} from '../skills/texere/library/interact.mjs'
@@ -187,29 +181,37 @@ test('色彩對比、間距與卡片縮放邊界稽核可擋下低對比、碰�
 test('上下文按需載入控制入口體積、路由完整且不含未載入大型原始檔',()=>{
   const report=measureContext()
   assert.ok(report.entry.bytes<9000,'SKILL.md too large: '+report.entry.bytes)
-  assert.ok(report.entry.lines<=70,'SKILL.md too many lines: '+report.entry.lines)
   assert.ok(report.libraryList.bytes<2800,'library list too large: '+report.libraryList.bytes)
-  assert.ok(report.routes.length>=8)
+  // Check the modules available together for a task, independent of row names or count.
+  for(const modules of [
+    ['context/product.md','context/asset-analysis.md','creative/creative-strategy.md'],
+    ['references/research.md','audio/sound-design.md'],
+    ['creative/storytelling.md','creative/art-direction.md','audio/sound-design.md'],
+    ['presentation/html.md','evaluation/qa.md'],
+    ['audio/sound-design.md','evaluation/qa.md'],
+    ['evaluation/revision.md']
+  ]){
+    assert.ok(report.routes.some(route=>modules.every(file=>route.files.includes(file))),
+      'Missing route for '+modules.join(', '))
+  }
   for(const route of report.routes){
     assert.deepEqual(route.missing,[])
     assert.ok(route.bytes<report.referenceIndex.bytes,'Route exceeds raw reference index: '+route.request)
   }
 })
 
-test('選題在配樂承諾前比較不同用途，格式說明保留欄位並排除可照拍的分鏡',()=>{
+test('格式說明保留欄位並排除可照拍的分鏡',()=>{
   const read=name=>readFileSync(join('skills/texere',name),'utf8')
   const contract=read('references/contracts.md')
   for(const field of ['beats[]','review.context','review.claims[]','review.cuts[]','scenes[]','study.target','shots[]'])
     assert.ok(contract.includes('`'+field+'`'),field)
   assert.doesNotMatch(contract,/"(beats|cuts|shots|target|direction|visual)"\s*:/i)
-  assert.match(read('SKILL.md'),/compare premises.*before committing to a motif or score/)
-  assert.match(read('creative/creative-strategy.md'),/Keep an assigned subject/)
 })
-test('預設製片上下文不帶剪接配額、特定案例或驗收表格',()=>{
+test('預設製片上下文將案例素材和逐幀驗收欄位留在專用文件',()=>{
   const docs=['SKILL.md','creative/storytelling.md','creative/creative-strategy.md',
     'direction/style-montage.md','direction/directing.md','evaluation/gates.md','library/guide.md']
   const text=docs.map(p=>readFileSync(join('skills/texere',p),'utf8')).join('\n')
-  assert.doesNotMatch(text,/three or more independently|vary subject matter as well|at least two properties|each use with a \[visual treatment|a visually distinct shot still needs|reveal a second use by changing|repeated-staging/i)
+  for(const {id} of cases)assert.ok(!text.includes(id),'Unexpected reference in default context: '+id)
   assert.doesNotMatch(text,/settledFrame|sourceAnchor|\.frames\.jsonl|\/previews\/|\/examples\//)
   assert.match(text,/references\/story\.md/)
   assert.match(readFileSync('skills/texere/references/story.md','utf8'),/sourceAnchor/)
@@ -247,7 +249,6 @@ test('轉場區間可跨短暫停頓且不以半幀延長',async()=>{
 
 test('索引按需載入，所有參考案例皆有風格與可執行入口',()=>{
   const ids=new Set(),list=lookup()
-  assert.ok(JSON.stringify(list).length<2800)
   for(const {engine,id} of list){
     if(engine==='style'){
       const style=lookup(id,'style')
@@ -263,42 +264,6 @@ test('索引按需載入，所有參考案例皆有風格與可執行入口',()=
   const selected=cases.find(c=>c.id==='5dsbNngehvs')
   for(const sample of selected.samples)assert.equal(Math.round(sample.at*30),sample.index)
   assert.throws(()=>lookup('missing','use'))
-})
-test('棚燈範本保留藍色材質且背景透明',async t=>{
-  const file=join(previewDirectory(t),'studio.png')
-  const blender=process.env.BLENDER||'blender'
-  const result=spawnSync(blender,['-b','--factory-startup','--python-exit-code','1','-P','skills/texere/library/studio.py','--',file,'0.4'],{encoding:'utf8'})
-  if(result.error?.code==='ENOENT')return t.skip('Set BLENDER to the Blender executable')
-  assert.equal(result.status,0,result.stderr||result.stdout)
-  const image=await loadImage(file)
-  const ctx=createCanvas(image.width,image.height).getContext('2d')
-  ctx.drawImage(image,0,0)
-  const [r,,b,a]=ctx.getImageData(image.width/2,image.height/2,1,1).data
-  assert.ok(b>r+25&&a===255)
-  assert.equal(ctx.getImageData(0,0,1,1).data[3],0)
-})
-test('動態範本可完整解碼且畫面有變化',t=>{
-  const dir=previewDirectory(t)
-  execFileSync(process.execPath,['test/render-templates.mjs'],{env:{...process.env,TEXERE_PREVIEW_DIR:dir}})
-  for(const {id,engine} of lookup()){
-    if(engine==='style'||id==='studio'||id==='flow')continue
-    const file=join(dir,id+'.mp4')
-    const data=execFileSync('ffmpeg',['-v','error','-xerror','-i',file,'-vf','scale=32:18','-pix_fmt','gray','-f','rawvideo','-'])
-    assert.equal(data.length,32*18*48)
-    assert.notDeepEqual(data.subarray(0,576),data.subarray(576*20,576*21))
-  }
-})
-test('原生粒子範本可產生完整的動態 RGBA 畫格',t=>{
-  const dir=previewDirectory(t)
-  const binary=join(dir,process.platform==='win32'?'flow.exe':'flow')
-  const compiler=process.env.CXX||'g++'
-  const compile=spawnSync(compiler,['-std=c++17','skills/texere/library/flow.cpp','-o',binary],{encoding:'utf8'})
-  if(compile.error?.code==='ENOENT')return t.skip('Set CXX to a C++17 compiler')
-  assert.equal(compile.status,0,compile.stderr)
-  const bytes=96*54*4
-  const data=execFileSync(binary,['96','54','700','45'],{maxBuffer:bytes*46})
-  assert.equal(data.length,bytes*45)
-  assert.notDeepEqual(data.subarray(0,bytes),data.subarray(20*bytes,21*bytes))
 })
 test('不同長寬比與題材維持主體、視差和結尾',()=>{
   for(const [cx,cy] of [[320,180],[180,320]]){

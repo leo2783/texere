@@ -34,13 +34,15 @@
   "scripts": {
     "texere": "node bin/texere.mjs",
     "test": "node --test test/skill.test.mjs test/audit.test.mjs test/delivery.test.mjs test/motion.test.mjs test/primitives.test.mjs",
+    "test:render": "node --test test/render.test.mjs",
+    "test:full": "node --test \"test/*.test.mjs\"",
     "motion:preview": "node test/motion-gallery.mjs",
     "audit:film": "node skills/texere/scripts/audit.mjs",
     "board": "node bin/texere.mjs board",
     "film": "node examples/night-crossing/render.mjs",
-    "prepack": "npm test",
+    "prepack": "npm run test:full",
     "verify:film": "node skills/texere/scripts/delivery.mjs",
-    "pack:local": "npm test && node test/packages.mjs && npm pack --ignore-scripts --pack-destination dist && node test/release-check.mjs"
+    "pack:local": "npm run test:full && node test/packages.mjs && npm pack --ignore-scripts --pack-destination dist && node test/release-check.mjs"
   },
   "devDependencies": {
     "@napi-rs/canvas": "^1.2.1",

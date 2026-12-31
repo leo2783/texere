@@ -220,7 +220,7 @@ test('多方案離線切換、播放、採用、發送回覆及回載一致',asy
   const root=mkdtempSync(join(tmpdir(),'cv-choice-'))
   t.after(()=>rmSync(root,{recursive:true,force:true}))
   const json=join(root,'p.json'),html=join(root,'plan.html')
-  const proposal={name:'紙雕',audience:'設計師',goal:'選運鏡',direction:'特寫',assets:'樣張',sound:'風聲',ratio:'16:9',length:'3 秒',beats:[{at:0,visual:'輪廓'}]}
+  const proposal={name:'紙雕',audience:'設計師',goal:'選運鏡',direction:'特寫',assets:'樣張',sound:'風聲',ratio:'16:9',length:'3 秒',limits:'保留原紙色',beats:[{at:0,visual:'輪廓'}]}
   const choose=(label,visual)=>({label,direction:label+'開場',beats:[{at:0,visual}],clip:'sample.mp4'})
   const one=choose('遠景','全貌'),two=choose('近景','紙纖維')
   const save=options=>writeFileSync(json,JSON.stringify({...proposal,options}))
@@ -259,8 +259,10 @@ test('多方案離線切換、播放、採用、發送回覆及回載一致',asy
   const [d]=await Promise.all([p.waitForEvent('download'),p.locator('#save').click()])
   const [brief]=await Promise.all([p.waitForEvent('download'),p.locator('#handoff').click()])
   const compact=JSON.parse(readFileSync(await brief.path()))
-  assert.equal(compact.direction,'近景開場')
-  assert.doesNotMatch(JSON.stringify(compact),/遠景|base64|beats|options|紙纖維/)
+  assert.deepEqual(compact,{
+    name:proposal.name,audience:proposal.audience,goal:proposal.goal,direction:two.direction,
+    sound:proposal.sound,ratio:proposal.ratio,length:proposal.length,limits:proposal.limits
+  })
   const saved=JSON.parse(readFileSync(await d.path()))
   assert.equal(saved.selected,'近景')
   writeFileSync(json,JSON.stringify(saved))
