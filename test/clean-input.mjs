@@ -7,9 +7,10 @@ function expected(){
   const lines=readFileSync(join(root,'README.md'),'utf8').split(/\r?\n/)
   const description=lines.find(s=>s.startsWith('Texere is an agent skill '))
   const install=lines.find(s=>s.startsWith('With Node.js '))
-  if(!description||!install||!lines.includes('npx texere install'))throw Error('Check product facts')
+  const command='npx @texere-labs/skill install'
+  if(!description||!install||!lines.includes(command))throw Error('Check product facts')
   return new Map([
-    ['product.txt',Buffer.from(['Texere',description,install,'npx texere install',''].join('\n'))],
+    ['product.txt',Buffer.from(['Texere',description,install,command,''].join('\n'))],
     ...['logo.svg','logo.png'].map(name=>[name,readFileSync(join(root,'skills/texere/assets',name))])
   ])
 }
