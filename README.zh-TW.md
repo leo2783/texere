@@ -1,6 +1,6 @@
 # <img src="https://raw.githubusercontent.com/leo2783/texere/main/skills/texere/assets/logo.svg" width="44" height="44" alt=""> Texere
 
-[English](https://github.com/leo2783/texere/blob/main/README.md) · 繁體中文 · [網站](https://leo2783.github.io/texere/?lang=zh) · [npm](https://www.npmjs.com/package/texere) · [Releases](https://github.com/leo2783/texere/releases)
+[English](./README.md) · 繁體中文 · [網站](https://leo2783.github.io/texere/?lang=zh) · [npm](https://www.npmjs.com/package/@texere-labs/skill) · [Releases](https://github.com/leo2783/texere/releases)
 
 Texere 是一套製作產品宣傳片的 Agent Skill。提供專案、截圖或螢幕錄影，就能從分鏡企劃做到成片。素材還沒備齊時，也可以先找出缺少的鏡頭。
 
@@ -11,22 +11,21 @@ Texere 是一套製作產品宣傳片的 Agent Skill。提供專案、截圖或�
 
 ## 快速開始
 
-需要 Node.js 24.22.3 以上版本。在終端機執行以下指令，選擇要安裝 Texere 的 Agent。
+Texere 0.2.1 需要 Node.js 24.22.3 以上版本。選擇一個案例庫組合，在終端機執行對應指令，再選擇要安裝的 Agent。
+
+| 參考影片 | 安裝指令 |
+| --- | --- |
+| [全部 57 支](https://www.npmjs.com/package/@texere-labs/skill) | `npx @texere-labs/skill install` |
+| [OpenAI · 27 支](https://www.npmjs.com/package/@texere-labs/openai-skill) | `npx @texere-labs/openai-skill install` |
+| [Anthropic · 30 支](https://www.npmjs.com/package/@texere-labs/anthropic-skill) | `npx @texere-labs/anthropic-skill install` |
+
+案例庫和 Agent 可自由搭配。安裝時會下載同版本的核心與所選案例庫，之後可離線查詢。以下範例將 OpenAI 案例庫安裝到 Claude Code。
 
 ```sh
-npx texere install
+npx @texere-labs/openai-skill install --agent claude
 ```
 
-支援讀取 SKILL.md 的 Agent 都可以使用 Texere。Agent 和影片品牌可以自由搭配，例如在 Codex 參考 Anthropic 的影片，或在 Claude Code 參考 OpenAI 的影片。安裝時從 npm 下載同版本的核心與所選案例庫，安裝後可離線查詢。
-
-| 使用 Texere 的 Agent | 參考影片 | 指令 |
-| --- | --- | --- |
-| Codex | Anthropic · 30 | `npx texere install --agent codex --brand anthropic` |
-| Claude Code | OpenAI · 27 | `npx texere install --agent claude --brand openai` |
-| 所有偵測到的預設位置 | 全部 57 支 | `npx texere install --agent all --brand all` |
-| 自訂目錄 | 全部 57 支 | `npx texere install ./skills --brand all` |
-
-其他 Agent 請把 `./skills` 換成它讀取 Skill 的目錄。`--agent all` 只會選取已偵測到的 Codex 和 Claude Code 目錄。省略 `--brand` 時會安裝兩個案例庫。
+可將 `--agent claude` 換成 `--agent codex` 或 `--agent all`。後者會安裝到所有偵測到的 Codex 和 Claude Code 目錄。其他 Agent 可指定目錄，例如 `npx @texere-labs/skill install ./skills`。舊指令 `npx texere install` 仍可使用。
 
 ## 使用範例
 

@@ -1,6 +1,6 @@
 # <img src="https://raw.githubusercontent.com/leo2783/texere/main/skills/texere/assets/logo.svg" width="44" height="44" alt=""> Texere
 
-English · [繁體中文](https://github.com/leo2783/texere/blob/main/README.zh-TW.md) · [Website](https://leo2783.github.io/texere/?lang=en) · [npm](https://www.npmjs.com/package/texere) · [Releases](https://github.com/leo2783/texere/releases)
+English · [繁體中文](./README.zh-TW.md) · [Website](https://leo2783.github.io/texere/?lang=en) · [npm](https://www.npmjs.com/package/@texere-labs/skill) · [Releases](https://github.com/leo2783/texere/releases)
 
 Texere is an agent skill for making product launch films from a working project, screenshots or screen recordings. Go from storyboard to finished film, or start with a list of shots you still need.
 
@@ -11,22 +11,21 @@ Texere is an agent skill for making product launch films from a working project,
 
 ## Quick start
 
-With Node.js 24.22.3 or later, run the following command and choose your agent.
+Texere 0.2.1 requires Node.js 24.22.3 or later. Pick one collection, run its command in your terminal, then choose your agent.
+
+| Reference films | Install command |
+| --- | --- |
+| [All 57 films](https://www.npmjs.com/package/@texere-labs/skill) | `npx @texere-labs/skill install` |
+| [OpenAI · 27 films](https://www.npmjs.com/package/@texere-labs/openai-skill) | `npx @texere-labs/openai-skill install` |
+| [Anthropic · 30 films](https://www.npmjs.com/package/@texere-labs/anthropic-skill) | `npx @texere-labs/anthropic-skill install` |
+
+Each collection works with either agent. The installer downloads the matching core and selected studies for offline use. For example, install the OpenAI collection for Claude Code with the following command.
 
 ```sh
-npx texere install
+npx @texere-labs/openai-skill install --agent claude
 ```
 
-Use Texere with an agent that supports SKILL.md. Mix and match freely. Codex can use Anthropic film studies and Claude Code can use OpenAI film studies. The installer fetches the matching core and selected libraries from npm for offline use.
-
-| Agent or folder | Reference films | Command |
-| --- | --- | --- |
-| Codex | Anthropic · 30 | `npx texere install --agent codex --brand anthropic` |
-| Claude Code | OpenAI · 27 | `npx texere install --agent claude --brand openai` |
-| All detected presets | All 57 | `npx texere install --agent all --brand all` |
-| Custom folder | All 57 | `npx texere install ./skills --brand all` |
-
-For another agent, replace `./skills` with its skills directory. `--agent all` targets detected Codex and Claude Code directories. Omitting `--brand` installs both libraries.
+Replace `--agent claude` with `--agent codex` or use `--agent all` for all detected Codex and Claude Code directories. For another agent, specify its skills folder with `npx @texere-labs/skill install ./skills`. The original `npx texere install` command still works.
 
 ## Example prompts
 
