@@ -75,11 +75,11 @@ to the complete export. For packaging changes run
 
 ```sh
 npm run pack:local
-npx --yes --package=./dist/texere-0.2.0.tgz texere install .test-install
-npm publish ./dist/texere-0.2.0.tgz --dry-run
+npx --yes --package=./dist/texere-0.2.1.tgz texere install .test-install
+npm publish ./dist/texere-0.2.1.tgz --dry-run
 ```
 
-Use the filename produced by your build and a fresh test directory. Verify the CLI, core and two case archives. Publish the three scoped packages before the CLI. Keep
+Use the filename produced by your build and a fresh test directory. Verify all seven archives. Publish core and both case libraries before the three skill installers and the legacy CLI. Keep
 examples, tests and local previews outside the package. Public release is a
 separate maintainer action.
 
