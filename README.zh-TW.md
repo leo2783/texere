@@ -17,6 +17,23 @@ Texere 是一套製作產品宣傳片的 Agent Skill。提供專案、截圖或�
 npx @texere-labs/skill install
 ```
 
+### 進階安裝選項
+
+預設安裝 OpenAI 和 Anthropic 共 57 支影片案例。`--brand` 選擇案例庫，`--agent` 指定安裝位置，兩者可自由搭配。
+
+| 參數 | 可用值 |
+| --- | --- |
+| `--agent` | `codex`、`claude`、`all`（所有偵測到的 Agent） |
+| `--brand` | `openai`（27 支）、`anthropic`（30 支）、`all`（預設） |
+
+例如，為 Codex 只安裝 OpenAI 案例庫。
+
+```sh
+npx @texere-labs/skill install --agent codex --brand openai
+```
+
+安裝到自訂目錄時，以目錄路徑取代 `--agent`，例如 `npx @texere-labs/skill install ./skills`。
+
 ## 使用範例
 
 在 Agent 中選用 Texere。你可以只要補拍清單或分鏡，也可以直接製作成片。

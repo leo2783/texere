@@ -17,6 +17,23 @@ With Node.js 24.22.3 or later, run this command in your terminal and choose your
 npx @texere-labs/skill install
 ```
 
+### Advanced installation options
+
+By default, Texere installs all 57 OpenAI and Anthropic film studies. Choose the collection with `--brand` and the destination with `--agent`. Any combination works.
+
+| Option | Values |
+| --- | --- |
+| `--agent` | `codex`, `claude`, `all` (all detected agents) |
+| `--brand` | `openai` (27 films), `anthropic` (30 films), `all` (default) |
+
+For example, install only the OpenAI collection for Codex.
+
+```sh
+npx @texere-labs/skill install --agent codex --brand openai
+```
+
+For a custom destination, replace `--agent` with a directory path, as in `npx @texere-labs/skill install ./skills`.
+
 ## Example prompts
 
 Select Texere in your agent. You can ask for a shot list, a storyboard or a finished video.
