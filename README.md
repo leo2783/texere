@@ -11,21 +11,11 @@ Texere is an agent skill for making product launch films from a working project,
 
 ## Quick start
 
-Texere 0.2.1 requires Node.js 24.22.3 or later. Pick one collection, run its command in your terminal, then choose your agent.
-
-| Reference films | Install command |
-| --- | --- |
-| [All 57 films](https://www.npmjs.com/package/@texere-labs/skill) | `npx @texere-labs/skill install` |
-| [OpenAI · 27 films](https://www.npmjs.com/package/@texere-labs/openai-skill) | `npx @texere-labs/openai-skill install` |
-| [Anthropic · 30 films](https://www.npmjs.com/package/@texere-labs/anthropic-skill) | `npx @texere-labs/anthropic-skill install` |
-
-Each collection works with either agent. The installer downloads the matching core and selected studies for offline use. For example, install the OpenAI collection for Claude Code with the following command.
+With Node.js 24.22.3 or later, run this command in your terminal and choose your agent.
 
 ```sh
-npx @texere-labs/openai-skill install --agent claude
+npx @texere-labs/skill install
 ```
-
-Replace `--agent claude` with `--agent codex` or use `--agent all` for all detected Codex and Claude Code directories. For another agent, specify its skills folder with `npx @texere-labs/skill install ./skills`. The original `npx texere install` command still works.
 
 ## Example prompts
 

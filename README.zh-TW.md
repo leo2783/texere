@@ -11,21 +11,11 @@ Texere 是一套製作產品宣傳片的 Agent Skill。提供專案、截圖或�
 
 ## 快速開始
 
-Texere 0.2.1 需要 Node.js 24.22.3 以上版本。選擇一個案例庫組合，在終端機執行對應指令，再選擇要安裝的 Agent。
-
-| 參考影片 | 安裝指令 |
-| --- | --- |
-| [全部 57 支](https://www.npmjs.com/package/@texere-labs/skill) | `npx @texere-labs/skill install` |
-| [OpenAI · 27 支](https://www.npmjs.com/package/@texere-labs/openai-skill) | `npx @texere-labs/openai-skill install` |
-| [Anthropic · 30 支](https://www.npmjs.com/package/@texere-labs/anthropic-skill) | `npx @texere-labs/anthropic-skill install` |
-
-案例庫和 Agent 可自由搭配。安裝時會下載同版本的核心與所選案例庫，之後可離線查詢。以下範例將 OpenAI 案例庫安裝到 Claude Code。
+使用 Node.js 24.22.3 以上版本，在終端機執行以下指令，再選擇要安裝 Texere 的 Agent。
 
 ```sh
-npx @texere-labs/openai-skill install --agent claude
+npx @texere-labs/skill install
 ```
-
-可將 `--agent claude` 換成 `--agent codex` 或 `--agent all`。後者會安裝到所有偵測到的 Codex 和 Claude Code 目錄。其他 Agent 可指定目錄，例如 `npx @texere-labs/skill install ./skills`。舊指令 `npx texere install` 仍可使用。
 
 ## 使用範例
 
