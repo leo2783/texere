@@ -70,3 +70,22 @@ node scripts/audit.mjs film.mp4
 Cover the full film at actual cuts, including examples. Record the cost in information or rhythm of removal in gain. Set removable true for dispensable shots. Compare overlay and visibleText for redundancy. Setting both preexisting and claimsGenerated flags a conflict. The script checks supplied data and cannot prove viewing or comprehension.
 
 FFmpeg samples 96×54 grayscale at 6 fps. Pixel differences count from 14 levels. limitedMotion requires at least 2 seconds with at most 2% changing per step and a union of at most 12% (changedPercent). Isolated changes of at least 20% indicate candidate cuts. Events more than 0.25 s from listed starts enter unlistedChanges. Large changes within 0.35 s are grouped into sustainedChanges. Check for fast edits, fleeting motion, equal-luminance colors and fine type manually. Exit 2 means review, 1 execution failure and 0 no flags.
+
+## Production routing
+
+For a film or proposal, save the original decisions in brief.json. Mark user choices specified, explicitly authorized choices delegated and open major choices unresolved. Handle reversible details within scope. Never infer delegation from silence. For example, a user who chose the look and authorized story and sound decisions can go straight to production.
+
+```json
+{
+  "requestProposal": false,
+  "planningOnly": false,
+  "decisions": {
+    "goal": "specified", "audience": "specified", "visualStyle": "specified",
+    "story": "delegated", "assets": "specified", "sound": "delegated", "delivery": "specified"
+  }
+}
+```
+
+Run `node scripts/preflight.mjs ./brief.json --route` to choose the mode. Keep a filled plan.json beside the brief in both modes using the board format above. In proposal mode preflight creates and opens plan.html. To preserve an existing custom page set customPlan to true in brief.json. Test the page before the cut. For open decisions include recommendations and record the user's actual answers in brief.json under resolutions, for example `"resolutions":{"sound":"User chose silence"}`. Preserve the original statuses. Direct mode skips plan.html.
+
+Run `node scripts/preflight.mjs ./brief.json` before production. Only exit 0 with produce permits a cut. Exit 1 requires fixing the inputs. Exit 2 means deliver-proposal and stop for planning alone, or await-decision and ask about pending choices, then rerun. The HTML check only detects missing or empty pages. Test interactions in a browser. Run delivery.mjs with the film and audit.json beside brief.json. It embeds the film in review.html and opens the page. Provide viewer-facing shot gains as chapter titles. For headless runs append --no-open to either stage. Use fresh folders for revisions to preserve feedback.

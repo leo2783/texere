@@ -1,3 +1,4 @@
+import {deliverPages,launch} from './preflight.mjs'
 import {readFileSync} from 'node:fs'
 import {fileURLToPath} from 'node:url'
 import {spawnSync} from 'node:child_process'
@@ -135,9 +136,10 @@ export async function delivery(file,path){
 
 if(process.argv[1]&&resolve(process.argv[1])===fileURLToPath(import.meta.url)){
   try{
-    const [file,plan]=process.argv.slice(2)
-    if(!file||!plan)throw Error('Usage — delivery.mjs film.mp4 audit.json')
+    const [file,plan,flag]=process.argv.slice(2)
+    if(!file||!plan||flag&&!['--media-only','--no-open'].includes(flag))throw Error('Usage — delivery.mjs film.mp4 audit.json [--media-only|--no-open]')
     const result=await delivery(file,plan)
+    if(flag!=='--media-only')result.pages=deliverPages(file,plan,flag?null:launch)
     console.log(JSON.stringify(result,null,2))
     if(result.status!=='technical-pass')process.exitCode=2
   }catch(e){console.error(e.message);process.exitCode=1}

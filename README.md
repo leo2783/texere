@@ -54,9 +54,9 @@ Select Texere in your agent. You can ask for a shot list, a storyboard or a fini
 
 ## Deliverables
 
-A full production includes the film and two pages you can open in a browser. Preview the storyboard, pacing and music in `plan.html`. In `review.html`, pause on a shot, leave a note and copy the timestamped feedback into chat.
+When the brief settles the major choices or delegates them to Texere, production can start directly. Request a proposal or leave a major choice open to preview the storyboard, pacing and music in `plan.html`. Preflight opens the proposal automatically when needed. Delivery opens `review.html` for every film. Pause on a shot, leave a note and copy the timestamped feedback into chat.
 
-**Save feedback in the project.** For pages generated with 0.1.1 or later, run the following command from the installed `texere` directory. Replace the example path with the folder containing the pages. Open the printed local URL. Submitted notes are saved to `plan.feedback.json` and `review.feedback.json` beside the pages. Opening an HTML file directly keeps notes in the browser. Export them before switching browsers.
+**Save feedback in the project.** For pages generated with 0.1.1 or later, run the following command from the installed `texere` directory. Replace the example path with the folder containing the generated page or pages. Open the printed local URL. Submitted notes are saved to the corresponding `plan.feedback.json` or `review.feedback.json` beside the pages. Opening an HTML file directly keeps notes in the browser. Export them before switching browsers.
 
 ```sh
 node scripts/feedback.mjs /path/to/delivery

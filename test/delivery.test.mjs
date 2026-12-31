@@ -1,11 +1,12 @@
 import test from 'node:test'
 import assert from 'node:assert/strict'
-import {mkdtempSync,writeFileSync,rmSync} from 'node:fs'
+import {existsSync,mkdtempSync,readFileSync,writeFileSync,rmSync} from 'node:fs'
 import {join} from 'node:path'
 import {tmpdir} from 'node:os'
 import {spawnSync} from 'node:child_process'
 import {project,rotateAround,planeMatrix,jointError} from '../skills/texere/scripts/projection.mjs'
 import {reprises,soundEvents,recurringLayouts,layout} from '../skills/texere/scripts/signals.mjs'
+import {deliverPages,preflight,launch} from '../skills/texere/scripts/preflight.mjs'
 import {inspectCraft} from '../skills/texere/scripts/delivery.mjs'
 
 test('活動面繞同一軸，四角及面內文字保持投影一致',()=>{
@@ -82,7 +83,7 @@ test('實際解碼遮擋幀，開口內全被蓋掉及主體穿出前景都要�
     {from:0,to:3,surface:'graphic',gain:'看見主體穿過開口',occlusion:[e,{...e,at:2.5},{...e,at:1.6,cover:[0.62,0.5,'#000080']}]}
   ]}
   writeFileSync(data,JSON.stringify(plan))
-  const p=spawnSync(process.execPath,['skills/texere/scripts/delivery.mjs',file,data],{encoding:'utf8'})
+  const p=spawnSync(process.execPath,['skills/texere/scripts/delivery.mjs',file,data,'--media-only'],{encoding:'utf8'})
   assert.equal(p.status,2,p.stderr||p.stdout)
   const {blockers}=JSON.parse(p.stdout)
   assert.deepEqual(blockers.map(b=>[b.code,b.at]),[['occlusion-visible',2.5],['occlusion-cover',1.6]])
@@ -126,13 +127,63 @@ test('安裝後離線檢查影片。保留合理定鏡，缺配樂或靜音分�
   const plan={reference:null,sound:{mode:'silent',reason:'無聲展示牆'},shots:[{from:0,to:3,surface:'graphic',gain:'閱讀地址',holdReason:'保留閱讀時間'}]}
   function run(status){
     writeFileSync(data,JSON.stringify(plan))
-    const p=spawnSync(process.execPath,[join(dir,'texere/scripts/delivery.mjs'),file,data],{encoding:'utf8'})
+    const p=spawnSync(process.execPath,[join(dir,'texere/scripts/delivery.mjs'),file,data,'--media-only'],{encoding:'utf8'})
     assert.equal(p.status,status,p.stderr||p.stdout)
     return JSON.parse(p.stdout)
   }
   assert.equal(run(0).status,'technical-pass')
   plan.sound={mode:'score',at:1.5,turn:'鼓組退出',file:'score.wav'}
-  for(const code of ['stem','media'])assert.ok(run(2).blockers.some(x=>x.code===code))
+  const missing=run(2).blockers.map(x=>x.code)
+  for(const code of ['stem','media'])assert.ok(missing.includes(code),code)
   assert.equal(spawnSync('ffmpeg',['-v','error','-f','lavfi','-i','anullsrc','-t','3',join(dir,'score.wav')]).status,0)
   assert.ok(run(2).blockers.some(x=>x.code==='stem'))
+})
+
+test('自動建立提案及嵌入實際影片的審片頁，直接製作只開審片頁',t=>{
+  if(['ffmpeg','ffprobe'].some(cmd=>spawnSync(cmd,['-version']).status!==0))return t.skip('需 FFmpeg 和 FFprobe')
+  const root=mkdtempSync(join(tmpdir(),'texere pages-'))
+  t.after(()=>rmSync(root,{recursive:true,force:true}))
+  const film=join(root,'test.mp4')
+  assert.equal(spawnSync('ffmpeg',['-v','error','-f','lavfi','-i','color=blue:s=160x90:d=1','-c:v','libx264',film]).status,0)
+  for(const requestProposal of [true,false]){
+    const dir=mkdtempSync(join(root,'case-'))
+    const save=(name,value)=>{
+      const file=join(dir,name)
+      writeFileSync(file,JSON.stringify(value))
+      return file
+    }
+    const brief=save('brief.json',{requestProposal,planningOnly:false,decisions:{goal:'specified',audience:'specified',visualStyle:'specified',story:'specified',sound:'specified',assets:'specified',delivery:'specified'}})
+    save('plan.json',{name:'藍',goal:'測試',direction:'靜態',audience:'設計師',assets:'色卡',sound:'無聲',length:'1s',ratio:'16:9',beats:[{at:0,visual:'藍色'}]})
+    const audit=save('audit.json',{reference:null,sound:{mode:'silent',reason:'色卡'},shots:[{from:0,to:1,surface:'graphic',gain:'藍色',holdReason:'核對色卡'}]})
+    const opened=[]
+    const open=file=>launch(file,(cmd,args)=>{
+      assert.match(args.at(-1),/^file:.*%20.*html$/)
+      opened.push(file)
+      return {status:0}
+    })
+    preflight(brief,open)
+    const plan=join(dir,'plan.html')
+    const review=join(dir,'review.html')
+    assert.deepEqual(opened,requestProposal?[plan]:[])
+    assert.equal(existsSync(plan),requestProposal)
+    assert.equal(existsSync(review),false)
+    const expected=requestProposal?[plan,review]:[review]
+    if(requestProposal){
+      const result=spawnSync(process.execPath,['skills/texere/scripts/delivery.mjs',film,audit,'--no-open'],{encoding:'utf8'})
+      assert.equal(result.status,0,result.stderr||result.stdout)
+      const report=JSON.parse(result.stdout)
+      assert.equal(report.status,'technical-pass')
+      assert.deepEqual(report.pages,expected)
+      assert.ok(existsSync(review))
+    }
+    assert.deepEqual(deliverPages(film,audit,open),expected)
+    assert.deepEqual(opened,expected)
+    const html=readFileSync(review,'utf8')
+    assert.ok(html.includes(readFileSync(film).toString('base64')))
+    assert.equal(html.includes('href="plan.html"'),requestProposal)
+    writeFileSync(review,'edited')
+    assert.throws(()=>deliverPages(film,audit),/differs/)
+    assert.equal(readFileSync(review,'utf8'),'edited')
+  }
+  assert.throws(()=>launch(film,()=>({status:1})),/Cannot open/)
 })
